@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F6F4;color:#0E1116;font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font-family:inherit;border:0;background:none;padding:0;cursor:pointer;color:inherit;text-align:left}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:#3D5CFF;color:#fff}
+:focus-visible{outline:2px solid #FF6B2C;outline-offset:2px;border-radius:6px}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blobA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,5%) scale(1.07)}}
+@keyframes blobB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(7%,-5%) scale(0.94)}}
+@keyframes blobC{0%,100%{transform:translate(0,0)}50%{transform:translate(8%,6%)}}
+@keyframes sheen{0%,100%{transform:translateX(0)}50%{transform:translateX(-36px)}}
+@media (prefers-reduced-motion: no-preference){
+.blobA{animation:blobA 16s ease-in-out infinite}
+.blobB{animation:blobB 19s ease-in-out infinite}
+.blobC{animation:blobC 22s ease-in-out infinite}
+.flute{animation:sheen 14s ease-in-out infinite}
+}
+/* ---- utilities impossible inline: grain texture, gradient text clip, mask fade ---- */
+.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grad-text{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.edge-mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* ---- responsive layout (impossible inline) ---- */
+.md-flex,.lg-flex{display:none}
+.br-sm{display:none}
+.hero-h1{font-size:clamp(1.75rem,7.2vw,4.2rem)}
+.cta-row{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.about-desk{display:none}
+.about-imgs{display:flex;flex-direction:column;gap:16px}
+.proc-line{display:none}
+.cnt-grid{display:grid;grid-template-columns:1fr 1fr;row-gap:40px}
+.cnt-cell{padding-left:0}
+.cnt-cell:nth-child(even){border-left:1px solid #E5E7EB;padding-left:clamp(20px,3vw,36px)}
+.proc-grid{display:grid;gap:36px}
+.foot-grid{display:grid;gap:40px}
+@media (min-width:640px){
+.br-sm{display:inline}
+.sp-sm{display:none}
+.hero-h1{font-size:clamp(2.5rem,5vw,4.2rem)}
+.cta-row{flex-direction:row;align-items:center;gap:20px}
+.about-imgs{flex-direction:row;gap:20px}
+.about-img1{width:45%}
+.about-img2{width:55%}
+}
+@media (min-width:768px){
+.md-flex{display:flex}
+.md-hide{display:none!important}
+.ai-grid{grid-template-columns:repeat(2,1fr)}
+.work-grid{grid-template-columns:repeat(2,1fr)}
+.foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1024px){
+.lg-flex{display:flex}
+.svc-mid{display:grid;grid-template-columns:minmax(250px,330px) 1fr;grid-template-rows:auto auto;column-gap:clamp(40px,5vw,80px);row-gap:12px;align-items:start}
+.svc-mid p{grid-column:2;grid-row:1 / span 2;align-self:center}
+.svc-tags{grid-column:1;grid-row:2}
+.about-desk{display:grid;grid-template-columns:26% 1fr 48%;align-items:end;gap:clamp(24px,2.2vw,32px)}
+.about-mob{display:none}
+.cnt-grid{grid-template-columns:repeat(4,1fr);row-gap:0}
+.cnt-cell{border-left:1px solid #E5E7EB;padding-left:clamp(20px,2.4vw,36px)}
+.cnt-cell:first-child{border-left:0;padding-left:0}
+.proc-grid{grid-template-columns:repeat(5,1fr);gap:clamp(20px,2vw,28px)}
+.proc-line{display:block}
+.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+}
+/* ---- interaction states (impossible inline: parent-hover to child) ---- */
+.trb .roll{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.25,.1,.25,1)}
+.trb:hover .roll{transform:translateY(-50%)}
+.trb .orb svg{transform:rotate(-45deg);transition:transform .5s cubic-bezier(.25,.1,.25,1)}
+.trb:hover .orb svg{transform:rotate(0deg)}
+.btn-orange{transition:background-color .5s cubic-bezier(.25,.1,.25,1)}
+.btn-orange:hover{background-color:#ea5c1f!important}
+.btn-white{transition:background-color .5s cubic-bezier(.25,.1,.25,1)}
+.btn-white:hover{background-color:#e9e9e6!important}
+.ghost-btn{transition:border-color .5s cubic-bezier(.25,.1,.25,1)}
+.ghost-btn:hover{border-color:#0E1116!important}
+.mail-pill{transition:border-color .5s cubic-bezier(.25,.1,.25,1)}
+.mail-pill:hover{border-color:rgba(255,255,255,.6)!important}
+.nav-link{transition:color .3s}
+.nav-link:hover{color:#6B7280!important}
+.badge-pill{transition:box-shadow .5s cubic-bezier(.25,.1,.25,1)}
+.badge-pill:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)!important}
+.folio{display:flex;justify-content:space-between;gap:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#9CA3AF;border-top:1px solid #D9D9D6;padding-top:14px;margin-bottom:clamp(48px,7vw,88px)}
+.svc-row{display:flex;gap:clamp(14px,2.2vw,32px);align-items:flex-start;padding:clamp(22px,2.6vw,34px) clamp(4px,1.2vw,20px);border-top:1px solid #DEDEDA;cursor:pointer;transition:background-color .5s cubic-bezier(.25,.1,.25,1)}
+.svc-row:last-of-type{border-bottom:1px solid #DEDEDA}
+.svc-row:hover{background-color:#fff}
+.svc-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#9CA3AF;min-width:34px;padding-top:7px;transition:color .4s}
+.svc-row:hover .svc-num{color:#FF6B2C}
+.svc-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.svc-arrow{width:clamp(38px,3vw,46px);height:clamp(38px,3vw,46px);border:1px solid #D1D5DB;border-radius:9999px;display:grid;place-items:center;flex:none;align-self:center;color:#0E1116;transition:background-color .5s cubic-bezier(.25,.1,.25,1),border-color .5s cubic-bezier(.25,.1,.25,1),color .5s cubic-bezier(.25,.1,.25,1)}
+.svc-row:hover .svc-arrow{background:#0E1116;border-color:#0E1116;color:#fff}
+.svc-arrow svg{transform:rotate(-45deg);transition:transform .5s cubic-bezier(.25,.1,.25,1)}
+.svc-row:hover .svc-arrow svg{transform:rotate(0deg)}
+.svc-ic{display:inline-flex;color:#9CA3AF;transition:color .5s cubic-bezier(.25,.1,.25,1)}
+.svc-row:hover .svc-ic{color:#FF6B2C}
+.stroke-word{font-weight:700;letter-spacing:-0.02em;line-height:0.82;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.16);user-select:none;white-space:nowrap}
+.qmark{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(64px,9vw,120px);line-height:0.62;color:#E9E9E5;user-select:none;margin-top:clamp(28px,4vw,56px)}
+.glass{transition:border-color .5s cubic-bezier(.25,.1,.25,1)}
+.glass:hover{border-color:rgba(255,255,255,.25)!important}
+.topline{opacity:0;transition:opacity .5s cubic-bezier(.25,.1,.25,1)}
+.glass:hover .topline{opacity:1}
+.mq-item{opacity:.6;filter:grayscale(1);transition:opacity .3s}
+.mq-item:hover{opacity:1}
+.xp{max-width:36px;transition:max-width .3s ease-in-out}
+.wk-card:hover .xp{max-width:250px}
+.xp-label{opacity:0;transition:opacity .3s ease-in-out}
+.wk-card:hover .xp-label{opacity:1;transition-delay:.1s}
+.xp svg{transform:rotate(-45deg);transition:transform .3s ease-in-out}
+.wk-card:hover .xp svg{transform:rotate(0deg)}
+.proc-num{transition:color .4s}
+.proc-step.is-active .proc-num{color:#0E1116!important}
+.dot{width:8px;height:8px;border-radius:9999px;background:#D1D5DB;transition:background-color .3s,width .3s;padding:0;border:0}
+.dot.active{background:#0E1116;width:24px}
+.foot-link{transition:color .3s}
+.foot-link:hover{color:#FF6B2C!important}
+.fable:hover .fable-grad{background-image:linear-gradient(90deg,#3D5CFF,#9B4DFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+</style>
+</helmet>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end" data-screen-label="Mobile menu">
+  <button aria-label="Close menu" onClick="{{ toggleMenu }}" style="position:absolute;inset:0;background:rgba(0,0,0,0.6);animation:fadeIn .4s ease both;cursor:default"></button>
+  <div style="position:relative;margin:0 12px 12px;background:#fff;border-radius:16px;padding:20px 20px 24px;animation:sheetUp .5s cubic-bezier(0.32,0.72,0,1) both">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+      <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#374151;background:#F3F4F6;border-radius:9999px;padding:8px 14px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span><span>{{ time }}</span> IST · Hyderabad</span>
+      </span>
+      <button aria-label="Close menu" onClick="{{ toggleMenu }}" style="width:40px;height:40px;border-radius:9999px;background:#0E1116;color:#fff;display:grid;place-items:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile" style="display:flex;flex-direction:column;gap:4px;margin-bottom:28px">
+      <a href="#services" onClick="{{ navTo }}" data-target="#services" style="font-size:28px;line-height:32px;font-weight:500;padding:8px 4px;letter-spacing:-0.02em">Services</a>
+      <a href="#work" onClick="{{ navTo }}" data-target="#work" style="font-size:28px;line-height:32px;font-weight:500;padding:8px 4px;letter-spacing:-0.02em">Work</a>
+      <a href="#process" onClick="{{ navTo }}" data-target="#process" style="font-size:28px;line-height:32px;font-weight:500;padding:8px 4px;letter-spacing:-0.02em">Process</a>
+      <a href="#about" onClick="{{ navTo }}" data-target="#about" style="font-size:28px;line-height:32px;font-weight:500;padding:8px 4px;letter-spacing:-0.02em">About</a>
+      <a href="#insights" onClick="{{ navTo }}" data-target="#insights" style="font-size:28px;line-height:32px;font-weight:500;padding:8px 4px;letter-spacing:-0.02em">Insights</a>
+      <a href="#contact" onClick="{{ navTo }}" data-target="#contact" style="font-size:28px;line-height:32px;font-weight:500;padding:8px 4px;letter-spacing:-0.02em">Contact</a>
+    </nav>
+    <button class="trb btn-orange" onClick="{{ navTo }}" data-target="#contact" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:#FF6B2C;color:#fff;font-size:15px;font-weight:500;border-radius:9999px;padding:10px 10px 10px 24px">
+      <span style="overflow:hidden;height:20px;display:block">
+        <span class="roll">
+          <span style="display:block;height:20px;line-height:20px">Start a project</span>
+          <span style="display:block;height:20px;line-height:20px">Start a project</span>
+        </span>
+      </span>
+      <span class="orb" style="width:32px;height:32px;border-radius:9999px;background:#fff;color:#FF6B2C;display:grid;place-items:center;flex:none">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </span>
+    </button>
+  </div>
+</div>
+</sc-if>
+
+<header id="hero" data-screen-label="Hero" style="position:relative;min-height:100dvh;display:flex;flex-direction:column;background:#EFEFEF;overflow:clip">
+  <div data-shader-wrap aria-hidden="true" style="position:absolute;inset:0;z-index:10;pointer-events:none;overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,#F2F2F0 0%,#EAEAE8 100%)"></div>
+    <div class="blobA" style="position:absolute;top:-22%;right:-12%;width:60vw;height:60vw;border-radius:9999px;background:radial-gradient(circle,rgba(61,92,255,0.17),rgba(61,92,255,0) 62%);filter:blur(40px)"></div>
+    <div class="blobB" style="position:absolute;bottom:-25%;left:-14%;width:55vw;height:55vw;border-radius:9999px;background:radial-gradient(circle,rgba(61,92,255,0.10),rgba(61,92,255,0) 60%);filter:blur(48px)"></div>
+    <div class="blobC" style="position:absolute;top:18%;left:22%;width:46vw;height:46vw;border-radius:9999px;background:radial-gradient(circle,rgba(255,255,255,0.9),rgba(255,255,255,0) 65%);filter:blur(30px)"></div>
+    <div class="flute" style="position:absolute;top:0;bottom:0;left:-10%;width:120%;background:repeating-linear-gradient(121deg,rgba(255,255,255,0.55) 0px,rgba(255,255,255,0.55) 1.5px,rgba(255,255,255,0) 1.5px,rgba(255,255,255,0) 13px),repeating-linear-gradient(121deg,rgba(14,17,22,0.03) 0px,rgba(14,17,22,0.03) 1px,rgba(14,17,22,0) 1px,rgba(14,17,22,0) 13px);opacity:0.5"></div>
+    <div class="grain" style="position:absolute;inset:0;opacity:0.05"></div>
+    <div data-shader-root style="position:absolute;inset:0;pointer-events:auto;opacity:0;transition:opacity 1.2s ease"></div>
+  </div>
+
+  <div style="position:relative;z-index:20;width:100%;max-width:1440px;margin:0 auto;padding:clamp(8px,1.2vw,12px)">
+    <nav data-nav aria-label="Main" style="background:#fff;border-radius:9999px;padding:5px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 2px rgba(14,17,22,0.05)">
+      <div style="display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);min-width:0">
+        <a href="#hero" onClick="{{ navTo }}" data-target="#hero" aria-label="Infolusion Technology home" style="display:flex;align-items:center;gap:10px;padding-left:2px">
+          <span style="width:clamp(36px,2.8vw,40px);height:clamp(36px,2.8vw,40px);background:#0E1116;border-radius:9999px;display:grid;place-items:center;color:#fff;font-size:clamp(10px,0.8vw,11px);font-weight:700;letter-spacing:-0.02em">IN</span>
+          <span style="display:flex;flex-direction:column;line-height:1.15">
+            <span style="font-size:14px;font-weight:600;letter-spacing:-0.01em">Infolusion</span>
+            <span style="font-size:11px;color:#6B7280">Technology</span>
+          </span>
+        </a>
+        <div class="md-flex" style="align-items:center;gap:clamp(14px,1.7vw,24px);margin-left:6px">
+          <a class="nav-link" href="#services" onClick="{{ navTo }}" data-target="#services" style="font-size:14px">Services</a>
+          <a class="nav-link" href="#work" onClick="{{ navTo }}" data-target="#work" style="font-size:14px">Work</a>
+          <a class="nav-link" href="#process" onClick="{{ navTo }}" data-target="#process" style="font-size:14px">Process</a>
+          <a class="nav-link" href="#about" onClick="{{ navTo }}" data-target="#about" style="font-size:14px">About</a>
+          <a class="nav-link" href="#insights" onClick="{{ navTo }}" data-target="#insights" style="font-size:14px">Insights</a>
+          <a class="nav-link" href="#contact" onClick="{{ navTo }}" data-target="#contact" style="font-size:14px">Contact</a>
+        </div>
+      </div>
+      <div class="md-flex" style="align-items:center;gap:clamp(12px,1.4vw,20px)">
+        <span class="lg-flex" style="font-size:13px;color:#4B5563">Now onboarding clients for Q3 2026</span>
+        <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:#374151;white-space:nowrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span><span>{{ time }}</span> IST · Hyderabad</span>
+        </span>
+        <button class="trb" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:10px;background:#0E1116;color:#fff;font-size:13px;font-weight:500;border-radius:9999px;padding:8px 8px 8px 20px;white-space:nowrap">
+          <span style="overflow:hidden;height:18px;display:block">
+            <span class="roll">
+              <span style="display:block;height:18px;line-height:18px">Book a discovery call</span>
+              <span style="display:block;height:18px;line-height:18px">Book a discovery call</span>
+            </span>
+          </span>
+          <span class="orb" style="width:24px;height:24px;border-radius:9999px;background:#fff;color:#0E1116;display:grid;place-items:center;flex:none">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </span>
+        </button>
+      </div>
+      <button class="md-hide" aria-label="Open menu" onClick="{{ toggleMenu }}" style="width:40px;height:40px;border-radius:9999px;background:#0E1116;color:#fff;display:grid;place-items:center;flex:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      </button>
+    </nav>
+  </div>
+
+  <div style="flex:1"></div>
+
+  <div style="position:relative;z-index:20;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,3.4vw,48px) clamp(56px,6vw,80px)">
+    <p data-eyebrow style="font-size:clamp(13px,1vw,14px);letter-spacing:0.06em;color:#374151;font-weight:500;margin-bottom:clamp(20px,2.6vw,32px)">Infolusion Technology — Software · Cloud · AI</p>
+    <h1 class="hero-h1" data-hero-h1 style="font-weight:500;line-height:1.08;letter-spacing:-0.03em;max-width:1120px">We build software that runs<br class="br-sm"><span class="sp-sm"> </span>your business — and <em class="grad-text" data-grad-word style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;background-image:linear-gradient(90deg,#3D5CFF,#9B4DFF,#3D5CFF);background-size:200% 100%;background-position:0% 50%;padding-right:0.05em">intelligence</em><br class="br-sm"><span class="sp-sm"> </span>that runs your software.</h1>
+    <p data-hero-sub style="max-width:576px;font-size:clamp(15px,1.1vw,16px);line-height:1.6;color:#4B5563;margin-top:20px">From custom platforms and mobile apps to AI automations that eliminate repetitive work — Infolusion is the engineering partner growing companies keep.</p>
+    <div class="cta-row" data-hero-ctas style="margin-top:clamp(32px,3.4vw,48px);flex-wrap:wrap">
+      <button class="trb btn-orange magnet" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:12px;background:#FF6B2C;color:#fff;font-size:14px;font-weight:500;border-radius:9999px;padding:10px 10px 10px 24px">
+        <span style="overflow:hidden;height:20px;display:block">
+          <span class="roll">
+            <span style="display:block;height:20px;line-height:20px">Start a project</span>
+            <span style="display:block;height:20px;line-height:20px">Start a project</span>
+          </span>
+        </span>
+        <span class="orb" style="width:clamp(28px,2.2vw,32px);height:clamp(28px,2.2vw,32px);border-radius:9999px;background:#fff;color:#FF6B2C;display:grid;place-items:center;flex:none">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </span>
+      </button>
+      <button class="trb ghost-btn" onClick="{{ navTo }}" data-target="#ai-automations" style="display:inline-flex;align-items:center;background:transparent;border:1px solid #D1D5DB;color:#0E1116;font-size:14px;font-weight:500;border-radius:9999px;padding:12px 22px">
+        <span style="overflow:hidden;height:20px;display:block">
+          <span class="roll">
+            <span style="display:block;height:20px;line-height:20px">Explore AI Automations →</span>
+            <span style="display:block;height:20px;line-height:20px">Explore AI Automations →</span>
+          </span>
+        </span>
+      </button>
+      <div class="badge-pill" data-hero-badge style="display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:4px;padding:8px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#3D5CFF" aria-hidden="true"><path d="M12 2c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8Z"></path></svg>
+        <span style="font-size:clamp(13px,1vw,14px);font-weight:500">ISO-grade delivery</span>
+        <span style="font-size:clamp(10px,0.8vw,11px);background:#0E1116;color:#fff;padding:2px 6px;border-radius:4px;font-weight:500">Since 2022</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<section data-screen-label="Credibility marquee" style="background:#F6F6F4;padding:clamp(48px,5.5vw,72px) 0;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB">
+  <p style="text-align:center;font-size:12px;text-transform:uppercase;letter-spacing:0.15em;color:#6B7280;margin-bottom:26px;padding:0 20px">Trusted stack. Trusted by teams shipping at scale.</p>
+  <div class="edge-mask" style="overflow:hidden">
+    <div data-mq-track style="display:flex;width:max-content">
+      <div style="display:flex;align-items:center;gap:clamp(36px,4vw,56px);padding-right:clamp(36px,4vw,56px)">
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">React</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Node.js</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Python</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">AWS</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Azure</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Kubernetes</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">PostgreSQL</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Kafka</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Redis</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Supabase</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">OpenAI</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Anthropic</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">LangChain</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Flutter</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">React Native</span>
+      </div>
+      <div aria-hidden="true" style="display:flex;align-items:center;gap:clamp(36px,4vw,56px);padding-right:clamp(36px,4vw,56px)">
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">React</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Node.js</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Python</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">AWS</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Azure</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Kubernetes</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">PostgreSQL</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Kafka</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Redis</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Supabase</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">OpenAI</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Anthropic</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">LangChain</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">Flutter</span>
+        <span class="mq-item" style="font-size:clamp(16px,1.5vw,21px);font-weight:600;letter-spacing:-0.01em;white-space:nowrap">React Native</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-screen-label="About" style="background:#fff;padding:clamp(64px,8vw,128px) 0 clamp(48px,6.5vw,96px);overflow:hidden">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)">
+    <div class="folio"><span>Infolusion® Technology</span><span>01 / 06 — Studio</span></div>
+    <div data-rv-badge style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(24px,3vw,32px)">
+      <span style="width:clamp(24px,2vw,28px);height:clamp(24px,2vw,28px);background:#0E1116;color:#fff;border-radius:9999px;display:grid;place-items:center;font-size:clamp(11px,0.9vw,12px);font-weight:600">1</span>
+      <span style="font-size:clamp(12px,1vw,13px);font-weight:500;border:1px solid #E5E7EB;border-radius:9999px;padding:clamp(4px,0.5vw,6px) clamp(12px,1.2vw,16px)">Introducing Infolusion</span>
+    </div>
+    <h2 data-rv-h2 style="font-size:clamp(1.9rem,4.6vw,3.7rem);font-weight:500;line-height:1.1;letter-spacing:-0.025em;margin-bottom:clamp(48px,7.5vw,112px);max-width:1020px">An engineering studio with product instincts,<br class="br-sm"><span class="sp-sm"> </span>delivering outcomes — not just code.</h2>
+
+    <div class="about-desk">
+      <div data-rv-item data-plx-wrap style="position:relative;overflow:hidden;border-radius:16px;aspect-ratio:438/346">
+        <img data-plx src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Product and engineering team working through a system diagram at a whiteboard" loading="lazy" style="position:absolute;left:0;top:0;width:100%;height:115%;object-fit:cover;will-change:transform">
+      </div>
+      <div data-rv-item style="align-self:start;display:flex;flex-direction:column;gap:28px;padding-bottom:4px">
+        <p style="font-size:clamp(16px,1.25vw,18px);line-height:1.65;color:#1F2937">We embed with your team, learn your domain, and ship in weekly increments. Research first. Architecture that scales. Interfaces people actually enjoy. That's how 60+ products went live.</p>
+        <div>
+          <button class="trb btn-orange" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:12px;background:#FF6B2C;color:#fff;font-size:14px;font-weight:500;border-radius:9999px;padding:10px 10px 10px 24px">
+            <span style="overflow:hidden;height:20px;display:block">
+              <span class="roll">
+                <span style="display:block;height:20px;line-height:20px">About our studio</span>
+                <span style="display:block;height:20px;line-height:20px">About our studio</span>
+              </span>
+            </span>
+            <span class="orb" style="width:30px;height:30px;border-radius:9999px;background:#fff;color:#FF6B2C;display:grid;place-items:center;flex:none">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div data-rv-item data-plx-wrap style="position:relative;overflow:hidden;border-radius:16px;aspect-ratio:3/2">
+        <img data-plx src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Sleek studio office with engineers working across large screens" loading="lazy" style="position:absolute;left:0;top:0;width:100%;height:115%;object-fit:cover;will-change:transform">
+      </div>
+    </div>
+
+    <div class="about-mob">
+      <p data-rv-item style="font-size:clamp(15px,2vw,17px);line-height:1.6;font-weight:500;color:#1F2937;max-width:640px">We embed with your team, learn your domain, and ship in weekly increments. Research first. Architecture that scales. Interfaces people actually enjoy. That's how 60+ products went live.</p>
+      <div data-rv-item style="margin-top:24px">
+        <button class="trb btn-orange" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:12px;background:#FF6B2C;color:#fff;font-size:14px;font-weight:500;border-radius:9999px;padding:10px 10px 10px 24px">
+          <span style="overflow:hidden;height:20px;display:block">
+            <span class="roll">
+              <span style="display:block;height:20px;line-height:20px">About our studio</span>
+              <span style="display:block;height:20px;line-height:20px">About our studio</span>
+            </span>
+          </span>
+          <span class="orb" style="width:30px;height:30px;border-radius:9999px;background:#fff;color:#FF6B2C;display:grid;place-items:center;flex:none">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </span>
+        </button>
+      </div>
+      <div class="about-imgs" data-rv-item style="margin-top:32px">
+        <div class="about-img1" style="position:relative;overflow:hidden;border-radius:12px;aspect-ratio:438/346">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Product and engineering team working through a system diagram at a whiteboard" loading="lazy" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="about-img2" style="position:relative;overflow:hidden;border-radius:12px;aspect-ratio:900/600">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop" alt="Sleek studio office with engineers working across large screens" loading="lazy" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover">
+        </div>
+      </div>
+    </div>
+
+    <div class="cnt-grid" style="margin-top:clamp(64px,7vw,96px)">
+      <div class="cnt-cell" data-rv-item>
+        <p style="font-size:clamp(2.6rem,5.2vw,4.2rem);font-weight:500;letter-spacing:-0.03em;line-height:1"><span data-count="25">25</span><span>+</span></p>
+        <p style="font-size:13px;color:#6B7280;margin-top:10px">Products shipped</p>
+      </div>
+      <div class="cnt-cell" data-rv-item>
+        <p style="font-size:clamp(2.6rem,5.2vw,4.2rem);font-weight:500;letter-spacing:-0.03em;line-height:1"><span data-count="5">5</span><span style="font-size:0.5em;font-weight:500"> yrs</span></p>
+        <p style="font-size:13px;color:#6B7280;margin-top:10px">Average client tenure: 2+</p>
+      </div>
+      <div class="cnt-cell" data-rv-item>
+        <p style="font-size:clamp(2.6rem,5.2vw,4.2rem);font-weight:500;letter-spacing:-0.03em;line-height:1"><span data-count="40">40</span><span>%</span></p>
+        <p style="font-size:13px;color:#6B7280;margin-top:10px">Avg. ops cost cut via AI automation</p>
+      </div>
+      <div class="cnt-cell" data-rv-item>
+        <p style="font-size:clamp(2.6rem,5.2vw,4.2rem);font-weight:500;letter-spacing:-0.03em;line-height:1"><span data-count="98">98</span><span>%</span></p>
+        <p style="font-size:13px;color:#6B7280;margin-top:10px">On-time delivery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" data-screen-label="Services" style="background:#F5F5F5;padding:clamp(64px,7.5vw,112px) 0">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)">
+    <div class="folio"><span>Infolusion® Technology</span><span>02 / 06 — Capabilities</span></div>
+    <div data-rv-badge style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(24px,3vw,32px)">
+      <span style="width:clamp(24px,2vw,28px);height:clamp(24px,2vw,28px);background:#0E1116;color:#fff;border-radius:9999px;display:grid;place-items:center;font-size:clamp(11px,0.9vw,12px);font-weight:600">2</span>
+      <span style="font-size:clamp(12px,1vw,13px);font-weight:500;border:1px solid #D1D5DB;border-radius:9999px;padding:clamp(4px,0.5vw,6px) clamp(12px,1.2vw,16px)">What we do</span>
+    </div>
+    <h2 class="hero-h1" data-rv-h2 style="font-weight:500;line-height:1.1;letter-spacing:-0.03em;margin-bottom:16px">Every capability a modern<br class="br-sm"><span class="sp-sm"> </span>software company needs.</h2>
+    <p data-rv-item style="font-size:15px;color:#4B5563;margin-bottom:clamp(40px,4.5vw,64px)">One partner across the entire product lifecycle — strategy to scale.</p>
+
+    <div style="display:flex;flex-direction:column">
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">01</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span><span>Custom Software Development</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">Purpose-built platforms, portals, and internal tools engineered around how your business actually works.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Web platforms</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">SaaS</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Internal tools</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">02</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span><span>Web &amp; E-Commerce Development</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">High-performance websites and storefronts that convert — fast, accessible, SEO-ready.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Next.js</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Headless CMS</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Storefronts</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">03</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></span><span>Mobile App Development</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">Native-quality iOS and Android apps from a single codebase, shipped with CI/CD from day one.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">React Native</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Flutter</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">App Store launch</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">04</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"></path><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="m2 2 7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg></span><span>UI/UX &amp; Product Design</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">Research-driven design systems and interfaces that make complex products feel effortless.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Design systems</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Prototyping</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">User research</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">05</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></span><span>Cloud, DevOps &amp; Infrastructure</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">Cloud architecture, containerization, and pipelines that keep releases boring and uptime high.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">AWS/Azure</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Kubernetes</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">IaC</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">06</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></span><span>Data Engineering &amp; Analytics</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">Pipelines, warehouses, and dashboards that turn scattered data into decisions.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">ETL</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Warehousing</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">BI dashboards</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">07</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span>QA &amp; Test Automation</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">Automated regression, performance, and security testing baked into every build.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Detox/Cypress</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Load testing</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Security</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">08</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span><span>Systems Integration &amp; ERP/CRM</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">We make your tools talk — biometric devices, payment gateways, ERPs, CRMs, and legacy systems.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">APIs</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Webhooks</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Device integration</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+      <div class="svc-row" data-rv-item>
+        <span class="svc-num">09</span>
+        <div class="svc-mid">
+          <h3 style="display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.55vw,21px);font-weight:600;letter-spacing:-0.015em"><span class="svc-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span>Dedicated Teams &amp; Support</span></h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;max-width:560px">Vetted engineers who extend your team, plus SLA-backed maintenance long after launch.</p>
+          <div class="svc-tags"><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">Staff augmentation</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">SLA support</span><span style="font-size:11px;background:#ECECEA;border-radius:9999px;padding:4px 10px;color:#374151">24/7 monitoring</span></div>
+        </div>
+        <span class="svc-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai-automations" data-screen-label="AI Automations" style="position:relative;z-index:2;margin-top:-32px;background:#0E1116;color:#fff;border-radius:clamp(32px,4vw,48px) clamp(32px,4vw,48px) 0 0;padding:clamp(80px,8vw,128px) 0;overflow:hidden">
+  <div data-glow aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 0%,rgba(61,92,255,0.25),transparent 60%),radial-gradient(ellipse at 75% 110%,rgba(155,77,255,0.12),transparent 55%);transform-origin:30% 0%"></div>
+  <div class="grain" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:0.04"></div>
+  <div style="position:relative;max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)">
+    <div data-rv-badge style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(24px,3vw,32px)">
+      <span style="width:clamp(24px,2vw,28px);height:clamp(24px,2vw,28px);background:linear-gradient(135deg,#3D5CFF,#9B4DFF);color:#fff;border-radius:9999px;display:grid;place-items:center;font-size:clamp(11px,0.9vw,12px);font-weight:600">3</span>
+      <span style="font-size:clamp(12px,1vw,13px);font-weight:500;border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:9999px;padding:clamp(4px,0.5vw,6px) clamp(12px,1.2vw,16px)">AI Automations — our flagship</span>
+    </div>
+    <h2 class="hero-h1" data-rv-h2 style="font-weight:500;line-height:1.1;letter-spacing:-0.03em;max-width:1000px">Stop doing work<br class="br-sm"><span class="sp-sm"> </span>software can do <em class="grad-text" style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;background-image:linear-gradient(90deg,#3D5CFF,#9B4DFF);padding-right:0.05em">for you</em>.</h2>
+    <p data-ai-lead style="max-width:672px;font-size:16px;color:rgba(255,255,255,0.7);line-height:1.65;margin-top:20px">We design and deploy AI agents and automation pipelines that read documents, answer customers, reconcile data, and run entire workflows — supervised, auditable, and integrated with the systems you already use.</p>
+
+    <div class="ai-grid" style="display:grid;gap:16px;margin-top:clamp(48px,4.5vw,64px);perspective:800px">
+      <div class="glass" data-ai-card style="position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
+        <span class="topline" aria-hidden="true" style="position:absolute;top:-1px;left:16px;right:16px;height:1px;background:linear-gradient(90deg,rgba(61,92,255,0),#3D5CFF,#9B4DFF,rgba(155,77,255,0))"></span>
+        <span style="width:44px;height:44px;border-radius:12px;background:rgba(61,92,255,0.12);display:grid;place-items:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#fgi1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fgi1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5CFF"></stop><stop offset="1" stop-color="#9B4DFF"></stop></linearGradient></defs><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+        </span>
+        <h3 style="font-size:16px;font-weight:600;margin-top:18px;letter-spacing:-0.01em">AI Agents &amp; Copilots</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6;margin-top:8px">Domain-trained assistants for support, sales, and operations that resolve tickets, qualify leads, and escalate with full context.</p>
+      </div>
+      <div class="glass" data-ai-card style="position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
+        <span class="topline" aria-hidden="true" style="position:absolute;top:-1px;left:16px;right:16px;height:1px;background:linear-gradient(90deg,rgba(61,92,255,0),#3D5CFF,#9B4DFF,rgba(155,77,255,0))"></span>
+        <span style="width:44px;height:44px;border-radius:12px;background:rgba(61,92,255,0.12);display:grid;place-items:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#fgi2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fgi2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5CFF"></stop><stop offset="1" stop-color="#9B4DFF"></stop></linearGradient></defs><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </span>
+        <h3 style="font-size:16px;font-weight:600;margin-top:18px;letter-spacing:-0.01em">Workflow &amp; Back-Office Automation</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6;margin-top:8px">Invoice processing, onboarding, approvals, reconciliation — orchestrated end-to-end with humans in the loop where it matters.</p>
+      </div>
+      <div class="glass" data-ai-card style="position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
+        <span class="topline" aria-hidden="true" style="position:absolute;top:-1px;left:16px;right:16px;height:1px;background:linear-gradient(90deg,rgba(61,92,255,0),#3D5CFF,#9B4DFF,rgba(155,77,255,0))"></span>
+        <span style="width:44px;height:44px;border-radius:12px;background:rgba(61,92,255,0.12);display:grid;place-items:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#fgi3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fgi3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5CFF"></stop><stop offset="1" stop-color="#9B4DFF"></stop></linearGradient></defs><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><circle cx="10.5" cy="14.5" r="2.5"></circle><path d="m12.3 16.3 2.2 2.2"></path></svg>
+        </span>
+        <h3 style="font-size:16px;font-weight:600;margin-top:18px;letter-spacing:-0.01em">Document Intelligence</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6;margin-top:8px">Extract, classify, and validate data from contracts, KYC docs, and forms with near-human accuracy at machine speed.</p>
+      </div>
+      <div class="glass" data-ai-card style="position:relative;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)">
+        <span class="topline" aria-hidden="true" style="position:absolute;top:-1px;left:16px;right:16px;height:1px;background:linear-gradient(90deg,rgba(61,92,255,0),#3D5CFF,#9B4DFF,rgba(155,77,255,0))"></span>
+        <span style="width:44px;height:44px;border-radius:12px;background:rgba(61,92,255,0.12);display:grid;place-items:center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#fgi4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="fgi4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5CFF"></stop><stop offset="1" stop-color="#9B4DFF"></stop></linearGradient></defs><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M9 13a4.5 4.5 0 0 0 3-4"></path><path d="M12 13h4"></path><path d="M12 18h6a2 2 0 0 1 2 2v1"></path><path d="M12 8h8"></path><path d="M16 8V5a2 2 0 0 1 2-2"></path><circle cx="16" cy="13" r="0.5"></circle><circle cx="18" cy="3" r="0.5"></circle><circle cx="20" cy="21" r="0.5"></circle><circle cx="20" cy="8" r="0.5"></circle></svg>
+        </span>
+        <h3 style="font-size:16px;font-weight:600;margin-top:18px;letter-spacing:-0.01em">Custom LLM Integrations</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6;margin-top:8px">RAG pipelines, fine-tuning, and evals on your private data — deployed on your cloud, governed by your policies.</p>
+      </div>
+    </div>
+
+    <div data-ai-chips class="edge-mask" style="overflow:hidden;margin-top:clamp(48px,4vw,56px)">
+      <div data-chip-track style="display:flex;width:max-content">
+        <div style="display:flex;align-items:center;gap:12px;padding-right:12px">
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Support first-response: 4h → 40s</span>
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Invoice processing: −85% manual effort</span>
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Lead qualification: 3× pipeline coverage</span>
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Document review: 12 min → 20 sec</span>
+        </div>
+        <div aria-hidden="true" style="display:flex;align-items:center;gap:12px;padding-right:12px">
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Support first-response: 4h → 40s</span>
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Invoice processing: −85% manual effort</span>
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Lead qualification: 3× pipeline coverage</span>
+          <span style="font-size:13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9999px;padding:8px 16px;white-space:nowrap;color:rgba(255,255,255,0.85)">Document review: 12 min → 20 sec</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-ai-cta style="margin-top:clamp(40px,4vw,48px)">
+      <button class="trb btn-white" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0E1116;font-size:14px;font-weight:500;border-radius:9999px;padding:10px 10px 10px 24px">
+        <span style="overflow:hidden;height:20px;display:block">
+          <span class="roll">
+            <span style="display:block;height:20px;line-height:20px">See AI in action — book a live demo</span>
+            <span style="display:block;height:20px;line-height:20px">See AI in action — book a live demo</span>
+          </span>
+        </span>
+        <span class="orb" style="width:30px;height:30px;border-radius:9999px;background:#0E1116;color:#fff;display:grid;place-items:center;flex:none">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="process" data-screen-label="Process" style="background:#fff;padding:clamp(64px,7.5vw,112px) 0 clamp(64px,6.5vw,96px);display:grid;align-content:center;min-height:72svh">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)">
+    <div class="folio"><span>Infolusion® Technology</span><span>04 / 06 — Method</span></div>
+    <div data-rv-badge style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(24px,3vw,32px)">
+      <span style="width:clamp(24px,2vw,28px);height:clamp(24px,2vw,28px);background:#0E1116;color:#fff;border-radius:9999px;display:grid;place-items:center;font-size:clamp(11px,0.9vw,12px);font-weight:600">4</span>
+      <span style="font-size:clamp(12px,1vw,13px);font-weight:500;border:1px solid #E5E7EB;border-radius:9999px;padding:clamp(4px,0.5vw,6px) clamp(12px,1.2vw,16px)">How we work</span>
+    </div>
+    <h2 data-rv-h2 style="font-size:clamp(1.5rem,4vw,3.2rem);font-weight:500;line-height:1.12;letter-spacing:-0.02em;margin-bottom:clamp(40px,5.5vw,80px)">A process that removes surprises.</h2>
+
+    <div style="position:relative">
+      <div class="proc-line" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:1px;background:#E5E7EB">
+        <span data-proc-fill style="display:block;height:100%;width:100%;background:#FF6B2C;transform-origin:left center;transform:scaleX(0)"></span>
+      </div>
+      <div class="proc-grid" style="padding-top:40px">
+        <div class="proc-step" data-proc-step data-rv-item>
+          <p class="proc-num" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(1.9rem,3vw,2.9rem);font-weight:500;letter-spacing:-0.04em;color:#D6D6D2">01</p>
+          <h3 style="font-size:19px;font-weight:600;margin-top:16px;letter-spacing:-0.01em">Discover</h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.6;margin-top:8px">Workshops, audits, and a scoped roadmap in week one.</p>
+        </div>
+        <div class="proc-step" data-proc-step data-rv-item>
+          <p class="proc-num" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(1.9rem,3vw,2.9rem);font-weight:500;letter-spacing:-0.04em;color:#D6D6D2">02</p>
+          <h3 style="font-size:19px;font-weight:600;margin-top:16px;letter-spacing:-0.01em">Design</h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.6;margin-top:8px">Prototypes you can click before a line of code.</p>
+        </div>
+        <div class="proc-step" data-proc-step data-rv-item>
+          <p class="proc-num" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(1.9rem,3vw,2.9rem);font-weight:500;letter-spacing:-0.04em;color:#D6D6D2">03</p>
+          <h3 style="font-size:19px;font-weight:600;margin-top:16px;letter-spacing:-0.01em">Build</h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.6;margin-top:8px">Weekly demos, transparent boards, senior engineers only.</p>
+        </div>
+        <div class="proc-step" data-proc-step data-rv-item>
+          <p class="proc-num" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(1.9rem,3vw,2.9rem);font-weight:500;letter-spacing:-0.04em;color:#D6D6D2">04</p>
+          <h3 style="font-size:19px;font-weight:600;margin-top:16px;letter-spacing:-0.01em">Launch</h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.6;margin-top:8px">Zero-drama releases with rollback plans and monitoring.</p>
+        </div>
+        <div class="proc-step" data-proc-step data-rv-item>
+          <p class="proc-num" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(1.9rem,3vw,2.9rem);font-weight:500;letter-spacing:-0.04em;color:#D6D6D2">05</p>
+          <h3 style="font-size:19px;font-weight:600;margin-top:16px;letter-spacing:-0.01em">Scale</h3>
+          <p style="font-size:14px;color:#4B5563;line-height:1.6;margin-top:8px">Optimization, automation, and a team that stays.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" data-screen-label="Featured work" style="background:#F5F5F5;padding:clamp(64px,7.5vw,112px) 0">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)">
+    <div class="folio"><span>Infolusion® Technology</span><span>05 / 06 — Selected work</span></div>
+    <div data-rv-badge style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(24px,3vw,32px)">
+      <span style="width:clamp(24px,2vw,28px);height:clamp(24px,2vw,28px);background:#0E1116;color:#fff;border-radius:9999px;display:grid;place-items:center;font-size:clamp(11px,0.9vw,12px);font-weight:600">5</span>
+      <span style="font-size:clamp(12px,1vw,13px);font-weight:500;border:1px solid #D1D5DB;border-radius:9999px;padding:clamp(4px,0.5vw,6px) clamp(12px,1.2vw,16px)">Featured client work</span>
+    </div>
+    <h2 class="hero-h1" data-rv-h2 style="font-weight:500;line-height:1.1;letter-spacing:-0.03em;margin-bottom:clamp(40px,4.5vw,64px)">Our projects</h2>
+
+    <div class="work-grid" style="display:grid;gap:clamp(20px,2vw,28px)">
+      <div class="wk-card" data-wk-card onMouseEnter="{{ caseEnter }}" onMouseLeave="{{ caseLeave }}" style="cursor:pointer">
+        <div style="position:relative;overflow:hidden;border-radius:16px;aspect-ratio:329/246;background:#1a1d2e">
+          <img data-case-img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="VeriPass — biometric access-control platform dashboard" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;transform-origin:center">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,29,46,0.1),rgba(26,29,46,0.45))"></span>
+          <span class="xp" style="position:absolute;bottom:16px;left:16px;display:inline-flex;align-items:center;gap:8px;height:36px;background:#fff;color:#0E1116;border-radius:9999px;padding:0 8px;overflow:hidden">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-left:2px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <span class="xp-label" style="font-size:13px;font-weight:500;white-space:nowrap;padding-right:8px">View case study</span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:18px">
+          <h3 style="font-size:clamp(17px,1.4vw,20px);font-weight:600;letter-spacing:-0.015em">VeriPass</h3>
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9CA3AF;white-space:nowrap">2024 · Access control</span>
+        </div>
+        <p style="font-size:clamp(13px,1vw,14px);color:#4B5563;margin-top:8px;line-height:1.6;max-width:560px">Biometric access-control platform unifying multi-brand devices under one adapter architecture — 30+ sites, zero-downtime rollout.</p>
+      </div>
+
+      <div class="wk-card" data-wk-card onMouseEnter="{{ caseEnter }}" onMouseLeave="{{ caseLeave }}" style="cursor:pointer">
+        <div style="position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1/1;background:#3a3d4e">
+          <img data-case-img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="LedgerFlow — AI invoice-processing engine, finance documents and calculator" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;transform-origin:center">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,61,78,0.1),rgba(58,61,78,0.45))"></span>
+          <span class="xp" style="position:absolute;bottom:16px;left:16px;display:inline-flex;align-items:center;gap:8px;height:36px;background:#0E1116;color:#fff;border-radius:9999px;padding:0 8px;overflow:hidden">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-left:2px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <span class="xp-label" style="font-size:13px;font-weight:500;white-space:nowrap;padding-right:8px">Learn more</span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:18px">
+          <h3 style="font-size:clamp(17px,1.4vw,20px);font-weight:600;letter-spacing:-0.015em">LedgerFlow</h3>
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9CA3AF;white-space:nowrap">2025 · AI Finance</span>
+        </div>
+        <p style="font-size:clamp(13px,1vw,14px);color:#4B5563;margin-top:8px;line-height:1.6;max-width:560px">AI invoice-processing engine that cut a finance team's manual entry by 85% in eight weeks.</p>
+      </div>
+
+      <div class="wk-card" data-wk-card onMouseEnter="{{ caseEnter }}" onMouseLeave="{{ caseLeave }}" style="cursor:pointer">
+        <div style="position:relative;overflow:hidden;border-radius:16px;aspect-ratio:1/1;background:#2e1d2e">
+          <img data-case-img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="BookMyArena — event-ticketing platform, concert crowd at a live venue" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;transform-origin:center">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,29,46,0.1),rgba(46,29,46,0.45))"></span>
+          <span class="xp" style="position:absolute;bottom:16px;left:16px;display:inline-flex;align-items:center;gap:8px;height:36px;background:#fff;color:#0E1116;border-radius:9999px;padding:0 8px;overflow:hidden">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-left:2px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <span class="xp-label" style="font-size:13px;font-weight:500;white-space:nowrap;padding-right:8px">View case study</span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:18px">
+          <h3 style="font-size:clamp(17px,1.4vw,20px);font-weight:600;letter-spacing:-0.015em">BookMyArena</h3>
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9CA3AF;white-space:nowrap">2024 · Ticketing</span>
+        </div>
+        <p style="font-size:clamp(13px,1vw,14px);color:#4B5563;margin-top:8px;line-height:1.6;max-width:560px">Event-ticketing microservices platform handling 50K concurrent seat locks with Redis and Kafka.</p>
+      </div>
+
+      <div class="wk-card" data-wk-card onMouseEnter="{{ caseEnter }}" onMouseLeave="{{ caseLeave }}" style="cursor:pointer">
+        <div style="position:relative;overflow:hidden;border-radius:16px;aspect-ratio:329/246;background:#1d2e26">
+          <img data-case-img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="FitMark — fitness platform, athlete training with app tracking" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;transform-origin:center">
+          <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,46,38,0.1),rgba(29,46,38,0.45))"></span>
+          <span class="xp" style="position:absolute;bottom:16px;left:16px;display:inline-flex;align-items:center;gap:8px;height:36px;background:#0E1116;color:#fff;border-radius:9999px;padding:0 8px;overflow:hidden">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-left:2px"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <span class="xp-label" style="font-size:13px;font-weight:500;white-space:nowrap;padding-right:8px">Learn more</span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:18px">
+          <h3 style="font-size:clamp(17px,1.4vw,20px);font-weight:600;letter-spacing:-0.015em">FitMark</h3>
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9CA3AF;white-space:nowrap">2025 · Consumer fitness</span>
+        </div>
+        <p style="font-size:clamp(13px,1vw,14px);color:#4B5563;margin-top:8px;line-height:1.6;max-width:560px">Fitness platform with meal-plan tracking, trainer dashboards, and UPI cashback — 4.8★ across app stores.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="insights" data-screen-label="Testimonials" style="background:#fff;padding:clamp(72px,9vw,140px) 0;display:grid;align-content:center;min-height:74svh">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)">
+    <div class="folio"><span>Infolusion® Technology</span><span>06 / 06 — Client signals</span></div>
+    <div data-rv-badge style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(24px,3vw,32px)">
+      <span style="width:clamp(24px,2vw,28px);height:clamp(24px,2vw,28px);background:#0E1116;color:#fff;border-radius:9999px;display:grid;place-items:center;font-size:clamp(11px,0.9vw,12px);font-weight:600">6</span>
+      <span style="font-size:clamp(12px,1vw,13px);font-weight:500;border:1px solid #E5E7EB;border-radius:9999px;padding:clamp(4px,0.5vw,6px) clamp(12px,1.2vw,16px)">What clients say</span>
+    </div>
+
+    <div aria-hidden="true" class="qmark">“</div>
+    <div data-rv-item style="display:grid;margin-top:20px">
+      <figure data-quote style="grid-area:1/1;opacity:1;transition:opacity .5s ease;margin:0">
+        <blockquote data-quote-text style="font-size:clamp(1.45rem,2.9vw,2.35rem);font-weight:500;line-height:1.35;letter-spacing:-0.015em;max-width:840px">"Infolusion didn't just build our platform — they questioned our assumptions and made the product better."</blockquote>
+        <figcaption style="font-size:14px;margin-top:24px"><span style="font-weight:600">Operations Director</span><span style="color:#6B7280">, logistics client</span></figcaption>
+      </figure>
+      <figure data-quote style="grid-area:1/1;opacity:0;pointer-events:none;transition:opacity .5s ease;margin:0">
+        <blockquote data-quote-text style="font-size:clamp(1.45rem,2.9vw,2.35rem);font-weight:500;line-height:1.35;letter-spacing:-0.015em;max-width:840px">"The AI automation paid for itself in the first quarter. We stopped hiring for data entry."</blockquote>
+        <figcaption style="font-size:14px;margin-top:24px"><span style="font-weight:600">CFO</span><span style="color:#6B7280">, fintech client</span></figcaption>
+      </figure>
+      <figure data-quote style="grid-area:1/1;opacity:0;pointer-events:none;transition:opacity .5s ease;margin:0">
+        <blockquote data-quote-text style="font-size:clamp(1.45rem,2.9vw,2.35rem);font-weight:500;line-height:1.35;letter-spacing:-0.015em;max-width:840px">"Weekly demos, honest estimates, senior people. It's how every vendor should work."</blockquote>
+        <figcaption style="font-size:14px;margin-top:24px"><span style="font-weight:600">CTO</span><span style="color:#6B7280">, healthcare client</span></figcaption>
+      </figure>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:clamp(32px,3.5vw,48px)">
+      <button class="dot active" data-dot="0" aria-label="Show testimonial 1" onClick="{{ dotClick }}"></button>
+      <button class="dot" data-dot="1" aria-label="Show testimonial 2" onClick="{{ dotClick }}"></button>
+      <button class="dot" data-dot="2" aria-label="Show testimonial 3" onClick="{{ dotClick }}"></button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" data-screen-label="CTA band" style="position:relative;background:#0E1116;color:#fff;padding:clamp(80px,10vw,140px) 0;overflow:hidden;display:grid;align-content:center;min-height:78svh">
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 100%,rgba(61,92,255,0.22),transparent 55%),radial-gradient(ellipse at 100% 80%,rgba(155,77,255,0.14),transparent 50%)"></div>
+  <div class="grain" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:0.04"></div>
+  <div style="position:relative;max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px);text-align:center">
+    <h2 data-rv-h2 style="font-size:clamp(2rem,5.4vw,4.4rem);font-weight:500;line-height:1.06;letter-spacing:-0.03em;max-width:1000px;margin:0 auto">Have an idea worth building?<br class="br-sm"><span class="sp-sm"> </span>Let's <em class="grad-text" style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;background-image:linear-gradient(90deg,#3D5CFF,#9B4DFF);padding-right:0.04em">fuse</em> it with intelligence.</h2>
+    <div data-rv-item style="margin-top:clamp(36px,4.5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px">
+      <button class="trb btn-orange magnet" onClick="{{ navTo }}" data-target="#hero" style="display:inline-flex;align-items:center;gap:12px;background:#FF6B2C;color:#fff;font-size:14px;font-weight:500;border-radius:9999px;padding:10px 10px 10px 24px">
+        <span style="overflow:hidden;height:20px;display:block">
+          <span class="roll">
+            <span style="display:block;height:20px;line-height:20px">Start a project</span>
+            <span style="display:block;height:20px;line-height:20px">Start a project</span>
+          </span>
+        </span>
+        <span class="orb" style="width:30px;height:30px;border-radius:9999px;background:#fff;color:#FF6B2C;display:grid;place-items:center;flex:none">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </span>
+      </button>
+      <button class="mail-pill" onClick="{{ copyEmail }}" aria-label="Copy email address hello@infolusion.tech" style="display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:14px;font-weight:500;border-radius:9999px;padding:12px 22px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        <sc-if value="{{ notCopied }}" hint-placeholder-val="{{ true }}"><span>hello@infolusion.tech</span></sc-if>
+        <sc-if value="{{ copied }}" hint-placeholder-val="{{ false }}"><span>Copied ✓</span></sc-if>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer" style="background:#0E1116;color:#fff;border-top:1px solid rgba(255,255,255,0.1);padding:56px 0 32px">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)">
+    <div class="foot-grid">
+      <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+        <span style="display:flex;align-items:center;gap:10px">
+          <span style="width:36px;height:36px;background:#fff;color:#0E1116;border-radius:9999px;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:-0.02em">IN</span>
+          <span style="display:flex;flex-direction:column;line-height:1.15">
+            <span style="font-size:14px;font-weight:600;letter-spacing:-0.01em">Infolusion</span>
+            <span style="font-size:11px;color:rgba(255,255,255,0.5)">Technology</span>
+          </span>
+        </span>
+        <p style="font-size:14px;color:rgba(255,255,255,0.6);line-height:1.6">Engineering software.<br>Fusing intelligence.</p>
+        <p style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.5)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>Hyderabad, India · <span>{{ time }}</span> IST</span>
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.4);margin-bottom:18px;font-weight:600">Services</h3>
+        <ul style="display:flex;flex-direction:column;gap:12px">
+          <li><a class="foot-link" href="#services" onClick="{{ navTo }}" data-target="#services" style="font-size:14px;color:rgba(255,255,255,0.75)">Custom Software</a></li>
+          <li><a class="foot-link" href="#services" onClick="{{ navTo }}" data-target="#services" style="font-size:14px;color:rgba(255,255,255,0.75)">Web &amp; E-Commerce</a></li>
+          <li><a class="foot-link" href="#services" onClick="{{ navTo }}" data-target="#services" style="font-size:14px;color:rgba(255,255,255,0.75)">Mobile Apps</a></li>
+          <li><a class="foot-link" href="#ai-automations" onClick="{{ navTo }}" data-target="#ai-automations" style="font-size:14px;color:rgba(255,255,255,0.75)">AI Automations</a></li>
+          <li><a class="foot-link" href="#services" onClick="{{ navTo }}" data-target="#services" style="font-size:14px;color:rgba(255,255,255,0.75)">Cloud &amp; DevOps</a></li>
+          <li><a class="foot-link" href="#services" onClick="{{ navTo }}" data-target="#services" style="font-size:14px;color:rgba(255,255,255,0.75)">Dedicated Teams</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.4);margin-bottom:18px;font-weight:600">Company</h3>
+        <ul style="display:flex;flex-direction:column;gap:12px">
+          <li><a class="foot-link" href="#about" onClick="{{ navTo }}" data-target="#about" style="font-size:14px;color:rgba(255,255,255,0.75)">About</a></li>
+          <li><a class="foot-link" href="#work" onClick="{{ navTo }}" data-target="#work" style="font-size:14px;color:rgba(255,255,255,0.75)">Work</a></li>
+          <li><a class="foot-link" href="#process" onClick="{{ navTo }}" data-target="#process" style="font-size:14px;color:rgba(255,255,255,0.75)">Process</a></li>
+          <li><a class="foot-link" href="#contact" onClick="{{ navTo }}" data-target="#contact" style="font-size:14px;color:rgba(255,255,255,0.75)">Careers</a></li>
+          <li><a class="foot-link" href="#insights" onClick="{{ navTo }}" data-target="#insights" style="font-size:14px;color:rgba(255,255,255,0.75)">Insights</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.4);margin-bottom:18px;font-weight:600">Connect</h3>
+        <ul style="display:flex;flex-direction:column;gap:12px">
+          <li><a class="foot-link" href="#contact" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.75)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            LinkedIn</a></li>
+          <li><a class="foot-link" href="#contact" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.75)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            GitHub</a></li>
+          <li><a class="foot-link" href="#contact" onClick="{{ navTo }}" data-target="#contact" style="display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.75)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+            X</a></li>
+          <li><button class="foot-link" onClick="{{ copyEmail }}" aria-label="Copy email address" style="display:inline-flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,0.75)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            Email</button></li>
+        </ul>
+      </div>
+    </div>
+    <div aria-hidden="true" class="stroke-word" style="font-size:clamp(3.2rem,12.5vw,11.5rem);text-align:center;margin-top:clamp(48px,6vw,80px)">INFOLUSION</div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);margin-top:clamp(24px,3vw,40px);padding-top:24px">
+      <p style="font-size:12px;color:rgba(255,255,255,0.4)">© 2026 Infolusion Technology Pvt Ltd. All rights reserved.</p>
+      <p class="fable" style="font-size:12px;color:rgba(255,255,255,0.4);cursor:default">Crafted with Claude <span class="fable-grad">Fable 5</span></p>
+    </div>
+  </div>
+</footer></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;liveShaders&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Hero&quot;, &quot;description&quot;: &quot;Animated WebGL hero background (swirl + chroma flow + fluted glass + grain). Off = static CSS gradient.&quot;},
+  &quot;pinShowpiece&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Motion&quot;},
+  &quot;motion&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;full&quot;, &quot;minimal&quot;], &quot;default&quot;: &quot;full&quot;, &quot;tsType&quot;: &quot;\&quot;full\&quot; | \&quot;minimal\&quot;&quot;, &quot;section&quot;: &quot;Motion&quot;}
+}">
+class Component extends DCLogic {
+  state = { time: "--:--", menuOpen: false, copied: false };
+
+  componentDidMount() {
+    this._q = 0;
+    this._quickMap = new Map();
+    this._motionOn = false;
+    this.tick();
+    this._clock = setInterval(() => this.tick(), 1000);
+    this.startQuoteTimer();
+    this.bootMotion();
+    this._onLoad = () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); };
+    window.addEventListener("load", this._onLoad);
+    // Don't rotate quotes while hidden — rAF is suspended, so timelines would pile up frozen
+    this._onVis = () => {
+      if (document.hidden) clearInterval(this._quoteTimer);
+      else { this.quoteReset(this._q || 0); this.startQuoteTimer(); }
+    };
+    document.addEventListener("visibilitychange", this._onVis);
+    if (this.props.liveShaders ?? true) this.mountShaders();
+  }
+
+  componentWillUnmount() {
+    clearInterval(this._clock);
+    clearInterval(this._quoteTimer);
+    clearTimeout(this._cpT);
+    clearTimeout(this._wdT);
+    window.removeEventListener("load", this._onLoad);
+    document.removeEventListener("visibilitychange", this._onVis);
+    if (this._ctx) { try { this._ctx.revert(); } catch (e) {} this._ctx = null; }
+    if (this._shaderReactRoot) { try { this._shaderReactRoot.unmount(); } catch (e) {} this._shaderReactRoot = null; }
+  }
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.motion !== this.props.motion || prevProps.pinShowpiece !== this.props.pinShowpiece) {
+      this.bootMotion();
+    }
+    if (prevProps.liveShaders !== this.props.liveShaders) {
+      const on = this.props.liveShaders ?? true;
+      const root = document.querySelector("[data-shader-root]");
+      if (on) { this.mountShaders(); if (root && this._shadersMounted) { root.style.opacity = "1"; this.setFallbackLayers(false); } }
+      else if (root) { root.style.opacity = "0"; this.setFallbackLayers(true); }
+    }
+  }
+
+  // Tear down whatever shader stack is live and restore the CSS approximation
+  killShaders() {
+    if (this._shaderReactRoot) { try { this._shaderReactRoot.unmount(); } catch (e) {} this._shaderReactRoot = null; }
+    const root = document.querySelector("[data-shader-root]");
+    if (root) {
+      root.style.opacity = "0";
+      root.querySelectorAll("shader-hero").forEach((el) => el.remove());
+    }
+    this._shadersMounted = false;
+    this.setFallbackLayers(true);
+  }
+
+  // Fade the CSS approximation in/out (it doubles as no-WebGL / import-failure fallback)
+  setFallbackLayers(show) {
+    document.querySelectorAll(".blobA,.blobB,.blobC,.flute").forEach((el) => {
+      el.style.transition = "opacity 1.2s ease";
+      el.style.opacity = show ? "" : "0";
+    });
+  }
+
+  // The spec'd stack from the `shaders` npm package (shaders/react), via ESM CDN.
+  // Fallback chain: shaders/react → @paper-design/shaders-react → local shader-hero.js canvas.
+  async mountShaders() {
+    if (this._shadersMounted || this._shaderLoading) return;
+    const root = document.querySelector("[data-shader-root]");
+    if (!root) { setTimeout(() => this.mountShaders(), 300); return; }
+    this._shaderLoading = true;
+    try {
+      const R = await import("https://esm.sh/react@18.3.1");
+      const RD = await import("https://esm.sh/react-dom@18.3.1/client");
+      let S = null;
+      try { S = await import("https://esm.sh/shaders/react?deps=react@18.3.1"); }
+      catch (e1) { S = await import("https://esm.sh/@paper-design/shaders-react?deps=react@18.3.1"); }
+      const h = R.createElement || (R.default && R.default.createElement);
+      const createRoot = RD.createRoot || (RD.default && RD.default.createRoot);
+      const stack = [];
+      if (S.Swirl) stack.push(h(S.Swirl, { key: "sw", colorA: "#ffffff", colorB: "#eef0f4", detail: 1.7 }));
+      if (S.ChromaFlow) stack.push(h(S.ChromaFlow, { key: "cf", baseColor: "#ffffff", downColor: "#3D5CFF", leftColor: "#3D5CFF", rightColor: "#3D5CFF", upColor: "#3D5CFF", momentum: 13, radius: 3.5 }));
+      if (S.FlutedGlass) stack.push(h(S.FlutedGlass, { key: "fg", aberration: 0.61, angle: 31, frequency: 8, highlight: 0.12, highlightSoftness: 0, lightAngle: -90, refraction: 4, shape: "rounded", softness: 1, speed: 0.15 }));
+      if (S.FilmGrain) stack.push(h(S.FilmGrain, { key: "gr", strength: 0.05 }));
+      console.log("[shaders] pkg loaded; components:", ["Swirl", "ChromaFlow", "FlutedGlass", "FilmGrain"].filter((k) => S[k]).join(","), "Shader root:", !!S.Shader);
+      if (!stack.length || !h || !createRoot) throw new Error("shaders pkg empty");
+      const wrapStyle = { position: "absolute", inset: 0, width: "100%", height: "100%" };
+      const tree = S.Shader ? h(S.Shader, { style: wrapStyle }, stack) : h("div", { style: wrapStyle }, stack);
+      this._shaderReactRoot = createRoot(root);
+      this._shaderReactRoot.render(tree);
+      // Verify a live canvas actually appeared before trusting the mount
+      await new Promise((r) => setTimeout(r, 700));
+      const cv = root.querySelector("canvas");
+      if (!cv || !cv.width) throw new Error("no live canvas after mount");
+      console.log("[shaders] canvas ok", cv.width + "x" + cv.height);
+      this._shadersMounted = true;
+      this._shaderLoading = false;
+      if (this.props.liveShaders ?? true) {
+        root.style.opacity = "1";
+        this.setFallbackLayers(false);
+      }
+    } catch (e) {
+      this._shaderLoading = false;
+      if (this._shaderReactRoot) { try { this._shaderReactRoot.unmount(); } catch (e2) {} this._shaderReactRoot = null; }
+      console.warn("[shaders] package unavailable, using local canvas fallback:", e && e.message);
+      try {
+        await new Promise((res, rej) => {
+          if (customElements.get("shader-hero")) return res();
+          const sc = document.createElement("script");
+          sc.src = "./shader-hero.js"; sc.onload = res; sc.onerror = rej;
+          document.head.appendChild(sc);
+        });
+        const el = document.createElement("shader-hero");
+        el.style.cssText = "position:absolute;inset:0";
+        root.appendChild(el);
+        this._shadersMounted = true;
+        requestAnimationFrame(() => { root.style.opacity = "1"; this.setFallbackLayers(false); });
+      } catch (e2) { /* CSS layers remain visible */ }
+    }
+  }
+
+  tick() {
+    let t = "--:--";
+    try {
+      t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date());
+    } catch (e) {}
+    if (t !== this.state.time) this.setState({ time: t });
+  }
+
+  startQuoteTimer() {
+    clearInterval(this._quoteTimer);
+    this._quoteTimer = setInterval(() => this.rotateQuote(((this._q || 0) + 1) % 3), 6000);
+  }
+
+  // ---------- GSAP MOTION SYSTEM ----------
+  bootMotion() {
+    let t1 = 0, t2 = 0;
+    const attempt = () => {
+      if (window.gsap && window.ScrollTrigger) {
+        if (!window.SplitText && !this._stInjected) {
+          this._stInjected = true;
+          const s = document.createElement("script");
+          s.src = "https://unpkg.com/gsap@3.13.0/dist/SplitText.min.js";
+          document.head.appendChild(s);
+        }
+        if (!window.SplitText && t2++ < 25) { setTimeout(attempt, 120); return; }
+        const go = () => this.initMotion();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go).catch(go);
+        else go();
+      } else if (t1++ < 200) setTimeout(attempt, 50);
+    };
+    attempt();
+  }
+
+  initMotion() {
+    const g = window.gsap;
+    if (!g || !window.ScrollTrigger) return;
+    g.registerPlugin(window.ScrollTrigger);
+    if (window.SplitText) g.registerPlugin(window.SplitText);
+    if (this._ctx) { try { this._ctx.revert(); } catch (e) {} this._ctx = null; }
+    this._motionOn = false;
+    this._qWords = null;
+    g.defaults({ ease: "power3.out", duration: 1 });
+    const comp = this;
+    const q = (s) => document.querySelector(s);
+    const qa = (s) => Array.from(document.querySelectorAll(s));
+
+    this._ctx = g.context(() => {
+      const mm = g.matchMedia();
+      mm.add({
+        desk: "(min-width: 768px)",
+        fine: "(pointer: fine)",
+        noPref: "(prefers-reduced-motion: no-preference)"
+      }, (c) => {
+        const { desk, fine, noPref } = c.conditions;
+        const full = noPref && (comp.props.motion || "full") !== "minimal";
+        const cleanups = [];
+        if (!full) return () => {};
+        comp._motionOn = true;
+
+        const ST = window.SplitText;
+        const splitLines = (el) => {
+          if (!el || !ST) return null;
+          try { const s = new ST(el, { type: "lines", mask: "lines" }); return s && s.lines && s.lines.length ? s : null; }
+          catch (e) { return null; }
+        };
+
+        // 9. Marquee + AI chip ticker (gsap.ticker driven, hover decelerates)
+        const mq = comp.makeTicker("[data-mq-track]", 0.0278, true); if (mq) cleanups.push(mq);
+        const ch = comp.makeTicker("[data-chip-track]", 0.016, true); if (ch) cleanups.push(ch);
+
+        // 1. Hero load choreography
+        const nav = q("[data-nav]"), eyebrow = q("[data-eyebrow]"), h1 = q("[data-hero-h1]"),
+              sub = q("[data-hero-sub]"), ctas = q("[data-hero-ctas]"), badge = q("[data-hero-badge]");
+        const heroTl = g.timeline();
+        if (nav) heroTl.from(nav, { y: -24, opacity: 0, duration: 0.8 }, 0);
+        if (eyebrow) heroTl.from(eyebrow, { y: 16, opacity: 0, duration: 0.7 }, 0.15);
+        const hSplit = desk ? splitLines(h1) : null;
+        if (hSplit) heroTl.from(hSplit.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: "power4.out" }, 0.25);
+        else if (h1) heroTl.from(h1, { y: 26, opacity: 0, duration: 1 }, 0.25);
+        const late = [sub, ctas].filter(Boolean);
+        if (late.length) heroTl.from(late, { y: 24, opacity: 0, duration: 0.9, stagger: 0.08 }, "-=0.6");
+        if (badge) heroTl.from(badge, { scale: 0.9, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, "-=0.5");
+        if (hSplit) heroTl.call(() => { try { hSplit.revert(); } catch (e) {} });
+        const gw = q("[data-grad-word]");
+        if (gw) g.to(gw, { backgroundPosition: "200% 50%", duration: 5, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+        // 3. Hero shader parallax on leave
+        const hero = q("#hero"), shw = q("[data-shader-wrap]");
+        if (desk && hero && shw) g.to(shw, { yPercent: 15, scale: 1.05, ease: "none",
+          scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 } });
+
+        // 2. Signature scroll reveal
+        const reveal = (sec) => {
+          if (!sec) return;
+          const b = sec.querySelector("[data-rv-badge]");
+          const h2 = sec.querySelector("[data-rv-h2]");
+          const items = Array.from(sec.querySelectorAll("[data-rv-item]"));
+          const tl = g.timeline({ scrollTrigger: { trigger: sec, start: "top 75%", once: true } });
+          if (b) tl.from(b, { x: -16, opacity: 0, duration: 0.7 }, 0);
+          const sp = desk ? splitLines(h2) : null;
+          if (sp) tl.from(sp.lines, { yPercent: 110, duration: 1, stagger: 0.1, ease: "power4.out" }, 0.08);
+          else if (h2) tl.from(h2, { y: 26, opacity: 0, duration: 0.9 }, 0.08);
+          if (items.length) tl.from(items, { y: 32, opacity: 0, stagger: 0.08, duration: 0.9, clearProps: "all" }, h2 ? "-=0.65" : 0.1);
+          if (sp) tl.call(() => { try { sp.revert(); } catch (e) {} });
+        };
+        ["#about", "#services", "#process", "#work", "#insights", "#contact"].forEach((id) => reveal(q(id)));
+
+        // 3. Parallax depth on large images
+        if (desk) qa("[data-plx]").forEach((img) => {
+          const wrap = img.closest("[data-plx-wrap]") || img.parentElement;
+          g.fromTo(img, { yPercent: -12 }, { yPercent: 0, ease: "none", force3D: true,
+            scrollTrigger: { trigger: wrap, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+        });
+
+        // 4. Counters
+        qa("[data-count]").forEach((el) => {
+          const end = parseFloat(el.getAttribute("data-count") || "0");
+          const obj = { v: 0 };
+          el.textContent = "0";
+          g.to(obj, { v: end, duration: 2, ease: "power2.out", snap: { v: 1 },
+            onUpdate: () => { el.textContent = String(Math.round(obj.v)); },
+            scrollTrigger: { trigger: el, start: "top 80%", once: true } });
+        });
+
+        // 5. AI Automations showpiece
+        const ai = q("#ai-automations");
+        if (ai) {
+          const glow = ai.querySelector("[data-glow]");
+          const aiBadge = ai.querySelector("[data-rv-badge]");
+          const aiH2 = ai.querySelector("[data-rv-h2]");
+          const lead = ai.querySelector("[data-ai-lead]");
+          const cards = Array.from(ai.querySelectorAll("[data-ai-card]"));
+          const chips = ai.querySelector("[data-ai-chips]");
+          const cta = ai.querySelector("[data-ai-cta]");
+          const pin = desk && (comp.props.pinShowpiece ?? true);
+          if (pin) {
+            const tl = g.timeline({ scrollTrigger: { trigger: ai, start: "top top", end: "+=60%", pin: true, scrub: 1, anticipatePin: 1 } });
+            if (glow) tl.fromTo(glow, { scale: 0.6, xPercent: -6 }, { scale: 1, xPercent: 4, ease: "none", duration: 1 }, 0);
+            if (aiBadge) tl.from(aiBadge, { x: -16, opacity: 0, duration: 0.12 }, 0);
+            const sp = splitLines(aiH2);
+            if (sp) tl.from(sp.lines, { yPercent: 110, stagger: 0.05, duration: 0.2, ease: "power4.out" }, 0.02);
+            else if (aiH2) tl.from(aiH2, { y: 30, opacity: 0, duration: 0.18 }, 0.02);
+            if (lead) tl.from(lead, { y: 24, opacity: 0, duration: 0.14 }, 0.18);
+            if (cards.length) tl.from(cards, { y: 60, opacity: 0, rotateX: 8, transformPerspective: 800, transformOrigin: "50% 100%", stagger: 0.08, duration: 0.24 }, 0.26);
+            if (chips) tl.from(chips, { x: 90, opacity: 0, duration: 0.2 }, 0.6);
+            if (cta) tl.from(cta, { y: 20, opacity: 0, duration: 0.14 }, 0.74);
+          } else {
+            const tl = g.timeline({ scrollTrigger: { trigger: ai, start: "top 70%", once: true } });
+            if (aiBadge) tl.from(aiBadge, { x: -16, opacity: 0, duration: 0.7 }, 0);
+            const sp = desk ? splitLines(aiH2) : null;
+            if (sp) tl.from(sp.lines, { yPercent: 110, duration: 1, stagger: 0.1, ease: "power4.out" }, 0.08);
+            else if (aiH2) tl.from(aiH2, { y: 26, opacity: 0, duration: 0.9 }, 0.08);
+            if (lead) tl.from(lead, { y: 24, opacity: 0, duration: 0.8 }, "-=0.6");
+            if (cards.length) tl.from(cards, { y: 48, opacity: 0, rotateX: 8, transformPerspective: 800, transformOrigin: "50% 100%", stagger: 0.1, duration: 0.9 }, "-=0.5");
+            if (chips) tl.from(chips, { x: 60, opacity: 0, duration: 0.8 }, "-=0.5");
+            if (cta) tl.from(cta, { y: 20, opacity: 0, duration: 0.7 }, "-=0.5");
+            if (sp) tl.call(() => { try { sp.revert(); } catch (e) {} });
+          }
+          if (glow) g.to(glow, { opacity: 0.85, duration: 2.4, yoyo: true, repeat: -1, ease: "sine.inOut" });
+        }
+
+        // 6. Process progress line
+        const proc = q("#process");
+        const fill = q("[data-proc-fill]");
+        const steps = qa("[data-proc-step]");
+        if (proc && fill && desk) {
+          g.fromTo(fill, { scaleX: 0 }, { scaleX: 1, ease: "none",
+            scrollTrigger: { trigger: proc, start: "top 70%", end: "bottom 60%", scrub: 0.8,
+              onUpdate: (self) => { steps.forEach((s, i) => s.classList.toggle("is-active", self.progress >= (i + 0.55) / steps.length)); } } });
+        }
+
+        // 7. Case-study entrances (hover handled by quickTo via template events)
+        qa("[data-wk-card]").forEach((card, i) => {
+          g.from(card, { x: i % 2 === 0 ? -40 : 40, opacity: 0, duration: 1, clearProps: "all",
+            scrollTrigger: { trigger: card, start: "top 82%", once: true } });
+        });
+
+        // 10. Testimonial word splits (rotation uses them)
+        if (ST) {
+          try { comp._qWords = qa("[data-quote-text]").map((el) => new ST(el, { type: "words" }).words); }
+          catch (e) { comp._qWords = null; }
+        }
+
+        // 8. Magnetic CTAs
+        if (desk && fine) {
+          const mags = qa(".magnet");
+          if (mags.length) {
+            const items = mags.map((el) => ({ el,
+              qx: g.quickTo(el, "x", { duration: 0.35, ease: "power3" }),
+              qy: g.quickTo(el, "y", { duration: 0.35, ease: "power3" }), inside: false }));
+            const mv = (e) => {
+              items.forEach((it) => {
+                const r = it.el.getBoundingClientRect();
+                const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+                const rad = Math.max(r.width, r.height) / 2 + 60;
+                if (Math.hypot(dx, dy) < rad) {
+                  it.inside = true;
+                  it.qx(g.utils.clamp(-8, 8, dx * 0.15));
+                  it.qy(g.utils.clamp(-8, 8, dy * 0.15));
+                } else if (it.inside) {
+                  it.inside = false;
+                  g.to(it.el, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1,0.4)", overwrite: true });
+                }
+              });
+            };
+            document.addEventListener("mousemove", mv, { passive: true });
+            cleanups.push(() => document.removeEventListener("mousemove", mv));
+          }
+        }
+
+        setTimeout(() => { try { window.ScrollTrigger.refresh(); } catch (e) {} }, 100);
+        return () => { cleanups.forEach((f) => f && f()); };
+      });
+    });
+    // Watchdog: a crashed third-party render loop that throws every frame aborts the
+    // remaining rAF callbacks in that frame, freezing GSAP's ticker. If the ticker is
+    // starved, kill the shader stack; if still frozen, revert all intro tweens so no
+    // content is left stuck invisible.
+    clearTimeout(this._wdT);
+    const t0 = g.ticker.time;
+    this._wdT = setTimeout(() => {
+      if (!this._motionOn || document.visibilityState !== "visible") return;
+      if (g.ticker.time - t0 < 0.5) {
+        this.killShaders();
+        try { g.ticker.wake(); } catch (e) {}
+        setTimeout(() => {
+          if (g.ticker.time - t0 < 0.6 && this._ctx) {
+            try { this._ctx.revert(); } catch (e) {}
+            this._ctx = null;
+            this._motionOn = false;
+          }
+        }, 900);
+      }
+    }, 2500);
+  }
+
+  makeTicker(sel, speed, hoverSlow) {
+    const g = window.gsap;
+    const track = document.querySelector(sel);
+    if (!g || !track) return null;
+    const state = { f: 1 };
+    let x = 0;
+    const fn = () => { x -= speed * state.f * g.ticker.deltaRatio(60); g.set(track, { xPercent: g.utils.wrap(-50, 0, x) }); };
+    g.ticker.add(fn);
+    let enter = null, leave = null;
+    const wrapEl = track.parentElement;
+    if (hoverSlow && wrapEl) {
+      enter = () => g.to(state, { f: 0.2, duration: 0.6, overwrite: true });
+      leave = () => g.to(state, { f: 1, duration: 0.6, overwrite: true });
+      wrapEl.addEventListener("mouseenter", enter);
+      wrapEl.addEventListener("mouseleave", leave);
+    }
+    return () => {
+      g.ticker.remove(fn);
+      if (enter && wrapEl) { wrapEl.removeEventListener("mouseenter", enter); wrapEl.removeEventListener("mouseleave", leave); }
+    };
+  }
+
+  // ---------- Testimonials ----------
+  // Force every figure + word wrapper into a known state (only `visible` shown).
+  // Called before AND after each rotation so a killed timeline can never leave
+  // frozen mid-tween values behind.
+  quoteReset(visible) {
+    const quotes = Array.from(document.querySelectorAll("[data-quote]"));
+    const g = window.gsap;
+    quotes.forEach((el, i) => {
+      el.style.pointerEvents = i === visible ? "auto" : "none";
+      const w = (this._qWords && this._qWords[i]) || [];
+      if (g && this._motionOn) {
+        g.killTweensOf(el);
+        g.set(el, { transition: "none", y: 0, opacity: i === visible ? 1 : 0 });
+        if (w.length) { g.killTweensOf(w); g.set(w, { yPercent: 0, opacity: 1 }); }
+      } else {
+        el.style.opacity = i === visible ? "1" : "0";
+      }
+    });
+  }
+
+  rotateQuote(idx) {
+    const quotes = Array.from(document.querySelectorAll("[data-quote]"));
+    if (!quotes.length) return;
+    idx = ((idx % quotes.length) + quotes.length) % quotes.length;
+    if (idx === this._q) return;
+    const prev = this._q;
+    this._q = idx;
+    document.querySelectorAll("[data-dot]").forEach((d, i) => d.classList.toggle("active", i === idx));
+    const g = window.gsap;
+    if (!g || !this._motionOn) { this.quoteReset(idx); return; }
+    if (this._qtl) { this._qtl.kill(); this._qtl = null; }
+    this.quoteReset(prev); // known baseline: prev fully visible, all words natural
+    const cur = quotes[prev], nxt = quotes[idx];
+    const settle = () => { if (this._q === idx) this.quoteReset(idx); };
+    const tl = g.timeline({ onComplete: settle });
+    this._qtl = tl;
+    tl.to(cur, { y: -16, opacity: 0, duration: 0.45, ease: "power2.in" }, 0);
+    tl.set(nxt, { pointerEvents: "auto" }, 0.4);
+    tl.to(nxt, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.4);
+    const words = this._qWords && this._qWords[idx];
+    if (words && words.length) tl.fromTo(words, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.015, ease: "power3.out" }, 0.42);
+  }
+
+  dotClick(e) {
+    const i = parseInt(e.currentTarget.getAttribute("data-dot") || "0", 10);
+    this.startQuoteTimer();
+    this.rotateQuote(i);
+  }
+
+  // ---------- Misc interactions ----------
+  navTo(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const t = e.currentTarget.getAttribute("data-target");
+    if (this.state.menuOpen) this.setState({ menuOpen: false });
+    if (!t) return;
+    const el = document.querySelector(t);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (err) { window.scrollTo(0, y); }
+  }
+
+  caseHover(e, target) {
+    const g = window.gsap;
+    if (!g || !this._motionOn) return;
+    const img = e.currentTarget.querySelector("[data-case-img]");
+    if (!img) return;
+    let fn = this._quickMap.get(img);
+    if (!fn) { fn = g.quickTo(img, "scale", { duration: 0.6, ease: "power3.out" }); this._quickMap.set(img, fn); }
+    fn(target);
+  }
+
+  copyEmail() {
+    const email = "hello@infolusion.tech";
+    const done = () => {
+      this.setState({ copied: true });
+      clearTimeout(this._cpT);
+      this._cpT = setTimeout(() => this.setState({ copied: false }), 2000);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done).catch(fallback);
+    else fallback();
+  }
+
+  renderVals() {
+    this._h = this._h || {
+      navTo: (e) => this.navTo(e),
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      dotClick: (e) => this.dotClick(e),
+      copyEmail: () => this.copyEmail(),
+      caseEnter: (e) => this.caseHover(e, 1.06),
+      caseLeave: (e) => this.caseHover(e, 1)
+    };
+    return {
+      time: this.state.time,
+      menuOpen: this.state.menuOpen,
+      copied: this.state.copied,
+      notCopied: !this.state.copied,
+      navTo: this._h.navTo,
+      toggleMenu: this._h.toggleMenu,
+      dotClick: this._h.dotClick,
+      copyEmail: this._h.copyEmail,
+      caseEnter: this._h.caseEnter,
+      caseLeave: this._h.caseLeave
+    };
+  }
+}
+</script>
+</body>
+</html>

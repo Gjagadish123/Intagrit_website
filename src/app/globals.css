@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-ink: #0e1116;
+  --color-paper: #f6f6f4;
+  --color-orange: #ff6b2c;
+  --color-orange-hover: #ea5c1f;
+  --color-brand-blue: #3d5cff;
+  --color-violet: #9b4dff;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-gradient: gradient 8s linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+    }
+  15%, 35% {
+    transform: translateZ(0) rotate(90deg);
+    }
+  65%, 85% {
+    transform: translateZ(0) rotate(270deg);
+    }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+    }
+  }
+  @keyframes gradient {
+  to {
+    background-position: var(--bg-size, 300%) 0;
+    }
+  }
+}
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes blobA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, 5%) scale(1.07); }
+}
+@keyframes blobB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(7%, -5%) scale(0.94); }
+}
+@keyframes blobC {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(8%, 6%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-blob-a { animation: blobA 16s ease-in-out infinite; }
+  .animate-blob-b { animation: blobB 19s ease-in-out infinite; }
+  .animate-blob-c { animation: blobC 22s ease-in-out infinite; }
+}
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.edge-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+/* SplitText's line masks set overflow:clip with no padding, so at the tight
+   leading these headings use (1.08–1.1) descenders get shaved. Pad the mask
+   and pull it back with a negative margin so layout is unchanged. */
+.split-line-mask {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+/* Hero entrance: hold the opening beats hidden BEFORE paint so GSAP's start
+   state never flashes in after hydration. Gated on .js-motion (added by an
+   inline script) so a no-JS visitor still sees the hero, and scoped to
+   no-preference so reduced-motion users never hit a hidden state GSAP
+   would not animate back. */
+/* `scripting: enabled` replaces the old inline script + html class. Any script
+   that mutates <html> before hydration is a React hydration mismatch, and this
+   needs no DOM mutation at all: it is false with JS off (content simply shows),
+   and browsers without the feature just fall back to the pre-animation flash. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-hero-eyebrow],
+  [data-hero-lede],
+  [data-hero-cta] > * {
+    opacity: 0;
+  }
+}
+
+/* Scroll reveals are desktop-only. Each one costs a GSAP matchMedia context and
+   a ScrollTrigger, and the homepage has 43 of them — enough main-thread work to
+   dominate Total Blocking Time on a phone for an effect nobody scrolling a
+   handset is looking for. Below the breakpoint the content simply renders.
+   IMPORTANT: this min-width MUST match the one in components/reveal.tsx. If the
+   CSS hides an element the JS never animates back, it stays invisible. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 768px) {
+  [data-reveal] {
+    opacity: 0;
+  }
+}
+
+/* Monumental outlined display type that fills solid on hover — the same
+   stroke treatment as the footer wordmark, promoted to an interaction.
+   Hover-capable pointers only; touch devices get the solid fill up front. */
+@media (hover: hover) {
+  /* @supports guard: without text-stroke, `color: transparent` would render
+     these headings invisible rather than outlined. Solid ink is the fallback. */
+  @supports (-webkit-text-stroke: 1px currentColor) {
+    .type-outline {
+      color: transparent;
+      /* Proportional, so the stroke stays a hairline at every clamp size
+         instead of smearing the counters shut at the mobile floor. */
+      -webkit-text-stroke-width: 0.023em;
+      -webkit-text-stroke-color: var(--color-ink);
+      transition: color 0.55s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .group:hover .type-outline,
+    .group:focus-within .type-outline {
+      color: var(--color-ink);
+    }
+  }
+}
+
+/* The intro curtain is a full-screen opaque sheet that only JavaScript can
+   remove. Default it to hidden and only enable it where a script can actually
+   lift it, or a no-JS visitor (and any renderer with scripting off) gets a
+   blank page. Reduced-motion visitors skip it outright. */
+[data-intro-curtain] {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro-curtain] {
+    display: block;
+  }
+}
+
+/* Custom cursor. The class is added by <Cursor> AFTER hydration (never by a
+   pre-hydration script — that is a React attribute mismatch), and only when the
+   pointer is fine and motion is allowed, so touch and reduced-motion visitors
+   keep the native cursor. Text fields keep theirs regardless: a caret you
+   cannot see is a usability bug, not a design choice. */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none;
+}
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor select,
+.has-custom-cursor [contenteditable] {
+  cursor: auto;
+}
+
+@keyframes stream {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-stream { animation: stream 2.6s ease-in-out infinite; transform-origin: bottom; }
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
