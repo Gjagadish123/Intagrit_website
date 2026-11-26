@@ -7,11 +7,11 @@ import { SectionIntro } from "@/components/section-intro";
 import { cn } from "@/lib/utils";
 
 const steps = [
-  { num: "01", title: "Discover", desc: "Workshops, audits, and a scoped roadmap." },
-  { num: "02", title: "Design", desc: "Prototypes you can click before a line of code." },
-  { num: "03", title: "Build", desc: "Weekly demos, transparent boards, senior engineers only." },
-  { num: "04", title: "Launch", desc: "Zero-drama releases with rollback plans and monitoring." },
-  { num: "05", title: "Scale", desc: "Optimization, automation, and a team that stays." },
+  { num: "01", title: "Discover", desc: "We dive deep into your goals and challenges." },
+  { num: "02", title: "Design", desc: "We create tailored strategies to meet your objectives." },
+  { num: "03", title: "Implement", desc: "We execute solutions seamlessly and effectively." },
+  { num: "04", title: "Monitor", desc: "We ensure performance and adaptability through continuous evaluation." },
+  { num: "05", title: "Support", desc: "We offer ongoing assistance to secure long-term success." },
 ];
 
 export function Process() {
@@ -46,8 +46,8 @@ export function Process() {
           index="04"
           label="Method"
           badge="How we work"
-          title="A process that removes surprises."
-          lede="Every phase visible, every Friday a demo, from kickoff through launch and beyond."
+          title="Our working process."
+          lede="From understanding your goals to supporting you long after go-live, every engagement follows the same proven path."
         />
 
         <div className="mt-[clamp(40px,5.5vw,80px)] grid grid-cols-1 gap-x-[clamp(24px,2.5vw,40px)] gap-y-10 sm:grid-cols-2 lg:grid-cols-5">

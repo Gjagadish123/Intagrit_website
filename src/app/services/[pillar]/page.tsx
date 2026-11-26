@@ -105,8 +105,14 @@ export default async function PracticePage({ params }: { params: Promise<Params>
               {pillar.services.map((service, i) => {
                 const Icon = service.icon;
                 const proof = service.proof ? getProject(service.proof) : undefined;
+                const startsGroup = service.group && service.group !== pillar.services[i - 1]?.group;
                 return (
                   <Reveal key={service.slug} delay={Math.min(i * 0.06, 0.24)}>
+                    {startsGroup && (
+                      <p className="text-orange mt-[clamp(28px,3vw,44px)] mb-4 font-mono text-[11px] tracking-[0.14em] uppercase">
+                        {service.group}
+                      </p>
+                    )}
                     <article
                       id={service.slug}
                       className="scroll-mt-24 border-t border-[#E4E4E1] py-[clamp(32px,3.8vw,56px)] last:border-b"
@@ -141,6 +147,15 @@ export default async function PracticePage({ params }: { params: Promise<Params>
                               className="hover:text-ink mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] text-gray-600 uppercase underline-offset-4 transition-colors duration-500 hover:underline"
                             >
                               Proof: {proof.name}
+                              <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                            </Link>
+                          )}
+                          {service.link && (
+                            <Link
+                              href={service.link.href}
+                              className="hover:text-ink mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] text-gray-600 uppercase underline-offset-4 transition-colors duration-500 hover:underline"
+                            >
+                              {service.link.label}
                               <ArrowUpRight className="size-3.5" strokeWidth={2} />
                             </Link>
                           )}
@@ -189,18 +204,20 @@ export default async function PracticePage({ params }: { params: Promise<Params>
             <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-x-[clamp(40px,5vw,96px)] gap-y-12 px-[clamp(20px,3.4vw,48px)] lg:grid-cols-[1fr_1.15fr]">
               <div>
                 <p className="font-mono text-[11px] tracking-[0.14em] text-white/55 uppercase">
-                  One platform
+                  {pillar.outcomes.label}
                 </p>
                 <Reveal>
                   <h2 className="mt-5 text-[clamp(1.9rem,3.8vw,3.1rem)] leading-[1.1] font-medium tracking-[-0.025em] text-balance">
-                    Analytics, planning, and AI-driven insights together.
+                    {pillar.outcomes.heading}
                   </h2>
                 </Reveal>
-                <Reveal delay={0.05}>
-                  <p className="mt-5 max-w-[560px] text-[clamp(15px,1.15vw,17px)] leading-[1.7] text-white/70">
-                    {pillar.outcomes.intro}
-                  </p>
-                </Reveal>
+                {pillar.outcomes.intro && (
+                  <Reveal delay={0.05}>
+                    <p className="mt-5 max-w-[560px] text-[clamp(15px,1.15vw,17px)] leading-[1.7] text-white/70">
+                      {pillar.outcomes.intro}
+                    </p>
+                  </Reveal>
+                )}
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {pillar.outcomes.items.map((item, i) => (
@@ -212,7 +229,9 @@ export default async function PracticePage({ params }: { params: Promise<Params>
                         style={{ background: "linear-gradient(90deg, transparent, #3D5CFF, #9B4DFF, transparent)" }}
                       />
                       <h3 className="text-[17px] font-semibold tracking-[-0.01em]">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-white/65">{item.body}</p>
+                      {item.body && (
+                        <p className="mt-2 text-sm leading-relaxed text-white/65">{item.body}</p>
+                      )}
                     </div>
                   </Reveal>
                 ))}

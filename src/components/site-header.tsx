@@ -164,7 +164,8 @@ export function SiteHeader({ sticky = false }: { sticky?: boolean }) {
           "mx-auto w-full max-w-[1440px] p-[clamp(8px,1.2vw,12px)]",
           sticky
             ? "fixed inset-x-0 top-0 z-40 transition-[transform,opacity] duration-500 ease-[cubic-bezier(.25,.1,.25,1)] motion-reduce:transition-none"
-            : "relative z-20",
+            // Above the hero copy (z-20), or the Services menu opens underneath it.
+            : "relative z-30",
           hidden && "pointer-events-none -translate-y-full opacity-0"
         )}
       >

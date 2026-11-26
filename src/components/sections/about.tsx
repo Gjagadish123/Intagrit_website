@@ -11,7 +11,7 @@ const STATS = [
   { value: 35, suffix: "+", label: "Products shipped", note: "Across web, mobile & AI" },
   { value: YEARS_IN_BUSINESS, suffix: " yrs", label: "In business", note: "Average client tenure 2+" },
   { value: 40, suffix: "%", label: "Ops cost cut", note: "Via AI automation" },
-  { value: 100, suffix: "%", label: "On-time delivery", note: "Weekly demo cadence" },
+  { value: 100, suffix: "%", label: "On-time delivery", note: "Delivered as committed" },
 ] as const;
 
 export function About() {
@@ -24,9 +24,9 @@ export function About() {
       <div className="mx-auto max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
         <SectionIntro
           index="01"
-          label="Studio"
+          label="About"
           badge="Introducing IntaGrit"
-          title="An engineering studio with product instincts, delivering outcomes — not just code."
+          title="Effective. Connected. Productive."
         />
 
         <div className="mt-[clamp(48px,7.5vw,112px)] grid grid-cols-1 items-stretch gap-[clamp(24px,2.2vw,32px)] lg:grid-cols-[26%_1fr_48%] lg:items-end">
@@ -49,7 +49,7 @@ export function About() {
               </p>
               <div className="flex">
                 <CtaLink href="/about" variant="orange">
-                  About our studio
+                  About IntaGrit
                 </CtaLink>
               </div>
             </div>

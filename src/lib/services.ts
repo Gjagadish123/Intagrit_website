@@ -15,7 +15,6 @@ import {
   GitBranch,
   Globe,
   LayoutDashboard,
-  LineChart,
   Link2,
   Network,
   Plug,
@@ -29,6 +28,7 @@ import {
   Sparkles,
   Truck,
   UserCheck,
+  Wifi,
   Users2,
   Wallet,
   Workflow,
@@ -45,6 +45,10 @@ export type Service = {
   deliverables: string[];
   /** Slug of a real project in lib/projects.ts that evidences this service. */
   proof?: string;
+  /** Sub-heading for related services listed together, e.g. "Cloud security". */
+  group?: string;
+  /** Points to a related page, e.g. a fuller practice. */
+  link?: { href: string; label: string };
 };
 
 export type Pillar = {
@@ -55,8 +59,13 @@ export type Pillar = {
   image: string;
   imageAlt: string;
   services: Service[];
-  /** What the practice changes for a client, shown as a band after the services. */
-  outcomes?: { intro: string; items: { title: string; body: string }[] };
+  /** A dark band after the services: benefits, approach, or outcomes. */
+  outcomes?: {
+    label: string;
+    heading: string;
+    intro?: string;
+    items: { title: string; body?: string }[];
+  };
   /** "Why IntaGrit" copy for this practice. */
   why?: string;
 };
@@ -86,63 +95,95 @@ export const PILLARS: Pillar[] = [
         ],
       },
       {
-        slug: "btp-data-analytics",
+        slug: "sap-datasphere",
         icon: Database,
-        title: "Data & Analytics",
+        title: "SAP Datasphere",
         short:
-          "Datasphere, HANA Cloud, SAP Analytics Cloud, and Master Data Governance as one modern data layer.",
-        long: "We modernize your data and analytics estate on SAP BTP — SAP Datasphere for a business data fabric, SAP HANA Cloud for the engine, SAP Analytics Cloud for reporting, and SAP Master Data Governance so the numbers agree across systems.",
-        tags: ["SAP Datasphere", "SAP HANA Cloud", "SAP Analytics Cloud", "SAP MDG"],
+          "A unified data environment for analytics and data management, bringing data from every source together.",
+        long: "SAP Datasphere (formerly SAP Data Warehouse Cloud) is a data service for creating a unified data environment for analytics and data management. It brings together data from many sources and provides tools for data warehousing, data integration, and data governance. At IntaGrit, we help organizations harness the full potential of their data with SAP Datasphere, creating a robust data environment that supports informed decision-making and improves operational efficiency.",
+        tags: ["Data warehousing", "Data integration", "Data governance"],
         deliverables: [
-          "Datasphere business data fabric",
-          "HANA Cloud modelling and tuning",
-          "SAC dashboards and stories",
-          "Master data governance rules",
+          "Unified data management",
+          "Data integration and virtualization",
+          "Semantic data layer",
+          "Collaborative team environment",
+          "Integrated analytics with SAP Analytics Cloud",
         ],
       },
       {
-        slug: "btp-planning-analysis",
-        icon: LineChart,
-        title: "Extended Planning & Analysis",
+        slug: "sap-hana-cloud",
+        icon: Server,
+        title: "SAP HANA Cloud",
         short:
-          "Connect financial and operational planning so forecasts move when the business does.",
-        long: "Extended planning and analysis on SAP BTP links finance, supply chain, and workforce planning to live operational data — so a change in one plan reflects across the others instead of sitting in a disconnected spreadsheet cycle.",
-        tags: ["xP&A", "Financial planning", "Operational planning"],
+          "SAP's high-performance in-memory database in the cloud, the data foundation for transactional and analytical applications.",
+        long: "SAP HANA Cloud is the cloud version of SAP HANA, SAP's high-performance in-memory database. It serves as the data foundation for a wide range of applications, from transactional systems to complex analytics, combining traditional database features with advanced data processing, including real-time analytics and support for both structured and unstructured data. We implement SAP HANA Cloud to turn your data landscape into a strategic asset that drives growth and innovation.",
+        tags: ["In-memory database", "Real-time analytics", "Data lake"],
         deliverables: [
-          "Connected planning models",
-          "Driver-based forecasting",
-          "Scenario and variance analysis",
-          "Planning cycle automation",
+          "High-performance data processing",
+          "Data lake integration",
+          "Multi-model data support",
+          "Scalable architecture",
+          "Real-time data access",
         ],
       },
       {
-        slug: "btp-ai",
+        slug: "btp-sap-analytics-cloud",
+        icon: BarChart3,
+        title: "SAP Analytics Cloud",
+        short:
+          "Business intelligence, planning, and predictive analytics in one SaaS solution built on SAP HANA.",
+        long: "SAP Analytics Cloud is SAP's fully integrated Software as a Service (SaaS) offering, built on the SAP HANA database to give your company deep insight and analytics. It brings together advanced analytics on real-time data, business intelligence with interactive dashboards and visualizations, and planning and predictive analytics. Everything you build is mobile-ready, touch-responsive, and compatible with SAP Digital Boardroom.",
+        tags: ["Business intelligence", "Planning", "Predictive analytics"],
+        deliverables: [
+          "Powerful visualizations",
+          "Self-service analytics",
+          "Tailored development tools",
+          "Built-in modeling for SAP and non-SAP data",
+        ],
+        link: { href: "/services/sap-analytics-cloud", label: "Explore our SAP Analytics Cloud practice" },
+      },
+      {
+        slug: "sap-master-data-governance",
+        icon: ShieldCheck,
+        title: "SAP Master Data Governance",
+        short: "One governed version of your customer, supplier, material, and finance master data.",
+        long: "When the same customer or material exists in several systems with different details, every report and process downstream inherits the conflict. We set up SAP Master Data Governance to create, validate, and approve master data centrally, with data quality rules and workflows that keep every connected system consistent.",
+        tags: ["Data quality", "Approval workflows", "Central governance"],
+        deliverables: [
+          "Master data model",
+          "Data quality and validation rules",
+          "Approval workflows",
+          "Distribution to connected systems",
+        ],
+      },
+      {
+        slug: "btp-integration",
+        icon: Combine,
+        title: "Integration with SAP Integration Suite",
+        short: "Connect SAP and non-SAP applications across cloud and on-premises landscapes.",
+        long: "We use SAP Integration Suite to connect SAP S/4HANA, SAP BTP services, and non-SAP applications, so data moves securely between cloud and on-premises systems and failures are visible rather than silent.",
+        tags: ["Cloud Integration", "API Management", "Event Mesh"],
+        deliverables: [
+          "Integration architecture",
+          "Cloud Integration flows",
+          "API management and policies",
+          "Monitoring and error handling",
+        ],
+        link: { href: "/services/integration", label: "Explore our Integration practice" },
+      },
+      {
+        slug: "sap-business-ai",
         icon: Brain,
-        title: "Artificial Intelligence on SAP BTP",
+        title: "SAP Business AI",
         short:
           "Relevant, reliable, ethical AI embedded into SAP applications for predictive management.",
-        long: "We integrate AI into your SAP applications where it changes a decision, not where it makes a demo — predictive management, AI-driven code generation, and intelligent user interactions built on business data that already carries the right context.",
-        tags: ["Embedded AI", "Predictive management", "Joule"],
+        long: "We integrate SAP Business AI into your SAP applications where it changes a decision, not where it makes a demo — predictive management, AI-assisted development, and intelligent user interactions built on business data that already carries the right context.",
+        tags: ["SAP Business AI", "Predictive management", "Joule"],
         deliverables: [
           "AI use-case assessment and scoping",
           "Embedded AI in SAP applications",
           "Predictive models on business data",
           "Responsible-AI guardrails",
-        ],
-      },
-      {
-        slug: "btp-enterprise-automation",
-        icon: Workflow,
-        title: "Enterprise Automation",
-        short:
-          "Unify applications, surface process bottlenecks, and automate operations across the enterprise.",
-        long: "We map how work actually flows across your systems, find where it stalls, and automate end to end — connecting applications and eliminating the manual handoffs that quietly set the pace of the whole process.",
-        tags: ["Process mining", "Workflow automation", "RPA"],
-        deliverables: [
-          "Process discovery and bottleneck map",
-          "Automated cross-system workflows",
-          "Exception handling and alerting",
-          "Before/after throughput measurement",
         ],
       },
     ],
@@ -155,6 +196,8 @@ export const PILLARS: Pillar[] = [
     image: "/images/practice-sap-analytics-cloud.webp",
     imageAlt: "Illuminated bar charts and a rising trend line on a dark analytics display",
     outcomes: {
+      label: "One platform",
+      heading: "Analytics, planning, and AI-driven insights together.",
       intro:
         "By combining analytics, planning, and AI-driven insights on a single platform, we help organizations improve business visibility, increase forecast accuracy, streamline decision-making, and align strategic objectives across the enterprise.",
       items: [
@@ -289,15 +332,40 @@ export const PILLARS: Pillar[] = [
       "Risk-based security across applications, infrastructure, and cloud — vulnerability assessment, penetration testing, hardening, and continuous monitoring by certified testers.",
     image: "/images/practice-cyber-security.webp",
     imageAlt: "A security analyst monitoring threat dashboards in a darkened operations centre",
+    outcomes: {
+      label: "Our approach",
+      heading: "What we bring to every engagement.",
+      intro:
+        "From the first scoping call to the final retest, every security engagement follows the same thorough path, so you know exactly where you stand and what to fix first.",
+      items: [
+        {
+          title: "Complete evaluation from start to finish",
+          body: "Scoping, testing, analysis, and retesting, so nothing is left half-checked.",
+        },
+        {
+          title: "Detailed and thorough reporting",
+          body: "Every finding with its risk rating, evidence, and clear steps to fix it.",
+        },
+        {
+          title: "High-level executive summary",
+          body: "A plain-language view of your risk for leadership, boards, and auditors.",
+        },
+        {
+          title: "Ongoing support and assistance",
+          body: "We stay with your team while issues are fixed, and retest once they are resolved.",
+        },
+      ],
+    },
     services: [
       {
-        slug: "penetration-testing",
-        icon: ScanSearch,
-        title: "Penetration Testing",
+        slug: "web-app-penetration-testing",
+        group: "Penetration testing",
+        icon: Globe,
+        title: "Web Application Penetration Testing",
         short:
-          "Simulated attacks against web, API, mobile, and thick-client applications in a controlled environment.",
-        long: "Certified testers simulate real-world attacks to find exploitable flaws before an attacker does — web application testing, API security assessment, iOS and Android mobile testing, and thick-client review, each following established methodology rather than a scanner run.",
-        tags: ["Web apps", "API", "iOS & Android", "Thick client"],
+          "Find and fix the vulnerabilities in your web applications before attackers can exploit them.",
+        long: "Web application penetration testing is an essential service for identifying and addressing vulnerabilities in web applications. By simulating cyber-attacks in a controlled environment, it reveals security flaws that malicious actors could exploit. Our comprehensive approach strengthens your web application by finding and fixing these vulnerabilities before they can be targeted in real attacks.",
+        tags: ["Web applications", "Controlled attack simulation", "Remediation"],
         deliverables: [
           "Risk-rated vulnerability findings",
           "Reproduction steps and evidence",
@@ -306,12 +374,42 @@ export const PILLARS: Pillar[] = [
         ],
       },
       {
+        slug: "mobile-app-security-testing",
+        group: "Penetration testing",
+        icon: Smartphone,
+        title: "Mobile Application Security Testing (iOS & Android)",
+        short: "Manual and automated testing that protects the user data inside your mobile apps.",
+        long: "Mobile application penetration testing discovers and addresses security weaknesses in mobile applications. Carried out manually or with automated tools, it evaluates the risk level of every vulnerability found. Our skilled penetration testers follow established techniques and best practices, so you can strengthen your iOS and Android apps and protect critical user data from breaches.",
+        tags: ["iOS", "Android", "Manual and automated testing"],
+        deliverables: [
+          "iOS and Android app assessment",
+          "Risk rating for each finding",
+          "Data storage and transport review",
+          "Remediation guidance and retest",
+        ],
+      },
+      {
+        slug: "api-security-assessment",
+        group: "Penetration testing",
+        icon: Plug,
+        title: "API Security Assessment",
+        short: "Certified testers attack your APIs the way real adversaries would, in a controlled environment.",
+        long: "API penetration testing is a specialized procedure for evaluating the security of your APIs. Certified penetration testers simulate real-world attacks in a controlled environment to identify potential vulnerabilities. This testing is crucial for a secure IT ecosystem and for protecting the trust of your clients, partners, and vendors.",
+        tags: ["APIs", "Real-world attack simulation", "Certified testers"],
+        deliverables: [
+          "API inventory and test plan",
+          "Authentication and access testing",
+          "Risk-rated findings",
+          "Remediation guidance and retest",
+        ],
+      },
+      {
         slug: "ai-ml-security",
+        group: "Penetration testing",
         icon: Brain,
-        title: "AI / ML & LLM Security",
-        short:
-          "Assess AI and ML systems for adversarial attacks, data poisoning, model theft, and privacy exposure.",
-        long: "AI and ML systems defend businesses and are themselves attackable. We test for adversarial inputs, data poisoning, model inversion and stealing, biased training data, and model decay — the failure modes that produce wrong predictions, leaked data, or replicated proprietary models.",
+        title: "AI/ML & LLM Security",
+        short: "AI and ML systems protect businesses, and they can be attacked too. We test them for that.",
+        long: "Artificial Intelligence and Machine Learning now support everything from healthcare to everyday tasks like drafting emails, and AI-based security tools use ML to detect phishing and unknown malware. But AI and ML systems are themselves vulnerable. We test for adversarial attacks, data poisoning, model inversion, model stealing, privacy exposure, biased training data, and model decay, the weaknesses that lead to incorrect predictions, biased decisions, data leaks, and theft of proprietary models.",
         tags: ["Adversarial testing", "Data poisoning", "Model inversion", "LLM"],
         deliverables: [
           "AI/ML threat model",
@@ -321,27 +419,88 @@ export const PILLARS: Pillar[] = [
         ],
       },
       {
-        slug: "infrastructure-security",
-        icon: Server,
-        title: "Infrastructure Security",
-        short:
-          "Network and wireless VAPT, firewall configuration review, system hardening, and red team exercises.",
-        long: "Network Vulnerability Assessment and Penetration Testing across systems, switches, routers, and connected devices, plus wireless testing for Wi-Fi and Bluetooth. System hardening removes unnecessary software, data, and accounts to shrink the attack surface; red team exercises test whether detection actually works.",
-        tags: ["Network VAPT", "Wireless", "Firewall review", "Red team"],
+        slug: "thick-client-security",
+        group: "Penetration testing",
+        icon: ScanSearch,
+        title: "Thick Client Security",
+        short: "Often overlooked in security testing, thick client applications can expose your entire system.",
+        long: "Thick client applications have served businesses for years, and with hybrid infrastructure they have become attractive targets. Testing them means examining local and server-side processing as well as proprietary communication protocols. Our assessment starts with a risk-based analysis of your thick client software and server-side APIs, followed by comprehensive testing: automated scanning, configuration analysis, network traffic analysis, client- and server-side validation checks, and binary analysis to uncover business logic vulnerabilities.",
+        tags: ["Desktop applications", "Proprietary protocols", "Binary analysis"],
         deliverables: [
-          "Network and wireless VAPT report",
-          "Firewall configuration review",
-          "System hardening baseline",
-          "Red team exercise and debrief",
+          "Risk-based analysis of client and APIs",
+          "Network traffic and protocol analysis",
+          "Binary and configuration analysis",
+          "Business logic vulnerability report",
+        ],
+      },
+      {
+        slug: "network-vapt",
+        group: "Infrastructure security",
+        icon: Network,
+        title: "Network Security (VAPT)",
+        short: "Find and fortify the weak points in your network, systems, and connected devices.",
+        long: "Network Vulnerability Assessment and Penetration Testing (VAPT) is a critical process for network security, carried out by skilled cybersecurity professionals. This thorough evaluation looks for vulnerabilities that malicious actors could exploit. Its purpose is to find and fortify weak areas in your systems, network infrastructure such as switches and routers, and connected devices, protecting them against cyber threats.",
+        tags: ["Vulnerability assessment", "Penetration testing", "Switches and routers"],
+        deliverables: [
+          "Network vulnerability assessment",
+          "Penetration testing of systems and devices",
+          "Switch and router review",
+          "Prioritized remediation plan",
+        ],
+      },
+      {
+        slug: "wireless-penetration-testing",
+        group: "Infrastructure security",
+        icon: Wifi,
+        title: "Wireless Penetration Testing",
+        short: "Test the security of your Wi-Fi and Bluetooth networks before someone else does.",
+        long: "Wireless penetration testing evaluates the security of wireless networks, including Wi-Fi and Bluetooth. We map network access points, identify weaknesses such as weak encryption, poor password policies, and outdated firmware, and attempt to exploit them to assess the impact of a breach. It helps you uncover security flaws, strengthen your network defenses, and meet legal and ethical standards.",
+        tags: ["Wi-Fi", "Bluetooth", "Encryption"],
+        deliverables: [
+          "Access point mapping",
+          "Encryption and password policy review",
+          "Firmware and configuration checks",
+          "Exploitation and impact assessment",
+        ],
+      },
+      {
+        slug: "firewall-configuration-review",
+        group: "Infrastructure security",
+        icon: ShieldCheck,
+        title: "Firewall Configuration Review",
+        short: "Make sure your firewall rules block what they should and allow only what they must.",
+        long: "Firewall rule sets grow over years of changes until nobody is sure which rules are still needed. We review your firewall configuration and rule base against your network design and security policy, find overly permissive, redundant, and outdated rules, and give you a cleaner rule set that is easier to manage and harder to get past.",
+        tags: ["Rule base review", "Network policy", "Least privilege"],
+        deliverables: [
+          "Rule base review",
+          "Permissive and unused rule findings",
+          "Policy alignment check",
+          "Recommended rule set",
+        ],
+      },
+      {
+        slug: "system-hardening",
+        group: "Infrastructure security",
+        icon: Wrench,
+        title: "System Hardening",
+        short: "Shrink the attack surface of your servers by removing what attackers could use.",
+        long: "System hardening is a preventive approach to cyber-attacks. It removes unnecessary software, data, and user accounts to reduce vulnerabilities, protecting your systems from malware and attacks on firmware, databases, and networks. Hardening minimizes a server's attack surface and closes the loopholes attackers exploit. Our security team runs a range of tests, applies best practices, manages inputs and outputs, and detects threats, leaving you with a fortified system.",
+        tags: ["Attack surface reduction", "Configuration", "Access control"],
+        deliverables: [
+          "Hardening baseline",
+          "Removal of unused software and accounts",
+          "Configuration and access tightening",
+          "Verification testing",
         ],
       },
       {
         slug: "security-architecture-review",
+        group: "Infrastructure security",
         icon: Compass,
         title: "Security Architecture Review",
         short:
-          "Assess security layers across networks, applications, people, and process to find exploitable gaps.",
-        long: "A Security Architecture Review evaluates your technical and operational controls as a system rather than a checklist — covering networks, applications, people, and process — and reports where hidden risk sits, what regulation it puts at stake, and the secure architecture to move toward.",
+          "Assess security layers across networks, applications, people, and processes to find exploitable gaps.",
+        long: "A Security Architecture Review assesses your security layers, covering networks, applications, people, and processes, to find gaps that attackers could exploit. Identifying and mitigating these hidden risks protects your business and supports compliance with regulatory requirements. Using industry best practices, we evaluate your technical and operational security controls and deliver a report with recommendations across every domain, along with the secure network and system architecture your organization needs.",
         tags: ["Architecture review", "Control gaps", "Compliance"],
         deliverables: [
           "Layer-by-layer control assessment",
@@ -351,18 +510,48 @@ export const PILLARS: Pillar[] = [
         ],
       },
       {
-        slug: "cloud-security",
+        slug: "cloud-security-aws",
+        group: "Cloud security",
         icon: Cloud,
-        title: "Cloud Security",
-        short:
-          "Auditing and hardening for AWS, Azure, and GCP — identity, network, encryption, and compliance.",
-        long: "End-to-end cloud protection from identity and access management through to the whole infrastructure. We audit for misconfiguration and then harden: IAM policy tightening, network security improvements, firewall rules, encryption standards, and continuous compliance monitoring.",
-        tags: ["AWS", "Azure", "GCP", "IAM"],
+        title: "Cloud Security for AWS",
+        short: "Auditing and hardening that make your AWS environment more resilient.",
+        long: "Our AWS cloud auditing and hardening services combine in-depth security assessments with rigorous hardening to make your infrastructure more resilient. We run comprehensive audits to find vulnerabilities, then apply industry-standard hardening, including IAM policy improvements, network security enhancements, and encryption best practices, to safeguard your AWS environment.",
+        tags: ["AWS", "IAM", "Encryption"],
         deliverables: [
-          "Cloud configuration audit",
-          "IAM policy hardening",
-          "Network and encryption baseline",
-          "Compliance monitoring setup",
+          "AWS security audit",
+          "IAM policy improvements",
+          "Network security enhancements",
+          "Encryption best practices",
+        ],
+      },
+      {
+        slug: "cloud-security-azure",
+        group: "Cloud security",
+        icon: Cloud,
+        title: "Cloud Security for Azure",
+        short: "In-depth assessments and advanced hardening that protect the integrity of your Azure environment.",
+        long: "Our cloud auditing and hardening for Azure delivers in-depth security assessments and rigorous hardening to protect the integrity of your cloud environment. We run detailed audits to find vulnerabilities, then apply advanced hardening practices such as stronger access controls, refined network security, and encryption standards for comprehensive protection of your Azure infrastructure.",
+        tags: ["Azure", "Access control", "Encryption"],
+        deliverables: [
+          "Azure security audit",
+          "Access control improvements",
+          "Network security refinements",
+          "Encryption standards",
+        ],
+      },
+      {
+        slug: "cloud-security-gcp",
+        group: "Cloud security",
+        icon: Cloud,
+        title: "Cloud Security for Google Cloud",
+        short: "Find the security gaps in your Google Cloud configuration and close them.",
+        long: "Our cloud auditing and hardening services for Google Cloud Platform (GCP) identify security gaps and strengthen your configuration. Combining in-depth auditing with industry-standard hardening, we improve your security posture by reducing risk, applying advanced firewall rules, enforcing access controls, and monitoring compliance, protecting the integrity of your cloud environment.",
+        tags: ["Google Cloud", "Firewall rules", "Compliance monitoring"],
+        deliverables: [
+          "GCP security audit",
+          "Advanced firewall rules",
+          "Access control enforcement",
+          "Compliance monitoring",
         ],
       },
     ],
@@ -374,6 +563,18 @@ export const PILLARS: Pillar[] = [
       "Connect cloud and on-premises systems into one operating picture — eliminating silos and automating the workflows that cross application boundaries.",
     image: "/images/practice-integration.webp",
     imageAlt: "Fibre-optic patch cables routed in parallel runs across a data-hall panel",
+    outcomes: {
+      label: "Why IntaGrit",
+      heading: "What our integration work delivers.",
+      items: [
+        { title: "Swift development and cost efficiency for a lower TCO" },
+        { title: "Tangible, business-boosting results" },
+        { title: "Agile innovation and faster digital transformation" },
+        { title: "Packaged offerings with a customer-centric approach" },
+        { title: "Clear, measurable MuleSoft ROI" },
+        { title: "Streamlined maintenance and legacy modernization" },
+      ],
+    },
     services: [
       {
         slug: "sap-integration-suite",
@@ -391,27 +592,11 @@ export const PILLARS: Pillar[] = [
         ],
       },
       {
-        slug: "mulesoft",
-        icon: Plug,
-        title: "MuleSoft",
-        short:
-          "API management, B2B integration, acceleration frameworks, and Mule 3.x to 4.x migration.",
-        long: "Full-spectrum MuleSoft services shaped around your architecture: acceleration frameworks and automation that shorten time-to-market, tested migration methodology with system mapping and API restructuring, end-to-end implementation from setup to go-live, and Mule 3.x to 4.x upgrades that exploit improved data streaming and API management.",
-        tags: ["API management", "B2B integration", "Mule 3.x → 4.x"],
-        deliverables: [
-          "MuleSoft acceleration framework",
-          "Migration to Mule with system mapping",
-          "Implementation through go-live",
-          "Mule 3.x to 4.x upgrade",
-        ],
-      },
-      {
         slug: "dell-boomi",
         icon: Link2,
         title: "Dell Boomi",
-        short:
-          "Boomi platform integration backed by data management, cloud infrastructure, and API development.",
-        long: "We integrate complex modules on the Boomi platform without breaking day-to-day operations, combining data management, cloud infrastructure, and API development so connections between systems stay reliable as both ends change.",
+        short: "Boomi platform integration backed by data management, cloud, and API development expertise.",
+        long: "With deep experience in Boomi platform integration, IntaGrit Technology combines strong knowledge of data management, cloud infrastructure, and API development. Our team integrates complex modules efficiently while keeping day-to-day operations running smoothly, delivering timely integrations that meet the highest standards.",
         tags: ["Boomi", "Data management", "API development"],
         deliverables: [
           "Boomi integration design",
@@ -424,15 +609,74 @@ export const PILLARS: Pillar[] = [
         slug: "jitterbit",
         icon: Repeat,
         title: "Jitterbit",
-        short:
-          "Low-code integration across on-premises, legacy, and cloud applications using Harmony.",
-        long: "Jitterbit's low-code platform connects on-premises, legacy, and cloud systems, with Harmony's pre-built use-case integrations keeping data flowing between ERP, ITSM, and HCM platforms and destinations like Salesforce and Coupa. We build the custom transformations that make real-time exchange work across them.",
+        short: "Low-code integration across on-premises, legacy, and cloud applications using Harmony.",
+        long: "Jitterbit's low-code integration platform simplifies connectivity across on-premises, legacy, and cloud applications. Using Harmony's pre-built, use-case-specific integrations, it keeps data flowing reliably between ERP, ITSM, and HCM platforms and destinations such as Salesforce and Coupa. Our Jitterbit experts build custom solutions with advanced data transformation and connectivity, enabling real-time data exchange that improves cross-platform functionality and business operations.",
         tags: ["Harmony", "Legacy systems", "Real-time exchange"],
         deliverables: [
           "Jitterbit Harmony setup",
           "Pre-built and custom integrations",
           "Advanced data transformation",
           "Real-time exchange monitoring",
+        ],
+      },
+      {
+        slug: "mulesoft-acceleration",
+        group: "MuleSoft",
+        icon: Rocket,
+        title: "MuleSoft Acceleration",
+        short: "Specialized tools and frameworks that speed up your MuleSoft integration projects.",
+        long: "Our MuleSoft services cover a broad spectrum of integration and API management solutions, customized to your business's architecture and operational demands. MuleSoft Acceleration offers specialized tools and frameworks that expedite integration projects. Using automation and optimized workflows, we help you reach market faster, reducing delays and maximizing efficiency.",
+        tags: ["API management", "Automation", "B2B integration"],
+        deliverables: [
+          "Acceleration frameworks and templates",
+          "Automated build and deployment",
+          "Reusable API assets",
+          "Faster time-to-market",
+        ],
+      },
+      {
+        slug: "migration-to-mule",
+        group: "MuleSoft",
+        icon: Workflow,
+        title: "Migration to MuleSoft",
+        short: "A tested migration path to MuleSoft that keeps downtime to a minimum.",
+        long: "We offer a seamless migration to MuleSoft, applying tested methodologies that minimize downtime and streamline integration. Our services include thorough system mapping, API restructuring, and architecture optimization, ensuring better operational performance after migration.",
+        tags: ["System mapping", "API restructuring", "Low downtime"],
+        deliverables: [
+          "System mapping",
+          "API restructuring",
+          "Architecture optimization",
+          "Low-downtime cutover",
+        ],
+      },
+      {
+        slug: "mulesoft-implementation",
+        group: "MuleSoft",
+        icon: Plug,
+        title: "MuleSoft Implementation Services",
+        short: "End-to-end MuleSoft support, from initial setup to go-live.",
+        long: "Our MuleSoft implementation services provide end-to-end support, from initial setup to go-live, with every step aligned to your business goals for maximum efficiency and performance. Our expertise covers API management for seamless connectivity, automation to streamline processes, and B2B integration for smooth external partnerships, all on a robust and scalable architecture.",
+        tags: ["API management", "Automation", "B2B integration"],
+        deliverables: [
+          "Platform setup",
+          "Integration and API build",
+          "B2B partner integration",
+          "Go-live support",
+        ],
+      },
+      {
+        slug: "mule-3-to-4-migration",
+        group: "MuleSoft",
+        icon: Repeat,
+        title: "Mule 3.x to 4.x Migration",
+        short: "Upgrade to Mule 4 with minimal downtime and full use of its new capabilities.",
+        long: "Our Mule 3.x to 4.x migration service delivers a seamless upgrade with minimal downtime. By using the advanced capabilities of Mule 4.x, such as enhanced data streaming, API management, and performance optimization, we help you transition smoothly while getting the most from the new platform.",
+        tags: ["Mule 4", "Data streaming", "Performance"],
+        deliverables: [
+          "Mule 3 application inventory",
+          "Code and configuration upgrade",
+          "Data streaming and API improvements",
+          "Regression testing and cutover",
         ],
       },
     ],
@@ -659,17 +903,18 @@ export const PILLARS: Pillar[] = [
     slug: "sap-ariba",
     title: "SAP Ariba Solutions",
     intro:
-      "Optimize procurement, sourcing, and supplier management on SAP Ariba's cloud platform — with the integration work that makes collaboration across the supply chain actually flow.",
+      "IntaGrit offers comprehensive SAP Ariba solutions that empower your business to optimize procurement, sourcing, and supplier management. We enable seamless integration with SAP Ariba's cloud-based platform, ensuring streamlined operations and better collaboration across the supply chain.",
     image: "/images/practice-sap-ariba.webp",
     imageAlt: "A distribution warehouse aisle seen from a mezzanine, forklift mid-aisle",
+    why: "Partner with IntaGrit to make the most of SAP Ariba's platform and transform your procurement and supply chain operations with our tailored implementation and support services.",
     services: [
       {
         slug: "procurement-sourcing",
         icon: ShoppingCart,
         title: "Procurement & Sourcing Optimization",
         short:
-          "Automate procurement workflows, discover new suppliers, and manage spend for measurable savings.",
-        long: "We automate the procurement cycle end to end on SAP Ariba — requisition through approval and purchase order — while opening sourcing events to a wider supplier pool and making spend visible enough to act on.",
+          "Automate procurement workflows, discover new suppliers, and manage spend effectively to drive efficiency and cost savings.",
+        long: "We automate the procurement cycle end to end on SAP Ariba, from requisition through approval and purchase order, while opening sourcing events to a wider supplier pool and making spend visible enough to act on.",
         tags: ["Procure-to-pay", "Sourcing events", "Spend visibility"],
         deliverables: [
           "Automated procurement workflows",
@@ -683,8 +928,8 @@ export const PILLARS: Pillar[] = [
         icon: ShieldCheck,
         title: "Supplier Management & Risk Mitigation",
         short:
-          "Strengthen supplier relationships, track performance, and reduce exposure with structured controls.",
-        long: "Supplier lifecycle management on SAP Ariba — qualification, onboarding, segmentation, and performance tracking — with risk controls that surface concentration and compliance exposure before it interrupts supply.",
+          "Strengthen supplier relationships, track performance, and reduce risk with robust supplier management tools.",
+        long: "Supplier lifecycle management on SAP Ariba, covering qualification, onboarding, segmentation, and performance tracking, with risk controls that surface concentration and compliance exposure before it interrupts supply.",
         tags: ["Supplier lifecycle", "Performance tracking", "Risk controls"],
         deliverables: [
           "Supplier qualification and onboarding",
@@ -698,8 +943,8 @@ export const PILLARS: Pillar[] = [
         icon: Truck,
         title: "Supply Chain Collaboration",
         short:
-          "Coordinate buyers and suppliers with real-time order processing and inventory visibility.",
-        long: "We connect buyers and suppliers on a shared view — streamlining order processing, confirming inventory availability, and replacing the email-and-spreadsheet loop with real-time communication that both sides can act on.",
+          "Improve coordination between buyers and suppliers, streamline order processing, and keep inventory available through real-time communication.",
+        long: "We connect buyers and suppliers on a shared view, streamlining order processing, confirming inventory availability, and replacing the email-and-spreadsheet loop with real-time communication both sides can act on.",
         tags: ["Order collaboration", "Inventory visibility", "Real-time updates"],
         deliverables: [
           "Buyer-supplier collaboration setup",
@@ -713,8 +958,8 @@ export const PILLARS: Pillar[] = [
         icon: BarChart3,
         title: "Financial Supply Chain Management",
         short:
-          "Automate payment processing, billing, and financial reporting to manage cash flow with confidence.",
-        long: "SAP Ariba's financial tools applied to the working-capital problem — automated invoicing and payment processing, billing accuracy, and reporting that makes cash position a fact rather than a monthly reconstruction.",
+          "Manage cash flow and automate payment processing, billing, and financial reporting with SAP Ariba's financial tools.",
+        long: "SAP Ariba's financial tools applied to working capital: automated invoicing and payment processing, accurate billing, and reporting that makes your cash position clear at any time rather than a monthly reconstruction.",
         tags: ["Invoice automation", "Payments", "Cash flow"],
         deliverables: [
           "Invoice and payment automation",
@@ -728,12 +973,12 @@ export const PILLARS: Pillar[] = [
         icon: Network,
         title: "Ariba Network Integration",
         short:
-          "Connect to a global network of buyers and suppliers to expand reach and transact seamlessly.",
-        long: "We connect your systems into the Ariba Network so transactions run through one channel — expanding market reach on both sides while keeping documents, catalogues, and confirmations synchronized with your core ERP.",
+          "Connect with a global network of buyers and suppliers to expand your market reach and enable seamless transactions.",
+        long: "We connect your systems to the Ariba Network so transactions run through one channel, expanding market reach on both sides while keeping documents, catalogues, and confirmations synchronized with your core ERP.",
         tags: ["Ariba Network", "Catalogues", "ERP sync"],
         deliverables: [
           "Ariba Network enablement",
-          "Supplier onboarding to network",
+          "Supplier onboarding to the network",
           "Catalogue management",
           "ERP transaction sync",
         ],
@@ -744,9 +989,38 @@ export const PILLARS: Pillar[] = [
     slug: "it-workforce",
     title: "IT Workforce Solutions",
     intro:
-      "Skilled professionals matched to your needs — onshore, nearshore, or offshore — from temporary project support to long-term hires, with the full cycle managed from recruitment to placement.",
+      "IT workforce solutions vary to meet specific needs, from temporary project support to long-term hires. We manage the full cycle, from recruitment to placement, so skilled candidates are matched to your needs effectively.",
     image: "/images/practice-it-workforce.webp",
     imageAlt: "A small team collaborating around a low table in a bright breakout space",
+    outcomes: {
+      label: "Benefits",
+      heading: "Why companies build their teams with IntaGrit.",
+      intro:
+        "We offer tailored HR packages, including recruitment, talent management, training, payroll administration, and performance assessments, designed to keep your business running smoothly and efficiently.",
+      items: [
+        {
+          title: "Expertise",
+          body: "Our insight into market trends and regulations helps you put best practices in place.",
+        },
+        {
+          title: "Risk mitigation",
+          body: "Work with potential hires for a set period first, reducing the risk of a bad hiring decision.",
+        },
+        {
+          title: "Resources",
+          body: "Access a broad database of candidates to find the right fit for your needs.",
+        },
+        {
+          title: "Flexibility",
+          body: "Adjust workforce levels as needed, with support during peak times and no long-term commitment.",
+        },
+        {
+          title: "Cost efficiency",
+          body: "Focus on your core capabilities and add more value, strengthening your competitive advantage.",
+        },
+      ],
+    },
+    why: "At IntaGrit Technology, we bring deep expertise across SAP, cybersecurity, and IT workforce solutions, helping businesses grow securely and efficiently. Our solutions are crafted to meet your needs with reliability and precision.",
     services: [
       {
         slug: "it-staffing",
@@ -754,7 +1028,7 @@ export const PILLARS: Pillar[] = [
         title: "IT Staffing & Talent Placement",
         short:
           "Access a broad candidate database for SAP, cloud, cybersecurity, and integration roles.",
-        long: "We manage the full hiring cycle from recruitment to placement, drawing on a wide candidate database to match specialists in SAP, cloud technologies, cybersecurity, and integration — with contract-to-hire options that let you test a fit before committing.",
+        long: "We manage the full hiring cycle from recruitment to placement, drawing on a wide candidate database to match specialists in SAP, cloud technologies, cybersecurity, and integration, with contract-to-hire options that let you test a fit before committing.",
         tags: ["Contract", "Contract-to-hire", "Permanent"],
         deliverables: [
           "Role scoping and market benchmarking",
@@ -769,7 +1043,7 @@ export const PILLARS: Pillar[] = [
         title: "Onshore, Nearshore & Offshore Teams",
         short:
           "Scale workforce levels up or down without long-term commitment, in the delivery model you need.",
-        long: "Flexible delivery across remote, on-site, and hybrid models so you have cover during peak demand without carrying it year-round — teams that scale with the roadmap and stay accountable to your rituals rather than a separate process.",
+        long: "Flexible delivery across remote, on-site, and hybrid models, so you have cover during peak demand without carrying it all year — teams that scale with the roadmap and work within your own processes.",
         tags: ["Remote", "On-site", "Hybrid"],
         deliverables: [
           "Delivery model recommendation",
@@ -784,7 +1058,7 @@ export const PILLARS: Pillar[] = [
         title: "HR & Payroll Administration",
         short:
           "Tailored HR packages covering recruitment, talent management, and payroll administration.",
-        long: "We take on the administrative load — recruitment, talent management, payroll administration, and compliance — applying market and regulatory insight so best practice is the default rather than something you have to research first.",
+        long: "We take on the administrative load, including recruitment, talent management, payroll administration, and compliance, applying our knowledge of the market and regulations so best practice is the default.",
         tags: ["Payroll", "Talent management", "Compliance"],
         deliverables: [
           "HR package tailored to headcount",
@@ -799,7 +1073,7 @@ export const PILLARS: Pillar[] = [
         title: "Training & Performance Assessment",
         short:
           "Keep skills current and measure them, so capability grows with the technology.",
-        long: "Structured training and performance assessment that keeps teams current across SAP, cloud, and security practice — with reviews that measure capability against the work rather than against a generic competency grid.",
+        long: "Structured training and performance assessment that keeps teams current across SAP, cloud, and security, with reviews that measure capability against the actual work.",
         tags: ["Upskilling", "Certification", "Performance reviews"],
         deliverables: [
           "Skills gap assessment",
