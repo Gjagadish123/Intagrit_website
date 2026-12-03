@@ -150,15 +150,6 @@ export default async function PracticePage({ params }: { params: Promise<Params>
                               <ArrowUpRight className="size-3.5" strokeWidth={2} />
                             </Link>
                           )}
-                          {service.link && (
-                            <Link
-                              href={service.link.href}
-                              className="hover:text-ink mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] text-gray-600 uppercase underline-offset-4 transition-colors duration-500 hover:underline"
-                            >
-                              {service.link.label}
-                              <ArrowUpRight className="size-3.5" strokeWidth={2} />
-                            </Link>
-                          )}
                         </div>
                       </div>
 

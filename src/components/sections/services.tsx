@@ -16,15 +16,6 @@ export function Services() {
           index="02"
           label="Capabilities"
           badge="What we do"
-          title={
-            <>
-              Every practice.
-              <br className="hidden sm:inline" />
-              <span className="sm:hidden"> </span>
-              One accountable partner.
-            </>
-          }
-          lede="SAP platform, analytics, security, integration, software, AI, DevOps, procurement, and people — capabilities that never lose each other in handoffs."
         />
 
         <div className="mt-[clamp(48px,5.5vw,80px)]">

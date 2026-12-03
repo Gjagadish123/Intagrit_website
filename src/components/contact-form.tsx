@@ -36,9 +36,6 @@ const COPY = {
   },
   career: {
     heading: "Apply to IntaGrit",
-    select: "Area of interest",
-    placeholder: "Select an area",
-    other: "Other",
     message: "Tell us about yourself",
     messageError: "Please tell us a little about yourself.",
     submit: "Send application",
@@ -86,7 +83,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
  * The site's one form, in two shapes: a project enquiry on /contact and a job
  * application on /careers (adds a profile link and a resume upload).
  */
-export function ContactForm({ options, kind = "contact" }: { options: string[]; kind?: Kind }) {
+export function ContactForm({ options = [], kind = "contact" }: { options?: string[]; kind?: Kind }) {
   const copy = COPY[kind];
   const career = kind === "career";
   const [status, setStatus] = useState<Status>("idle");
@@ -233,20 +230,22 @@ export function ContactForm({ options, kind = "contact" }: { options: string[]; 
           />
         </div>
 
-        <div>
-          <label htmlFor="cf-service" className={labelClass}>
-            {copy.select}
-          </label>
-          <select id="cf-service" name="service" defaultValue="" className={inputClass}>
-            <option value="">{copy.placeholder}</option>
-            {options.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-            <option value={copy.other}>{copy.other}</option>
-          </select>
-        </div>
+        {!career && (
+          <div>
+            <label htmlFor="cf-service" className={labelClass}>
+              {COPY.contact.select}
+            </label>
+            <select id="cf-service" name="service" defaultValue="" className={inputClass}>
+              <option value="">{COPY.contact.placeholder}</option>
+              {options.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+              <option value={COPY.contact.other}>{COPY.contact.other}</option>
+            </select>
+          </div>
+        )}
 
         {career && (
           <>
@@ -268,7 +267,7 @@ export function ContactForm({ options, kind = "contact" }: { options: string[]; 
               <FieldError id="cf-profile-error" message={errors.profile} />
             </div>
 
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor="cf-resume" className={labelClass}>
                 Resume <span className="text-red-700">*</span>
               </label>

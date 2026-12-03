@@ -47,8 +47,6 @@ export type Service = {
   proof?: string;
   /** Sub-heading for related services listed together, e.g. "Cloud security". */
   group?: string;
-  /** Points to a related page, e.g. a fuller practice. */
-  link?: { href: string; label: string };
 };
 
 export type Pillar = {
@@ -75,115 +73,54 @@ export const PILLARS: Pillar[] = [
     slug: "sap-btp",
     title: "SAP Business Technology Platform",
     intro:
-      "Unlock the full potential of your SAP landscape — extend and personalize SAP applications, connect disparate systems, and put data, analytics, AI, and automation in one environment.",
+      "Build, extend, and automate on SAP BTP — from low-code apps your business teams create themselves to pro-code and ABAP extensions that keep your SAP core clean.",
     image: "/images/practice-sap-btp.webp",
     imageAlt: "An enterprise operations room, engineers facing a wall of SAP dashboards",
     services: [
       {
-        slug: "btp-app-development",
+        slug: "sap-build",
+        group: "Application development and automation",
+        icon: Workflow,
+        title: "SAP Build Solutions",
+        short:
+          "Low-code tools that let business teams build apps, automate processes, and create business sites on SAP BTP.",
+        long: "SAP Build brings together low-code application development, process automation, and business sites on SAP BTP. We help your business experts build and extend applications themselves and automate repetitive workflows, all within the governance your IT team sets, so new solutions reach users faster.",
+        tags: ["SAP Build Apps", "SAP Build Process Automation", "SAP Build Work Zone"],
+        deliverables: [
+          "Low-code application build",
+          "Process automation workflows",
+          "Business sites and launchpads",
+          "Governance and citizen-developer enablement",
+        ],
+      },
+      {
+        slug: "sap-build-code",
+        group: "Application development and automation",
         icon: Code2,
-        title: "Application Development & Automation",
-        short:
-          "Extend SAP with no-code and code-first tools — SAP Build, SAP Build Code, and the ABAP environment.",
-        long: "We build and extend SAP applications using SAP Build solutions for citizen developers and SAP Build Code with Joule for AI-assisted development, alongside the ABAP environment for core extensions. Innovations embed directly into your SAP applications instead of living beside them.",
-        tags: ["SAP Build", "SAP Build Code", "ABAP environment"],
+        title: "SAP Build Code",
+        short: "Pro-code development on SAP BTP, with AI assistance from Joule.",
+        long: "SAP Build Code gives professional developers a complete environment for building SAP applications, with Joule's generative AI helping to write code, data models, and tests. We use it to create full-stack applications and extensions that integrate directly with your SAP systems, following SAP's recommended development patterns.",
+        tags: ["Joule", "SAP Cloud Application Programming Model", "SAP Fiori"],
         deliverables: [
-          "SAP Build low-code applications",
-          "AI-assisted development with SAP Build Code",
-          "ABAP cloud extensions",
-          "Side-by-side extensibility patterns",
+          "Full-stack SAP applications",
+          "AI-assisted code generation",
+          "SAP Fiori user interfaces",
+          "Side-by-side extensions",
         ],
       },
       {
-        slug: "sap-datasphere",
-        icon: Database,
-        title: "SAP Datasphere",
-        short:
-          "A unified data environment for analytics and data management, bringing data from every source together.",
-        long: "SAP Datasphere (formerly SAP Data Warehouse Cloud) is a data service for creating a unified data environment for analytics and data management. It brings together data from many sources and provides tools for data warehousing, data integration, and data governance. At IntaGrit, we help organizations harness the full potential of their data with SAP Datasphere, creating a robust data environment that supports informed decision-making and improves operational efficiency.",
-        tags: ["Data warehousing", "Data integration", "Data governance"],
-        deliverables: [
-          "Unified data management",
-          "Data integration and virtualization",
-          "Semantic data layer",
-          "Collaborative team environment",
-          "Integrated analytics with SAP Analytics Cloud",
-        ],
-      },
-      {
-        slug: "sap-hana-cloud",
+        slug: "abap-environment",
+        group: "Application development and automation",
         icon: Server,
-        title: "SAP HANA Cloud",
-        short:
-          "SAP's high-performance in-memory database in the cloud, the data foundation for transactional and analytical applications.",
-        long: "SAP HANA Cloud is the cloud version of SAP HANA, SAP's high-performance in-memory database. It serves as the data foundation for a wide range of applications, from transactional systems to complex analytics, combining traditional database features with advanced data processing, including real-time analytics and support for both structured and unstructured data. We implement SAP HANA Cloud to turn your data landscape into a strategic asset that drives growth and innovation.",
-        tags: ["In-memory database", "Real-time analytics", "Data lake"],
+        title: "SAP BTP ABAP Environment",
+        short: "Cloud-ready ABAP development for extensions that stay clean and upgrade-safe.",
+        long: "The SAP BTP ABAP environment lets your ABAP teams build cloud-ready extensions and applications in the language they already know. We develop with the ABAP RESTful Application Programming Model and released APIs, keeping your core SAP system clean so upgrades stay straightforward.",
+        tags: ["ABAP Cloud", "RAP", "Clean core"],
         deliverables: [
-          "High-performance data processing",
-          "Data lake integration",
-          "Multi-model data support",
-          "Scalable architecture",
-          "Real-time data access",
-        ],
-      },
-      {
-        slug: "btp-sap-analytics-cloud",
-        icon: BarChart3,
-        title: "SAP Analytics Cloud",
-        short:
-          "Business intelligence, planning, and predictive analytics in one SaaS solution built on SAP HANA.",
-        long: "SAP Analytics Cloud is SAP's fully integrated Software as a Service (SaaS) offering, built on the SAP HANA database to give your company deep insight and analytics. It brings together advanced analytics on real-time data, business intelligence with interactive dashboards and visualizations, and planning and predictive analytics. Everything you build is mobile-ready, touch-responsive, and compatible with SAP Digital Boardroom.",
-        tags: ["Business intelligence", "Planning", "Predictive analytics"],
-        deliverables: [
-          "Powerful visualizations",
-          "Self-service analytics",
-          "Tailored development tools",
-          "Built-in modeling for SAP and non-SAP data",
-        ],
-        link: { href: "/services/sap-analytics-cloud", label: "Explore our SAP Analytics Cloud practice" },
-      },
-      {
-        slug: "sap-master-data-governance",
-        icon: ShieldCheck,
-        title: "SAP Master Data Governance",
-        short: "One governed version of your customer, supplier, material, and finance master data.",
-        long: "When the same customer or material exists in several systems with different details, every report and process downstream inherits the conflict. We set up SAP Master Data Governance to create, validate, and approve master data centrally, with data quality rules and workflows that keep every connected system consistent.",
-        tags: ["Data quality", "Approval workflows", "Central governance"],
-        deliverables: [
-          "Master data model",
-          "Data quality and validation rules",
-          "Approval workflows",
-          "Distribution to connected systems",
-        ],
-      },
-      {
-        slug: "btp-integration",
-        icon: Combine,
-        title: "Integration with SAP Integration Suite",
-        short: "Connect SAP and non-SAP applications across cloud and on-premises landscapes.",
-        long: "We use SAP Integration Suite to connect SAP S/4HANA, SAP BTP services, and non-SAP applications, so data moves securely between cloud and on-premises systems and failures are visible rather than silent.",
-        tags: ["Cloud Integration", "API Management", "Event Mesh"],
-        deliverables: [
-          "Integration architecture",
-          "Cloud Integration flows",
-          "API management and policies",
-          "Monitoring and error handling",
-        ],
-        link: { href: "/services/integration", label: "Explore our Integration practice" },
-      },
-      {
-        slug: "sap-business-ai",
-        icon: Brain,
-        title: "SAP Business AI",
-        short:
-          "Relevant, reliable, ethical AI embedded into SAP applications for predictive management.",
-        long: "We integrate SAP Business AI into your SAP applications where it changes a decision, not where it makes a demo — predictive management, AI-assisted development, and intelligent user interactions built on business data that already carries the right context.",
-        tags: ["SAP Business AI", "Predictive management", "Joule"],
-        deliverables: [
-          "AI use-case assessment and scoping",
-          "Embedded AI in SAP applications",
-          "Predictive models on business data",
-          "Responsible-AI guardrails",
+          "ABAP cloud extensions",
+          "RESTful application services",
+          "Clean-core extension design",
+          "Custom code migration",
         ],
       },
     ],

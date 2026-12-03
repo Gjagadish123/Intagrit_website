@@ -47,7 +47,7 @@ export function Testimonials() {
       className="grid min-h-[74svh] content-center bg-white py-[clamp(72px,9vw,140px)]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
-        <SectionIntro index="06" label="Client Signals" badge="What clients say" title={null} />
+        <SectionIntro index="05" label="Client Signals" badge="What clients say" title={null} />
 
         <div
           aria-hidden="true"

@@ -25,8 +25,8 @@ export function About() {
         <SectionIntro
           index="01"
           label="About"
-          badge="Introducing IntaGrit"
-          title="Effective. Connected. Productive."
+          badge="About us"
+          title="Introduction to IntaGrit"
         />
 
         <div className="mt-[clamp(48px,7.5vw,112px)] grid grid-cols-1 items-stretch gap-[clamp(24px,2.2vw,32px)] lg:grid-cols-[26%_1fr_48%] lg:items-end">
@@ -58,8 +58,8 @@ export function About() {
           <Reveal delay={0.2}>
             <div data-speed="1.08" className="relative aspect-[3/2] overflow-hidden rounded-2xl">
               <Image
-                src="/images/about-studio-floor.webp"
-                alt="The IntaGrit delivery floor, engineers working across dual monitors under exposed services"
+                src="/images/work-corridor.webp"
+                alt="A long glass-walled office corridor with one person walking at the far end"
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
                 className="object-cover"

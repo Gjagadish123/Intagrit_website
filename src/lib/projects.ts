@@ -10,7 +10,6 @@ export type Project = {
   image: string;
   alt: string;
   tint: string;
-  featured?: boolean;
   /** Public site, when the product has one. */
   url?: string;
 };
@@ -42,7 +41,6 @@ export const PROJECTS: Project[] = [
     image: "/images/work/inkrita.webp",
     alt: "Inkrita manager dashboard showing attendance, visits, orders, and live employee activity",
     tint: "#0f2a42",
-    featured: true,
     url: "https://inkrita.com/",
   },
   {
@@ -71,7 +69,6 @@ export const PROJECTS: Project[] = [
     image: "/images/work/fitmark.webp",
     alt: "Fitmark — athlete training in a gym with performance tracking",
     tint: "#1d2e26",
-    featured: true,
   },
   {
     slug: "tazameat",
@@ -99,7 +96,6 @@ export const PROJECTS: Project[] = [
     image: "/images/work/tazameat.webp",
     alt: "TazaMeat storefront showing fresh prawns, dried fish, and ready-to-cook chicken",
     tint: "#2a1422",
-    featured: true,
     url: "https://taazameatonline.com/",
   },
   {
@@ -128,7 +124,6 @@ export const PROJECTS: Project[] = [
     image: "/images/work/surgical-logistics.webp",
     alt: "Surgical Case Logistics — surgical team in an operating theatre",
     tint: "#1a2430",
-    featured: true,
   },
   {
     slug: "dpms",
@@ -156,7 +151,6 @@ export const PROJECTS: Project[] = [
     image: "/images/work/dpms.webp",
     alt: "DPMS — aerial view of city infrastructure and roads at dusk",
     tint: "#1d2233",
-    featured: true,
   },
   {
     slug: "beehr",
@@ -267,8 +261,6 @@ export const PROJECTS: Project[] = [
     tint: "#20242b",
   },
 ];
-
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured);
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);

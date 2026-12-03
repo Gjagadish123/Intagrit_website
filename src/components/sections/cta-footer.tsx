@@ -74,19 +74,19 @@ export function CtaBand() {
       <div className="relative mx-auto w-full max-w-[1440px] px-[clamp(20px,3.4vw,48px)] text-center">
         <Reveal>
           <h2 className="mx-auto max-w-[1000px] text-[clamp(2rem,5.4vw,4.4rem)] leading-[1.06] font-medium tracking-[-0.03em]">
-            Have an idea worth building?
+            Have a challenge worth solving?
             <br className="hidden sm:inline" />
             <span className="sm:hidden"> </span>
-            Let&apos;s{" "}
+            Let&apos;s solve it{" "}
             <AnimatedGradientText
               colorFrom="#3D5CFF"
               colorTo="#9B4DFF"
               speed={0.5}
               className="pr-[0.04em] font-serif text-[1.05em] italic"
             >
-              fuse
-            </AnimatedGradientText>{" "}
-            it with intelligence.
+              together
+            </AnimatedGradientText>
+            .
           </h2>
         </Reveal>
 

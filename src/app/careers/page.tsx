@@ -193,7 +193,7 @@ export default function CareersPage() {
         >
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-[clamp(48px,6vw,112px)] gap-y-12 px-[clamp(20px,3.4vw,48px)] lg:grid-cols-[1.4fr_1fr]">
             <Reveal>
-              <ContactForm kind="career" options={PILLARS.map((pillar) => pillar.title)} />
+              <ContactForm kind="career" />
             </Reveal>
 
             <Reveal delay={0.08}>

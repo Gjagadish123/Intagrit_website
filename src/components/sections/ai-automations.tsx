@@ -78,7 +78,7 @@ export function AiAutomations() {
           dark
           index="03"
           label="Intelligence"
-          badge="AI Automations — our flagship"
+          badge="AI Automations"
           title={
             <>
               Stop doing work

@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "IntaGrit Technology — Software · Cloud · AI";
+export const alt = "IntaGrit Technology — SAP, Security, Integration & Software";
 
 export default function Image() {
   return new ImageResponse(
@@ -47,7 +47,7 @@ export default function Image() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ fontSize: 58, fontWeight: 500, letterSpacing: -2, lineHeight: 1.15 }}>
-            We build software that runs your business —
+            SAP, security, and software,
           </div>
           <div
             style={{
@@ -67,9 +67,9 @@ export default function Image() {
                 fontStyle: "italic",
               }}
             >
-              and intelligence
+              integrated
             </span>
-            <span>that runs your software.</span>
+            <span>around your business.</span>
           </div>
         </div>
 
@@ -84,7 +84,7 @@ export default function Image() {
             color: "rgba(255,255,255,0.55)",
           }}
         >
-          <div>Software · Cloud · AI Automations</div>
+          <div>SAP · Security · Integration · Software · AI</div>
           <div>intagrit.com</div>
         </div>
       </div>

@@ -34,20 +34,24 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "IntaGrit Technology — Software · Cloud · AI",
+    default: "IntaGrit Technology — SAP, Security, Integration & Software",
     template: "%s — IntaGrit Technology",
   },
   description:
-    "We build software that runs your business — and intelligence that runs your software. Custom platforms, mobile apps, and AI automations from the engineering partner growing companies keep.",
+    "IntaGrit Technology is a technology partner for SAP solutions, cybersecurity, integration, IT workforce, custom software, AI, and DevOps, helping organizations achieve scalability, resilience, and operational excellence.",
   keywords: [
-    "software development company",
-    "AI automation agency",
+    "SAP consulting",
+    "SAP BTP",
+    "SAP Analytics Cloud",
+    "SAP Ariba",
+    "cybersecurity services",
+    "penetration testing",
+    "MuleSoft integration",
+    "IT staffing",
     "custom software development",
-    "web development",
-    "mobile app development",
-    "AI agents",
-    "cloud and DevOps",
-    "Hyderabad software company",
+    "AI automation",
+    "DevOps",
+    "Hyderabad IT company",
   ],
   applicationName: "IntaGrit Technology",
   authors: [{ name: "IntaGrit Technology", url: SITE_URL }],
@@ -57,17 +61,17 @@ export const metadata: Metadata = {
     siteName: "IntaGrit Technology",
     locale: "en_US",
     url: SITE_URL,
-    title: "IntaGrit Technology — Software · Cloud · AI",
+    title: "IntaGrit Technology — SAP, Security, Integration & Software",
     description:
-      "Custom platforms, mobile apps, and AI automations from the engineering partner growing companies keep.",
+      "SAP solutions, cybersecurity, integration, IT workforce, custom software, AI, and DevOps from one accountable partner.",
   },
   twitter: {
     card: "summary_large_image",
     site: "@IntaGrit",
     creator: "@IntaGrit",
-    title: "IntaGrit Technology — Software · Cloud · AI",
+    title: "IntaGrit Technology — SAP, Security, Integration & Software",
     description:
-      "Custom platforms, mobile apps, and AI automations from the engineering partner growing companies keep.",
+      "SAP solutions, cybersecurity, integration, IT workforce, custom software, AI, and DevOps from one accountable partner.",
   },
   robots: NOINDEX
     ? { index: false, follow: false, nocache: true }
@@ -95,7 +99,7 @@ const ORG_JSON_LD = {
   email: EMAIL,
   telephone: PHONES.map((p) => p.e164),
   foundingDate: String(FOUNDED_YEAR),
-  slogan: "Engineering software. Fusing intelligence.",
+  slogan: "Effective. Connected. Productive.",
   address: OFFICES.map((o) => ({ "@type": "PostalAddress", ...o.postal })),
   sameAs: SOCIALS.map((s) => s.href),
 };

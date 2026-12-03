@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  */
 export function SectionIntro({
   index,
-  total = "06",
+  total = "05",
   label,
   badge,
   title,

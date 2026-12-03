@@ -168,7 +168,7 @@ $text = implode("\n", [
     'Name:    ' . $name,
     'Email:   ' . $email,
     'Phone:   ' . ($phone !== '' ? $phone : '-'),
-    ($career ? 'Area:    ' : 'Service: ') . ($area !== '' ? $area : '-'),
+    ...($career ? [] : ['Service: ' . ($area !== '' ? $area : '-')]),
     ...($career ? ['Profile: ' . ($profile !== '' ? $profile : '-'), 'Resume:  attached'] : []),
     'Site:    ' . $host,
     '',

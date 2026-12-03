@@ -6,7 +6,6 @@ import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
 import { AiAutomations } from "@/components/sections/ai-automations";
 import { Process } from "@/components/sections/process";
-import { Work } from "@/components/sections/work";
 import { Testimonials } from "@/components/sections/testimonials";
 import { CtaBand, Footer } from "@/components/sections/cta-footer";
 
@@ -24,7 +23,6 @@ export default function Home() {
         <Services />
         <AiAutomations />
         <Process />
-        <Work />
         <Testimonials />
         <CtaBand />
       </main>
