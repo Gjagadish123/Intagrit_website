@@ -26,7 +26,7 @@ export function Hero() {
           data-hero-eyebrow
           className="mb-[clamp(20px,2.6vw,32px)] text-[clamp(13px,1vw,14px)] font-medium tracking-[0.06em] text-gray-700"
         >
-          IntaGrit Technology — SAP · Security · Integration · Software · AI
+          IntaGrit Technology | SAP · Security · Integration · Software · AI
         </p>
         <h1 className="max-w-[1120px] text-[clamp(1.75rem,7.2vw,4.2rem)] leading-[1.08] font-medium tracking-[-0.03em] sm:text-[clamp(2.5rem,5vw,4.2rem)]">
           {/* A real break on every width: when the line wraps on its own, SplitText

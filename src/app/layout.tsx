@@ -34,8 +34,8 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "IntaGrit Technology — SAP, Security, Integration & Software",
-    template: "%s — IntaGrit Technology",
+    default: "IntaGrit Technology | SAP, Security, Integration & Software",
+    template: "%s | IntaGrit Technology",
   },
   description:
     "IntaGrit Technology is a technology partner for SAP solutions, cybersecurity, integration, IT workforce, custom software, AI, and DevOps, helping organizations achieve scalability, resilience, and operational excellence.",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "IntaGrit Technology",
     locale: "en_US",
     url: SITE_URL,
-    title: "IntaGrit Technology — SAP, Security, Integration & Software",
+    title: "IntaGrit Technology | SAP, Security, Integration & Software",
     description:
       "SAP solutions, cybersecurity, integration, IT workforce, custom software, AI, and DevOps from one accountable partner.",
   },
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@IntaGrit",
     creator: "@IntaGrit",
-    title: "IntaGrit Technology — SAP, Security, Integration & Software",
+    title: "IntaGrit Technology | SAP, Security, Integration & Software",
     description:
       "SAP solutions, cybersecurity, integration, IT workforce, custom software, AI, and DevOps from one accountable partner.",
   },

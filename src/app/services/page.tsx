@@ -15,10 +15,10 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "SAP Business Technology Platform, SAP Analytics Cloud, cyber security, integration, software development, AI automations, DevOps, SAP Ariba, and IT workforce solutions — the practices IntaGrit runs for enterprises across India, the US, and the Gulf.",
+    "SAP Business Technology Platform, SAP Analytics Cloud, cyber security, integration, software development, AI automations, DevOps, SAP Ariba, and IT workforce solutions: the practices IntaGrit runs for enterprises across India, the US, and the Gulf.",
   alternates: { canonical: "/services" },
   openGraph: og(
-    "Services — IntaGrit Technology",
+    "Services | IntaGrit Technology",
     "SAP BTP, SAP Analytics Cloud, cyber security, integration, AI automations, DevOps, SAP Ariba, and IT workforce solutions under one accountable partner.",
     "/services"
   ),
@@ -35,13 +35,13 @@ const ENGAGEMENTS = [
     num: "02",
     title: "Managed capacity",
     tag: "Monthly",
-    body: "Certified specialists inside your rituals and systems — remote, on-site, or hybrid — scaling up and down as the roadmap needs.",
+    body: "Certified specialists who work inside your rituals and systems, whether remote, on-site, or hybrid, and scale up or down as the roadmap needs.",
   },
   {
     num: "03",
     title: "Assessment & advisory",
-    tag: "2–4 weeks",
-    body: "A penetration test, security architecture review, or integration audit — findings, risk ratings, and a remediation plan you can act on.",
+    tag: "2 to 4 weeks",
+    body: "A penetration test, security architecture review, or integration audit, delivered with findings, risk ratings, and a remediation plan you can act on.",
   },
 ];
 
@@ -71,19 +71,7 @@ export default function ServicesPage() {
         }}
       />
 
-      <PageHero
-        file="Services"
-        eyebrow="Capabilities"
-        title={
-          <>
-            Every capability,
-            <br className="hidden sm:inline" />
-            <span className="sm:hidden"> </span>
-            one accountable partner.
-          </>
-        }
-        lede="SAP BTP, SAP Analytics Cloud, cyber security, integration, software development, AI automations, DevOps, SAP Ariba, and IT workforce — delivered by certified specialists who stay from first workshop through ongoing support."
-      />
+      <PageHero file="Services" eyebrow="Our services" />
 
       <main>
         {/* Practice index. The flagship spans both columns; the rest pair up. */}

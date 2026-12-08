@@ -3,12 +3,27 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 
-import { EMAIL, WHATSAPP_URL } from "@/lib/contact";
+import { CONTACT_FORM_URL, EMAIL, WHATSAPP_URL } from "@/lib/contact";
 import { withBase } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** public/api/contact.php. Hostinger runs it; this site has no Node server. */
 const ENDPOINT = withBase("/api/contact.php");
+
+/**
+ * Sends a contact enquiry to the Google Apps Script (Sheet + email). Posted as
+ * plain URL-encoded fields so the browser makes a "simple" cross-site request
+ * with no CORS preflight, which Apps Script cannot answer. Apps Script always
+ * replies 200, so success is read from the JSON body, never the status.
+ */
+async function sendToGoogle(data: FormData) {
+  const fields = new URLSearchParams();
+  for (const [key, value] of data) {
+    if (typeof value === "string") fields.append(key, value);
+  }
+  fields.set("site", window.location.host);
+  return fetch(CONTACT_FORM_URL, { method: "POST", body: fields });
+}
 
 /** Keep in step with RESUME_MAX_BYTES and the accepted types in contact.php. */
 const RESUME_MAX_BYTES = 5 * 1024 * 1024;
@@ -119,11 +134,14 @@ export function ContactForm({ options = [], kind = "contact" }: { options?: stri
     data.set("_elapsed", String(Date.now() - startedAt.current));
 
     try {
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
+      const res =
+        !career && CONTACT_FORM_URL
+          ? await sendToGoogle(data)
+          : await fetch(ENDPOINT, {
+              method: "POST",
+              body: data,
+              headers: { Accept: "application/json" },
+            });
       const body = (await res.json().catch(() => null)) as {
         ok?: boolean;
         errors?: Errors;

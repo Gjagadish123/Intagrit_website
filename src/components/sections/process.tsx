@@ -44,7 +44,6 @@ export function Process() {
       <div className="mx-auto w-full max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
         <SectionIntro
           index="04"
-          label="Method"
           badge="How we work"
           title="Our working process."
           lede="From understanding your goals to supporting you long after go-live, every engagement follows the same proven path."

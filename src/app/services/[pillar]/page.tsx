@@ -9,10 +9,12 @@ import { PageHero } from "@/components/page-hero";
 import { PillarMotif } from "@/components/pillar-motif";
 import { Reveal } from "@/components/reveal";
 import { CtaBand, Footer } from "@/components/sections/cta-footer";
+import { PlatformFeatures } from "@/components/sections/platform-features";
 import { ProjectsShowcase } from "@/components/sections/projects-showcase";
 import { getProject } from "@/lib/projects";
 import { og } from "@/lib/seo";
 import { PILLARS, getPillar, pillarNeighbours } from "@/lib/services";
+import { cn } from "@/lib/utils";
 
 type Params = { pillar: string };
 
@@ -34,7 +36,7 @@ export async function generateMetadata({
     title: pillar.title,
     description: pillar.intro,
     alternates: { canonical: url },
-    openGraph: og(`${pillar.title} — IntaGrit Technology`, pillar.intro, url, pillar.image),
+    openGraph: og(`${pillar.title} | IntaGrit Technology`, pillar.intro, url, pillar.image),
   };
 }
 
@@ -44,6 +46,10 @@ export default async function PracticePage({ params }: { params: Promise<Params>
   if (!pillar) notFound();
 
   const { prev, next } = pillarNeighbours(pillar.slug);
+  const isSoftware = pillar.slug === "software-development";
+  // Software Development opens straight on its capabilities; its project
+  // showcase carries the imagery instead of a banner photo.
+  const showBanner = !isSoftware;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -76,29 +82,34 @@ export default async function PracticePage({ params }: { params: Promise<Params>
       />
 
       <main>
-        {pillar.slug === "software-development" && <ProjectsShowcase />}
-
         <section className="bg-white py-[clamp(48px,6vw,88px)]">
           <div className="mx-auto max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
             {/* Banner. Source is 4:3; the band center-crops via object-cover. */}
-            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl md:aspect-[21/9]">
-              <Image
-                src={pillar.image}
-                alt={pillar.imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1440px) 1344px, 92vw"
-                className="object-cover"
-              />
-              <span className="absolute right-5 bottom-5 size-[clamp(44px,5vw,72px)] text-white/70 mix-blend-overlay">
-                <PillarMotif slug={pillar.slug} />
-              </span>
-            </div>
+            {showBanner && (
+              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl md:aspect-[21/9]">
+                <Image
+                  src={pillar.image}
+                  alt={pillar.imageAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 1440px) 1344px, 92vw"
+                  className="object-cover"
+                />
+                <span className="absolute right-5 bottom-5 size-[clamp(44px,5vw,72px)] text-white/70 mix-blend-overlay">
+                  <PillarMotif slug={pillar.slug} />
+                </span>
+              </div>
+            )}
 
             {/* Services. Two balanced tracks up top, then the deliverables run
                 the full width — otherwise the left track empties out under a
                 tall description, once per service. */}
-            <p className="mt-[clamp(40px,5vw,72px)] font-mono text-[11px] tracking-[0.14em] text-gray-600 uppercase">
+            <p
+              className={cn(
+                "font-mono text-[11px] tracking-[0.14em] text-gray-600 uppercase",
+                showBanner && "mt-[clamp(40px,5vw,72px)]"
+              )}
+            >
               Our capabilities
             </p>
             <div className="mt-5 flex flex-col">
@@ -182,6 +193,11 @@ export default async function PracticePage({ params }: { params: Promise<Params>
           </div>
         </section>
 
+        {/* Capabilities first, then the work that proves them. */}
+        {isSoftware && <ProjectsShowcase />}
+
+        {pillar.platform && <PlatformFeatures platform={pillar.platform} />}
+
         {pillar.outcomes && (
           <section className="bg-ink relative overflow-hidden py-[clamp(64px,7.5vw,112px)] text-white">
             <div
@@ -236,7 +252,7 @@ export default async function PracticePage({ params }: { params: Promise<Params>
             <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-x-[clamp(40px,5vw,96px)] gap-y-8 px-[clamp(20px,3.4vw,48px)] lg:grid-cols-[1fr_1.15fr]">
               <Reveal>
                 <h2 className="text-[clamp(1.9rem,3.8vw,3.1rem)] leading-[1.1] font-medium tracking-[-0.025em]">
-                  Why IntaGrit?
+                  {pillar.whyHeading ?? "Why IntaGrit?"}
                 </h2>
               </Reveal>
               <div>
@@ -246,7 +262,7 @@ export default async function PracticePage({ params }: { params: Promise<Params>
                 <Reveal delay={0.15}>
                   <div className="mt-8 flex">
                     <CtaLink href="/contact" variant="dark">
-                      Talk to our team
+                      {pillar.whyCta ?? "Talk to our team"}
                     </CtaLink>
                   </div>
                 </Reveal>

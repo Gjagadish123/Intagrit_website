@@ -14,17 +14,17 @@ const CARDS = [
   {
     icon: Zap,
     title: "Workflow & Back-Office Automation",
-    body: "Invoice processing, onboarding, approvals, reconciliation — orchestrated end-to-end with humans in the loop where it matters.",
+    body: "Invoice processing, onboarding, approvals, reconciliation orchestrated end-to-end with humans in the loop where it matters.",
   },
   {
     icon: FileSearch,
     title: "Document Intelligence",
-    body: "Extract, classify, and validate data from contracts, KYC docs, and forms with near-human accuracy at machine speed.",
+    body: "Extract, classify, and validate data from contracts, KYC docs, and forms with near human accuracy at machine speed.",
   },
   {
     icon: Brain,
     title: "LLM Platforms & RAG",
-    body: "RAG pipelines, fine-tuning, and evals on your private data — deployed on your cloud, governed by your policies.",
+    body: "RAG pipelines, fine-tuning, and evals on your private data deployed on your cloud, governed by your policies.",
   },
 ];
 
@@ -77,31 +77,14 @@ export function AiAutomations() {
         <SectionIntro
           dark
           index="03"
-          label="Intelligence"
           badge="AI Automations"
           title={
             <>
-              Stop doing work
-              <br className="hidden sm:inline" />
-              <span className="sm:hidden"> </span>
-              software can do{" "}
-              <AnimatedGradientText
-                colorFrom="#3D5CFF"
-                colorTo="#9B4DFF"
-                speed={0.5}
-                className="pr-[0.05em] font-serif text-[1.05em] italic"
-              >
-                for you
-              </AnimatedGradientText>
-              .
+              <AnimatedGradientText>AI-powered automations</AnimatedGradientText> that work for your business, not against it
             </>
           }
-          lede="We design and deploy AI agents and automation pipelines that read documents, answer customers, reconcile data, and run entire workflows — supervised, auditable, and integrated with the systems you already use."
         />
-
-        <Reveal delay={0.15}>
-          <DataStream />
-        </Reveal>
+        <DataStream />
 
         <div className="mt-[clamp(40px,4vw,56px)] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CARDS.map(({ icon: Icon, title, body }, i) => (
@@ -127,7 +110,7 @@ export function AiAutomations() {
         <Reveal delay={0.3}>
           <div className="mt-[clamp(40px,4vw,48px)] flex">
             <CtaLink href="/contact" variant="white">
-              See AI in action — book a live demo
+              Book a live demo to see AI in action
             </CtaLink>
           </div>
         </Reveal>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: PRIVACY_POLICY.description,
   alternates: { canonical: `/${PRIVACY_POLICY.slug}` },
   openGraph: og(
-    `${PRIVACY_POLICY.title} — IntaGrit Technology`,
+    `${PRIVACY_POLICY.title} | IntaGrit Technology`,
     PRIVACY_POLICY.description,
     `/${PRIVACY_POLICY.slug}`
   ),

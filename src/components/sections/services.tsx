@@ -14,7 +14,6 @@ export function Services() {
       <div className="mx-auto max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
         <SectionIntro
           index="02"
-          label="Capabilities"
           badge="What we do"
         />
 

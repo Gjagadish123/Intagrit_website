@@ -49,13 +49,13 @@ export const PROJECTS: Project[] = [
     tagline: "All-in-one gym & personal-training operations platform",
     domain: "Fitness SaaS",
     summary:
-      "A connected suite — owner console, trainer app, and member app — running memberships, PT scheduling, revenue dashboards, and AI meal plans for multi-branch gyms.",
+      "A connected suite of owner console, trainer app, and member app, running memberships, PT scheduling, revenue dashboards, and AI meal plans for multi-branch gyms.",
     overview: [
-      "Gym owners were running operations across spreadsheets, WhatsApp, and paper registers. Fitmark replaces all of it with one connected system: a web console for owners and managers, a mobile app for trainers, and a member app — each seeing exactly what its role needs.",
+      "Gym owners were running operations across spreadsheets, WhatsApp, and paper registers. Fitmark replaces all of it with one connected system: a web console for owners and managers, a mobile app for trainers, and a member app, each seeing exactly what its role needs.",
       "The suite spans eight applications sharing one product language, from the admin console to an automated App Store screenshot pipeline, hardened with crash reporting and a disciplined release process.",
     ],
     features: [
-      { title: "Role-based operations", body: "Admin, manager, trainer, and member roles with secure sign-in — every dashboard scoped to what that role runs." },
+      { title: "Role-based operations", body: "Admin, manager, trainer, and member roles with secure sign-in, and every dashboard scoped to what that role runs." },
       { title: "PT scheduling & renewals", body: "Session plans, group sessions, time-slot scheduling, and renewal pipelines that keep trainer calendars full." },
       { title: "Revenue & attendance dashboards", body: "Expiring-membership alerts, expense tracking, and PDF/Excel exports owners actually send to accountants." },
       { title: "AI meal & workout plans", body: "Generated plans trainers assign and members follow, with body-measurement progress tracking." },
@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
       { label: "Plans", value: "AI meal & workout" },
     ],
     image: "/images/work/fitmark.webp",
-    alt: "Fitmark — athlete training in a gym with performance tracking",
+    alt: "Fitmark: athlete training in a gym with performance tracking",
     tint: "#1d2e26",
   },
   {
@@ -76,15 +76,15 @@ export const PROJECTS: Project[] = [
     tagline: "Fresh meat & seafood e-commerce with same-day delivery",
     domain: "D2C E-Commerce",
     summary:
-      "A complete D2C storefront — browsing to checkout to doorstep tracking — with rewards, referrals, and a multi-store admin back office.",
+      "A complete D2C storefront, from browsing to checkout to doorstep tracking, with rewards, referrals, and a multi-store admin back office.",
     overview: [
-      "Fresh meat is an unforgiving category: inventory changes daily, delivery windows are tight, and trust decides repeat orders. TazaMeat handles the full journey — catalog, cart, checkout, payment status, and live order tracking — backed by an admin console for orders, products, customers, and multiple stores.",
+      "Fresh meat is an unforgiving category: inventory changes daily, delivery windows are tight, and trust decides repeat orders. TazaMeat handles the full journey (catalog, cart, checkout, payment status, and live order tracking), backed by an admin console for orders, products, customers, and multiple stores.",
       "The platform is hardened for production traffic, and the storefront ships with rewards, referral programs, contests, and technical SEO.",
     ],
     features: [
       { title: "Full commerce journey", body: "Product discovery, cart, checkout, payment status, wishlists, and live order tracking in one flow." },
       { title: "Rewards & referrals", body: "Points, referral programs, and contests that turn one-time buyers into weekly customers." },
-      { title: "Multi-store back office", body: "Orders, products, customers, reviews, reports, and settings — per store, in one admin." },
+      { title: "Multi-store back office", body: "Orders, products, customers, reviews, reports, and settings for every store, in one admin." },
       { title: "Production-hardened backend", body: "Rate limiting, secure defaults, and transactional email flows built for real traffic." },
     ],
     facts: [
@@ -104,14 +104,14 @@ export const PROJECTS: Project[] = [
     tagline: "Multi-tenant platform coordinating surgical cases and implant inventory",
     domain: "Healthcare Logistics",
     summary:
-      "Hospitals, doctors, delivery partners, and implant stock coordinated from case booking through delivery and billing — with strict tenant isolation.",
+      "Hospitals, doctors, delivery partners, and implant stock coordinated from case booking through delivery and billing, with strict tenant isolation.",
     overview: [
-      "Surgical supply chains run on phone calls and hope. This platform gives every actor — coordinators, doctors, delivery partners, collections — a role-scoped view of the same case as it moves from booking through delivery to billing.",
+      "Surgical supply chains run on phone calls and hope. This platform gives every actor (coordinators, doctors, delivery partners, collections) a role-scoped view of the same case as it moves from booking through delivery to billing.",
       "The backend enforces tenant scoping on every function, with cross-organization rejection covered by tests, an audit log on sensitive actions, and scheduled jobs handling the recurring work.",
     ],
     features: [
       { title: "Case lifecycle", body: "Booking, product allocation, delivery trips, and billing modeled as one auditable flow." },
-      { title: "Role-scoped mobile app", body: "Coordinator, doctor, delivery, and collection roles each get their own routes — plus live delivery tracking." },
+      { title: "Role-scoped mobile app", body: "Coordinator, doctor, delivery, and collection roles each get their own routes, plus live delivery tracking." },
       { title: "Strict tenant isolation", body: "Mandatory org scoping in every backend function, verified by cross-org rejection tests." },
       { title: "Tested backend", body: "Near-complete test coverage across cases, trips, billing, and audit modules." },
     ],
@@ -122,7 +122,7 @@ export const PROJECTS: Project[] = [
       { label: "Platforms", value: "Web + mobile" },
     ],
     image: "/images/work/surgical-logistics.webp",
-    alt: "Surgical Case Logistics — surgical team in an operating theatre",
+    alt: "Surgical Case Logistics: surgical team in an operating theatre",
     tint: "#1a2430",
   },
   {
@@ -131,9 +131,9 @@ export const PROJECTS: Project[] = [
     tagline: "District project-monitoring platform for a Collectorate",
     domain: "GovTech",
     summary:
-      "Government projects, roads, and public works tracked on live maps for the East Godavari District Collector's office — from fund allocation to completion.",
+      "Government projects, roads, and public works tracked on live maps for the East Godavari District Collector's office, from fund allocation to completion.",
     overview: [
-      "District administrations track hundreds of projects across departments, and status meetings run on stale spreadsheets. DPMS puts every project — roads, ghats, temples, flagship programs — on a live map with its funds, stage, and responsible department attached.",
+      "District administrations track hundreds of projects across departments, and status meetings run on stale spreadsheets. DPMS puts every project (roads, ghats, temples, flagship programs) on a live map with its funds, stage, and responsible department attached.",
       "Roads are drawn directly on the map with KML import, elevation profiles, and fly-along animations; the Collector assigns tasks to departments and every action lands in an audit log.",
     ],
     features: [
@@ -149,7 +149,7 @@ export const PROJECTS: Project[] = [
       { label: "Exports", value: "PDF / Excel" },
     ],
     image: "/images/work/dpms.webp",
-    alt: "DPMS — aerial view of city infrastructure and roads at dusk",
+    alt: "DPMS: aerial view of city infrastructure and roads at dusk",
     tint: "#1d2233",
   },
   {
@@ -158,15 +158,15 @@ export const PROJECTS: Project[] = [
     tagline: "White-labelled, multi-tenant HRMS SaaS",
     domain: "HR Tech",
     summary:
-      "Employee records, attendance, leave, payroll, and recruitment in one white-labelled system — with per-organization database isolation.",
+      "Employee records, attendance, leave, payroll, and recruitment in one white-labelled system, with per-organization database isolation.",
     overview: [
       "BeeHR gives growing companies a complete HR system without enterprise pricing: employee records, attendance, leave, assets, recruitment, and helpdesk in one platform, white-labelled per customer.",
-      "Attendance capture goes beyond punch-cards — biometric devices, face detection, and geofencing — and the SaaS layer provisions an isolated database per organization, deployed behind a secure gateway.",
+      "Attendance capture goes beyond punch-cards with biometric devices, face detection, and geofencing, and the SaaS layer provisions an isolated database per organization, deployed behind a secure gateway.",
     ],
     features: [
       { title: "Full HR core", body: "Employee records, attendance, leave, assets, recruitment, and helpdesk as one integrated system." },
       { title: "Modern attendance capture", body: "Biometric device integration, face detection, and geofencing for distributed teams." },
-      { title: "True tenant isolation", body: "A provisioned database per organization — not row-level flags — with documented runbooks." },
+      { title: "True tenant isolation", body: "A provisioned database per organization, not row-level flags, with documented runbooks." },
       { title: "Automations", body: "Scheduled jobs and HR automations that handle the recurring administrative load." },
     ],
     facts: [
@@ -176,7 +176,7 @@ export const PROJECTS: Project[] = [
       { label: "Mobile", value: "Companion app" },
     ],
     image: "/images/work/beehr.webp",
-    alt: "BeeHR — HR platform dashboard on a developer workstation",
+    alt: "BeeHR: HR platform dashboard on a developer workstation",
     tint: "#2e2a1d",
   },
   {
@@ -185,7 +185,7 @@ export const PROJECTS: Project[] = [
     tagline: "Home-healthcare marketplace with an ops verification console",
     domain: "HealthTech",
     summary:
-      "Patients matched with verified caregiving attendants — registration funnels for both sides, and a 14-screen ops console for verification, assignment, and payments.",
+      "Patients matched with verified caregiving attendants, with registration funnels for both sides and a 14-screen ops console for verification, assignment, and payments.",
     overview: [
       "Families hiring home care need trust more than convenience. HelloCare pairs patient and attendant registration funnels with an internal operations console where every attendant is verified through a documented KYC workflow before assignment.",
       "The ops console covers the full marketplace back office: attendants, patient requests, assignments, verification, payments, reports, and contact requests.",
@@ -203,22 +203,22 @@ export const PROJECTS: Project[] = [
       { label: "Domain", value: "Home healthcare" },
     ],
     image: "/images/work/hellocare.webp",
-    alt: "HelloCare — healthcare professional reviewing patient information on a tablet",
+    alt: "HelloCare: healthcare professional reviewing patient information on a tablet",
     tint: "#1d2e2c",
   },
   {
     slug: "word-weaver",
     name: "Word Weaver",
-    tagline: "Document automation studio — template in, hundreds of documents out",
+    tagline: "Document automation studio: template in, hundreds of documents out",
     domain: "Productivity",
     summary:
-      "Upload a Word template and a spreadsheet; get hundreds of branded, letterheaded documents as DOCX or PDF — entirely in the browser.",
+      "Upload a Word template and a spreadsheet; get hundreds of branded, letterheaded documents as DOCX or PDF, entirely in the browser.",
     overview: [
       "Back offices lose days to mail-merge: the same letter, hundreds of names, one shared template someone breaks monthly. Word Weaver turns a DOCX template plus a spreadsheet into a batch of finished, letterheaded documents in minutes.",
-      "The entire pipeline — DOCX parsing, merging, letterhead composition, PDF rendering — runs client-side, so sensitive documents never leave the machine.",
+      "The entire pipeline (DOCX parsing, merging, letterhead composition, PDF rendering) runs client-side, so sensitive documents never leave the machine.",
     ],
     features: [
-      { title: "Template-driven merge", body: "Existing Word templates work as-is — placeholders map to spreadsheet columns with a live preview." },
+      { title: "Template-driven merge", body: "Existing Word templates work as-is, and placeholders map to spreadsheet columns with a live preview." },
       { title: "Letterhead engine", body: "Branded letterheads composed onto every page, uploaded once and reused." },
       { title: "DOCX and PDF output", body: "Batch export in either format, generated and zipped in the browser." },
       { title: "Zero-server privacy", body: "No backend: documents are parsed, merged, and rendered entirely client-side." },
@@ -230,7 +230,7 @@ export const PROJECTS: Project[] = [
       { label: "Input", value: "Word + spreadsheet" },
     ],
     image: "/images/work/word-weaver.webp",
-    alt: "Word Weaver — fountain pen over printed business documents",
+    alt: "Word Weaver: fountain pen over printed business documents",
     tint: "#2b2620",
   },
   {
@@ -242,7 +242,7 @@ export const PROJECTS: Project[] = [
       "A motion-driven brand site with browsable projects, property detail pages, gallery, and enquiry capture for a property developer.",
     overview: [
       "GIP Properties needed a site that sells confidence in concrete: construction standards, principles, and completed projects presented with editorial calm rather than listing-portal noise.",
-      "The site pairs smooth-scroll storytelling with practical surfaces — property listings, detail pages, gallery, and enquiry forms that feed the sales pipeline.",
+      "The site pairs smooth-scroll storytelling with practical surfaces: property listings, detail pages, gallery, and enquiry forms that feed the sales pipeline.",
     ],
     features: [
       { title: "Brand storytelling", body: "Smooth-scroll homepage walking visitors through story, standards, principles, and stats." },
@@ -257,7 +257,7 @@ export const PROJECTS: Project[] = [
       { label: "Domain", value: "Real estate" },
     ],
     image: "/images/work/gip-properties.webp",
-    alt: "GIP Properties — modern glass building facade",
+    alt: "GIP Properties: modern glass building facade",
     tint: "#20242b",
   },
 ];

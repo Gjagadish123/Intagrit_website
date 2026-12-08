@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Blog",
   description: DESCRIPTION,
   alternates: { canonical: "/blog" },
-  openGraph: og("Blog — IntaGrit Technology", DESCRIPTION, "/blog"),
+  openGraph: og("Blog | IntaGrit Technology", DESCRIPTION, "/blog"),
 };
 
 export default function BlogPage() {
@@ -26,7 +26,7 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        file="Blog — Project stories"
+        file="Blog · Project stories"
         eyebrow="From the build floor"
         title={
           <>

@@ -16,4 +16,18 @@ Then open http://localhost:3000.
 - **GitHub Pages:** every push to `main` builds and publishes the site to
   https://gjagadish123.github.io/Intagrit_website/ (see `.github/workflows/deploy.yml`).
 - **Hostinger:** run `npm run build:static` and upload the contents of `out/`.
-  The contact and careers forms need PHP, so they only send email on Hostinger.
+  The careers form needs PHP, so it only sends email on Hostinger.
+
+## Contact form → Google Sheet
+
+Enquiries from `/contact` are saved to a Google Sheet and emailed to
+maneesh@intagrit.com by a Google Apps Script, so the contact form works on any
+host, GitHub Pages included.
+
+1. Follow the setup steps at the top of `google-apps-script/contact-form.gs`.
+2. Paste the deployed web app URL (ends in `/exec`) into `CONTACT_FORM_URL` in
+   `src/lib/contact.ts`, then rebuild and deploy.
+
+Until `CONTACT_FORM_URL` is set, the contact form falls back to
+`public/api/contact.php` (Hostinger only). To change who gets the email, edit
+`NOTIFY_EMAIL` in the script and publish a new version of the deployment.

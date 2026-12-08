@@ -64,8 +64,22 @@ export type Pillar = {
     intro?: string;
     items: { title: string; body?: string }[];
   };
+  /**
+   * A platform's own features, shown after the services as a grid of cards,
+   * each with its sub-points. Used for SAP Integration Suite on Integration.
+   */
+  platform?: {
+    label: string;
+    heading: string;
+    intro?: string;
+    items: { title: string; body: string; points: { title: string; body: string }[] }[];
+  };
   /** "Why IntaGrit" copy for this practice. */
   why?: string;
+  /** Heading over the `why` copy. Defaults to "Why IntaGrit?". */
+  whyHeading?: string;
+  /** Button label under the "Why IntaGrit" copy. Defaults to "Talk to our team". */
+  whyCta?: string;
 };
 
 export const PILLARS: Pillar[] = [
@@ -73,57 +87,193 @@ export const PILLARS: Pillar[] = [
     slug: "sap-btp",
     title: "SAP Business Technology Platform",
     intro:
-      "Build, extend, and automate on SAP BTP — from low-code apps your business teams create themselves to pro-code and ABAP extensions that keep your SAP core clean.",
+      "IntaGrit helps organizations get the full value of SAP Business Technology Platform. We build intelligent applications, connect SAP and non-SAP systems, automate business processes, and turn data into decisions.",
     image: "/images/practice-sap-btp.webp",
     imageAlt: "An enterprise operations room, engineers facing a wall of SAP dashboards",
+    // Grouped by the three outcomes SAP BTP is sold on (innovate, integrate,
+    // transform), then the core platform capabilities that keep it running.
     services: [
       {
-        slug: "sap-build",
-        group: "Application development and automation",
-        icon: Workflow,
-        title: "SAP Build Solutions",
-        short:
-          "Low-code tools that let business teams build apps, automate processes, and create business sites on SAP BTP.",
-        long: "SAP Build brings together low-code application development, process automation, and business sites on SAP BTP. We help your business experts build and extend applications themselves and automate repetitive workflows, all within the governance your IT team sets, so new solutions reach users faster.",
-        tags: ["SAP Build Apps", "SAP Build Process Automation", "SAP Build Work Zone"],
-        deliverables: [
-          "Low-code application build",
-          "Process automation workflows",
-          "Business sites and launchpads",
-          "Governance and citizen-developer enablement",
-        ],
-      },
-      {
-        slug: "sap-build-code",
-        group: "Application development and automation",
+        slug: "application-development",
+        group: "Innovate: build and extend applications",
         icon: Code2,
-        title: "SAP Build Code",
-        short: "Pro-code development on SAP BTP, with AI assistance from Joule.",
-        long: "SAP Build Code gives professional developers a complete environment for building SAP applications, with Joule's generative AI helping to write code, data models, and tests. We use it to create full-stack applications and extensions that integrate directly with your SAP systems, following SAP's recommended development patterns.",
-        tags: ["Joule", "SAP Cloud Application Programming Model", "SAP Fiori"],
+        title: "Application Development & Extension",
+        short:
+          "Modern business applications and side-by-side SAP extensions that keep your core clean and ready to upgrade.",
+        long: "We build modern, user-centric business applications and extend SAP side-by-side with SAP Build, SAP Fiori, SAPUI5, and the Cloud Application Programming Model (CAP), keeping your core clean and ready to upgrade. Professional developers move faster with SAP Build Code and Joule's AI assistance, and ABAP teams build upgrade-safe cloud extensions with ABAP Cloud and RAP.",
+        tags: ["SAP Build Code", "SAP Fiori & SAPUI5", "CAP", "ABAP Cloud & RAP"],
         deliverables: [
-          "Full-stack SAP applications",
-          "AI-assisted code generation",
-          "SAP Fiori user interfaces",
-          "Side-by-side extensions",
-        ],
-      },
-      {
-        slug: "abap-environment",
-        group: "Application development and automation",
-        icon: Server,
-        title: "SAP BTP ABAP Environment",
-        short: "Cloud-ready ABAP development for extensions that stay clean and upgrade-safe.",
-        long: "The SAP BTP ABAP environment lets your ABAP teams build cloud-ready extensions and applications in the language they already know. We develop with the ABAP RESTful Application Programming Model and released APIs, keeping your core SAP system clean so upgrades stay straightforward.",
-        tags: ["ABAP Cloud", "RAP", "Clean core"],
-        deliverables: [
-          "ABAP cloud extensions",
-          "RESTful application services",
-          "Clean-core extension design",
+          "Custom SAP application development",
+          "SAP Fiori and SAPUI5 applications",
+          "SAP BTP extensions for S/4HANA",
+          "CAP and RAP development",
+          "Side-by-side, clean-core extensions",
           "Custom code migration",
         ],
       },
+      {
+        slug: "btp-integration",
+        group: "Integrate: connect SAP and non-SAP systems",
+        icon: Plug,
+        title: "Integration & Interoperability",
+        short:
+          "SAP and non-SAP systems connected across hybrid and multi-cloud landscapes with SAP Integration Suite.",
+        long: "We connect SAP and non-SAP systems across hybrid and multi-cloud landscapes. Our tools include SAP Integration Suite, Cloud Integration (CPI), API Management, and event-driven architecture, with AI-assisted insights to optimize connections and speed up time to value.",
+        tags: ["SAP Integration Suite", "Cloud Integration (CPI)", "API Management"],
+        deliverables: [
+          "SAP and non-SAP integrations",
+          "Event-driven integration",
+          "API design and management",
+          "SAP PI/PO migration and modernization",
+        ],
+      },
+      {
+        slug: "data-analytics",
+        group: "Transform: data, AI, and automation",
+        icon: Database,
+        title: "Data & Analytics",
+        short:
+          "Enterprise data turned into insight with SAP Datasphere and SAP Analytics Cloud, from one trusted data foundation.",
+        long: "We turn enterprise data into insight with SAP Datasphere and SAP Analytics Cloud (SAC), delivering reporting, planning, and advanced analytics from one trusted data foundation.",
+        tags: ["SAP Datasphere", "SAP Analytics Cloud", "SAP BW/4HANA"],
+        deliverables: [
+          "Data modeling and management",
+          "Enterprise reporting and dashboards",
+          "Data integration and migration",
+          "SAP BW and BW/4HANA integration",
+        ],
+      },
+      {
+        slug: "ai-intelligent-automation",
+        group: "Transform: data, AI, and automation",
+        icon: Sparkles,
+        title: "AI & Intelligent Automation",
+        short:
+          "SAP Business AI and Joule put into everyday work to automate tasks and build smarter applications.",
+        long: "We put SAP Business AI and Joule, SAP's AI copilot, into everyday work to automate tasks, increase productivity, and build smarter business applications.",
+        tags: ["SAP Business AI", "Joule"],
+        deliverables: [
+          "SAP Business AI integration",
+          "AI-enabled business applications",
+          "Intelligent process automation",
+          "AI-assisted workflows",
+        ],
+      },
+      {
+        slug: "process-automation",
+        group: "Transform: data, AI, and automation",
+        icon: Workflow,
+        title: "Workflow & Process Automation",
+        short:
+          "Workflows, business rules, and low-code apps with SAP Build that business users can adopt quickly.",
+        long: "We simplify operations with SAP Build Process Automation, covering workflows, business rules, and low-code/no-code solutions that business users can adopt quickly. With SAP Build Apps and SAP Build Work Zone, business teams can also create their own apps and business sites, within the governance your IT team sets.",
+        tags: ["SAP Build Process Automation", "SAP Build Apps", "SAP Build Work Zone"],
+        deliverables: [
+          "Workflow management",
+          "Business process automation",
+          "Low-code and no-code applications",
+          "Business sites and launchpads",
+          "Governance and citizen-developer enablement",
+          "Digital process optimization",
+        ],
+      },
+      {
+        slug: "application-lifecycle-management",
+        group: "Run: core platform capabilities",
+        icon: GitBranch,
+        title: "Application Lifecycle Management",
+        short:
+          "End-to-end oversight of every application, from development and testing to deployment and monitoring.",
+        long: "End-to-end oversight of every application, from development and testing to deployment and monitoring, using CI/CD and transport management.",
+        tags: ["CI/CD", "Transport management"],
+        deliverables: [
+          "Development and test pipelines",
+          "Automated deployment",
+          "Transport management",
+          "Application monitoring",
+        ],
+      },
+      {
+        slug: "security-identity",
+        group: "Run: core platform capabilities",
+        icon: ShieldCheck,
+        title: "Security & Identity",
+        short:
+          "Enterprise-grade identity, access, and governance, so you can innovate without giving up control.",
+        long: "Enterprise-grade identity and access management, authentication, and centralized governance, so you can innovate without giving up trust or control.",
+        tags: ["Identity and access management", "Authentication", "Governance"],
+        deliverables: [
+          "Identity and access management",
+          "Authentication setup",
+          "Cloud security and governance",
+        ],
+      },
+      {
+        slug: "connectivity",
+        group: "Run: core platform capabilities",
+        icon: Link2,
+        title: "Interoperability & Connectivity",
+        short: "Secure, fast connections between cloud and on-premise systems.",
+        long: "Secure, fast connections between cloud and on-premise systems, so your business can adapt and act quickly.",
+        tags: ["Cloud and on-premise", "Hybrid", "Multi-cloud"],
+        deliverables: [
+          "Cloud to on-premise connectivity",
+          "Hybrid and multi-cloud landscapes",
+          "Secure system-to-system connections",
+        ],
+      },
+      {
+        slug: "administration-operations",
+        group: "Run: core platform capabilities",
+        icon: Server,
+        title: "Administration & Operations",
+        short:
+          "Simple setup, centralized controls, and AI-driven monitoring that keep operations resilient and compliant.",
+        long: "Simple setup and configuration, centralized controls, and AI-driven monitoring that reduce complexity and keep operations resilient and compliant.",
+        tags: ["Setup and configuration", "Monitoring", "Compliance"],
+        deliverables: [
+          "BTP administration and operations",
+          "Platform monitoring and optimization",
+          "Centralized controls",
+          "Operational support",
+        ],
+      },
     ],
+    outcomes: {
+      label: "Why IntaGrit for SAP BTP",
+      heading: "Build, integrate, and scale with confidence.",
+      intro:
+        "Our SAP BTP services help you modernize your SAP landscape and innovate faster. We deliver secure, scalable, future-ready solutions on a clean-core architecture, across cloud, hybrid, and multi-cloud environments.",
+      items: [
+        {
+          title: "End-to-end expertise",
+          body: "Comprehensive SAP BTP development, integration, analytics, and support capabilities.",
+        },
+        {
+          title: "Seamless integration",
+          body: "Connect SAP and third-party enterprise applications.",
+        },
+        {
+          title: "Clean-core approach",
+          body: "Extend SAP solutions while keeping the flexibility to upgrade.",
+        },
+        {
+          title: "Scalable solutions",
+          body: "Flexible solutions that grow with your business.",
+        },
+        {
+          title: "Business-focused innovation",
+          body: "Technology solutions aligned with your business objectives.",
+        },
+        {
+          title: "Ongoing support",
+          body: "Implementation, enhancement, maintenance, and optimization services.",
+        },
+      ],
+    },
+    whyHeading: "Let's build what's next with SAP BTP",
+    why: "Whether you are modernizing your SAP landscape, integrating enterprise applications, developing custom solutions, or exploring AI-driven innovation, IntaGrit can help you move forward. Connect with our SAP BTP experts to discuss your business requirements.",
+    whyCta: "Talk to our SAP BTP experts",
   },
   {
     slug: "sap-analytics-cloud",
@@ -263,10 +413,95 @@ export const PILLARS: Pillar[] = [
     ],
   },
   {
+    slug: "sap-ariba",
+    title: "SAP Ariba Solutions",
+    intro:
+      "IntaGrit offers comprehensive SAP Ariba solutions that empower your business to optimize procurement, sourcing, and supplier management. We enable seamless integration with SAP Ariba's cloud-based platform, ensuring streamlined operations and better collaboration across the supply chain.",
+    image: "/images/practice-sap-ariba.webp",
+    imageAlt: "A distribution warehouse aisle seen from a mezzanine, forklift mid-aisle",
+    services: [
+      {
+        slug: "procurement-sourcing",
+        icon: ShoppingCart,
+        title: "Procurement & Sourcing Optimization",
+        short:
+          "Automate procurement workflows, discover new suppliers, and manage spend effectively to drive efficiency and cost savings.",
+        long: "We automate the procurement cycle end to end on SAP Ariba, from requisition through approval and purchase order, while opening sourcing events to a wider supplier pool and making spend visible enough to act on.",
+        tags: ["Procure-to-pay", "Sourcing events", "Spend visibility"],
+        deliverables: [
+          "Automated procurement workflows",
+          "Sourcing event configuration",
+          "Supplier discovery process",
+          "Spend analysis reporting",
+        ],
+      },
+      {
+        slug: "supplier-management",
+        icon: ShieldCheck,
+        title: "Supplier Management & Risk Mitigation",
+        short:
+          "Strengthen supplier relationships, track performance, and reduce risk with robust supplier management tools.",
+        long: "Supplier lifecycle management on SAP Ariba, covering qualification, onboarding, segmentation, and performance tracking, with risk controls that surface concentration and compliance exposure before it interrupts supply.",
+        tags: ["Supplier lifecycle", "Performance tracking", "Risk controls"],
+        deliverables: [
+          "Supplier qualification and onboarding",
+          "Performance scorecards",
+          "Risk and compliance monitoring",
+          "Supplier segmentation model",
+        ],
+      },
+      {
+        slug: "supply-chain-collaboration",
+        icon: Truck,
+        title: "Supply Chain Collaboration",
+        short:
+          "Improve coordination between buyers and suppliers, streamline order processing, and keep inventory available through real-time communication.",
+        long: "We connect buyers and suppliers on a shared view, streamlining order processing, confirming inventory availability, and replacing the email-and-spreadsheet loop with real-time communication both sides can act on.",
+        tags: ["Order collaboration", "Inventory visibility", "Real-time updates"],
+        deliverables: [
+          "Buyer-supplier collaboration setup",
+          "Order processing automation",
+          "Inventory availability visibility",
+          "Exception alerting",
+        ],
+      },
+      {
+        slug: "financial-supply-chain",
+        icon: BarChart3,
+        title: "Financial Supply Chain Management",
+        short:
+          "Manage cash flow and automate payment processing, billing, and financial reporting with SAP Ariba's financial tools.",
+        long: "SAP Ariba's financial tools applied to working capital: automated invoicing and payment processing, accurate billing, and reporting that makes your cash position clear at any time rather than a monthly reconstruction.",
+        tags: ["Invoice automation", "Payments", "Cash flow"],
+        deliverables: [
+          "Invoice and payment automation",
+          "Billing process configuration",
+          "Financial reporting setup",
+          "Cash flow visibility",
+        ],
+      },
+      {
+        slug: "ariba-network",
+        icon: Network,
+        title: "Ariba Network Integration",
+        short:
+          "Connect with a global network of buyers and suppliers to expand your market reach and enable seamless transactions.",
+        long: "We connect your systems to the Ariba Network so transactions run through one channel, expanding market reach on both sides while keeping documents, catalogues, and confirmations synchronized with your core ERP.",
+        tags: ["Ariba Network", "Catalogues", "ERP sync"],
+        deliverables: [
+          "Ariba Network enablement",
+          "Supplier onboarding to the network",
+          "Catalogue management",
+          "ERP transaction sync",
+        ],
+      },
+    ],
+  },
+  {
     slug: "cyber-security",
     title: "Cyber Security",
     intro:
-      "Risk-based security across applications, infrastructure, and cloud — vulnerability assessment, penetration testing, hardening, and continuous monitoring by certified testers.",
+      "Risk-based security across applications, infrastructure, and cloud, covering vulnerability assessment, penetration testing, hardening, and continuous monitoring by certified testers.",
     image: "/images/practice-cyber-security.webp",
     imageAlt: "A security analyst monitoring threat dashboards in a darkened operations centre",
     outcomes: {
@@ -497,7 +732,7 @@ export const PILLARS: Pillar[] = [
     slug: "integration",
     title: "Integration",
     intro:
-      "Connect cloud and on-premises systems into one operating picture — eliminating silos and automating the workflows that cross application boundaries.",
+      "Connect cloud and on-premises systems into one operating picture, eliminating silos and automating the workflows that cross application boundaries.",
     image: "/images/practice-integration.webp",
     imageAlt: "Fibre-optic patch cables routed in parallel runs across a data-hall panel",
     outcomes: {
@@ -512,24 +747,216 @@ export const PILLARS: Pillar[] = [
         { title: "Streamlined maintenance and legacy modernization" },
       ],
     },
+    platform: {
+      label: "SAP Integration Suite features",
+      heading: "Accelerate your integration journey with SAP Integration Suite (CPI).",
+      intro:
+        "At IntaGrit, we help organizations modernize their integration landscape through SAP Integration Suite (SAP CPI). Whether you are implementing new integrations, accelerating existing projects, or migrating from SAP PI/PO, our experts deliver secure, scalable, and future-ready integration solutions that drive business agility and operational efficiency.",
+      items: [
+        {
+          title: "Cloud Integration",
+          body: "Create and run integration flows across cloud, on-premise, and hybrid environments, for application-to-application (A2A), business-to-business (B2B), and business-to-government (B2G) use cases.",
+          points: [
+            {
+              title: "3,200+ pre-built integrations",
+              body: "Connect SAP and third-party applications and data sources faster.",
+            },
+            {
+              title: "AI-assisted web interface",
+              body: "Speed up your work with crowdsourced message-mapping recommendations.",
+            },
+          ],
+        },
+        {
+          title: "Open Connectors",
+          body: "Connect to more than 170 third-party applications and solutions, covering collaboration, messaging, CRM, help desk, and other scenarios.",
+          points: [
+            {
+              title: "Ready-made connectors",
+              body: "Standardized integration with third-party cloud applications.",
+            },
+            {
+              title: "RESTful APIs and JSON",
+              body: "Open data formats, whatever the architecture of the third-party service.",
+            },
+            {
+              title: "Normalized data fields",
+              body: "Common resource definitions across one or more third-party applications.",
+            },
+            {
+              title: "Large-scale data handling",
+              body: "Upload and download data in a normalized way, regardless of the underlying service.",
+            },
+            {
+              title: "Modern cloud integration",
+              body: "Move on from older on-premise integration tools such as SAP Process Orchestration.",
+            },
+          ],
+        },
+        {
+          title: "API Management",
+          body: "Secure, manage, and modernize your APIs with streamlined processes, an easy-to-use catalog, full documentation, and policies that protect against threats.",
+          points: [
+            {
+              title: "Harmonized APIs",
+              body: "Consistent URLs and APIs on your own custom domain, with Graph extending the SAP data model to connect third-party systems.",
+            },
+            {
+              title: "API security",
+              body: "Mitigate threats, manage traffic, and cache data at the edge with more than 40 pre-defined policies.",
+            },
+            {
+              title: "Publish and monitor",
+              body: "Publish and manage user-friendly APIs quickly, under your own domain and branding.",
+            },
+          ],
+        },
+        {
+          title: "Integration Advisor",
+          body: "A collaborative machine-learning approach to the critical challenges of B2B, A2A, and B2G integration.",
+          points: [
+            {
+              title: "Standard message formats",
+              body: "Work with many business partners across industry-standard message formats.",
+            },
+            {
+              title: "Message-type definitions",
+              body: "A library of pre-built, industry-standard message types speeds up implementation.",
+            },
+            {
+              title: "Message implementation guidelines",
+              body: "Define and document guidelines for industry-specific and geographic requirements.",
+            },
+            {
+              title: "Faster message mapping",
+              body: "Generate message-mapping artifacts from AI-driven mapping suggestions.",
+            },
+          ],
+        },
+        {
+          title: "Trading Partner Management",
+          body: "Create and manage trading partner profiles that capture the distinct B2B requirements of each partner.",
+          points: [
+            {
+              title: "Simpler partner management",
+              body: "Run B2B integration scenarios with many trading partners efficiently.",
+            },
+            {
+              title: "Faster partner onboarding",
+              body: "An intuitive, efficient onboarding process.",
+            },
+            {
+              title: "Partner agreements",
+              body: "Define relationships and organize the essential business transactions.",
+            },
+            {
+              title: "Partner integration tracking",
+              body: "Monitor your partner integrations so transactions run smoothly.",
+            },
+            {
+              title: "Seamless data sharing",
+              body: "Exchange business data with trading partners through cloud integration.",
+            },
+          ],
+        },
+        {
+          title: "Edge Integration Cell",
+          body: "Deploy and run SAP Integration Suite within your private cloud or on-premise landscape.",
+          points: [
+            {
+              title: "Develop in the cloud",
+              body: "Build and manage integrations with cloud-based tools, and manage them centrally.",
+            },
+            {
+              title: "Private landscape data",
+              body: "Run integrations inside your private landscape, so data does not have to go to the cloud.",
+            },
+            {
+              title: "One integration platform",
+              body: "A single technology for cloud and private-landscape integrations, with enterprise-grade capabilities throughout.",
+            },
+          ],
+        },
+      ],
+    },
     services: [
       {
         slug: "sap-integration-suite",
+        group: "SAP Integration Suite (CPI)",
         icon: Combine,
-        title: "SAP Integration Suite",
+        title: "SAP CPI Implementation",
         short:
-          "End-to-end process integration across cloud-based and on-premises SAP and non-SAP applications.",
-        long: "We design and run integration on SAP Integration Suite — connecting SAP S/4HANA and surrounding applications with API management, event-driven flows, and monitoring, so data moves securely and the failure cases are visible rather than silent.",
-        tags: ["Cloud Integration", "API Management", "Event Mesh"],
+          "A modern integration platform connecting SAP and non-SAP applications across cloud, on-premise, and hybrid environments.",
+        long: "Build a modern integration platform that connects SAP and non-SAP applications across cloud, on-premise, and hybrid environments. We design and run integration on SAP Integration Suite with API management, event-driven flows, and monitoring, so data moves securely and failures are visible rather than silent.",
+        tags: ["Cloud Integration (CPI)", "API Management", "Event Mesh"],
         deliverables: [
+          "SAP Integration Suite (CPI) implementation",
           "Integration architecture and landscape map",
-          "Cloud Integration flows",
-          "API management and policies",
-          "Monitoring and error handling",
+          "SAP S/4HANA integrations",
+          "SuccessFactors integration",
+          "Ariba, Concur, and SAP CX integration",
+          "API Management and Event Mesh",
+          "B2B and EDI integrations",
+          "Custom interface development",
+        ],
+      },
+      {
+        slug: "cpi-acceleration",
+        group: "SAP Integration Suite (CPI)",
+        icon: Rocket,
+        title: "SAP CPI Acceleration",
+        short:
+          "Fast-track SAP integration with proven frameworks, accelerators, reusable templates, and best practices.",
+        long: "Fast-track your SAP integration initiatives with proven frameworks, accelerators, reusable templates, and best practices.",
+        tags: ["Accelerators", "Reusable templates", "Best practices"],
+        deliverables: [
+          "Rapid deployment frameworks",
+          "Pre-built integration content",
+          "Integration health assessment",
+          "Performance optimization",
+          "Monitoring and alerting setup",
+          "Integration governance framework",
+        ],
+      },
+      {
+        slug: "pi-po-to-cpi-migration",
+        group: "SAP Integration Suite (CPI)",
+        icon: Repeat,
+        title: "SAP PI/PO to CPI Migration",
+        short:
+          "Move from SAP Process Integration and Process Orchestration to SAP Integration Suite.",
+        long: "Modernize your legacy integration landscape by moving from SAP Process Integration (PI) and Process Orchestration (PO) to SAP Integration Suite.",
+        tags: ["SAP PI/PO", "SAP Integration Suite", "Migration"],
+        deliverables: [
+          "PI/PO landscape assessment",
+          "Integration inventory and rationalization",
+          "Migration strategy and roadmap",
+          "Interface redevelopment and optimization",
+          "End-to-end testing and validation",
+          "Cutover and go-live support",
+        ],
+      },
+      {
+        slug: "cpi-managed-support",
+        group: "SAP Integration Suite (CPI)",
+        icon: Activity,
+        title: "Managed Support & Optimization",
+        short:
+          "Proactive monitoring, issue resolution, and continuous improvement for reliable integration operations.",
+        long: "Ensure reliable operations with proactive monitoring, issue resolution, and continuous improvement services.",
+        tags: ["24x7 monitoring", "Incident management", "Continuous improvement"],
+        deliverables: [
+          "24x7 monitoring and support",
+          "Performance tuning",
+          "Incident management",
+          "Interface enhancements",
+          "Release and change management",
+          "Platform administration",
         ],
       },
       {
         slug: "dell-boomi",
+        group: "Dell Boomi and Jitterbit",
         icon: Link2,
         title: "Dell Boomi",
         short: "Boomi platform integration backed by data management, cloud, and API development expertise.",
@@ -544,6 +971,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         slug: "jitterbit",
+        group: "Dell Boomi and Jitterbit",
         icon: Repeat,
         title: "Jitterbit",
         short: "Low-code integration across on-premises, legacy, and cloud applications using Harmony.",
@@ -622,7 +1050,7 @@ export const PILLARS: Pillar[] = [
     slug: "software-development",
     title: "Software Development",
     intro:
-      "Custom applications built around how your business actually works — designed, delivered, and maintained by senior engineers, on cloud or on-premise.",
+      "Custom applications built around how your business actually works. Designed, delivered, and maintained by senior engineers, on cloud or on-premise.",
     image: "/images/practice-software-development.webp",
     imageAlt: "Two developers reviewing work together at a dual-monitor desk",
     services: [
@@ -632,7 +1060,7 @@ export const PILLARS: Pillar[] = [
         title: "Custom Software Development",
         short:
           "Bespoke business applications built to your process, not bent around someone else's product.",
-        long: "Off-the-shelf software asks your business to change shape. We do the opposite: we map the process you actually run, design the data model around it, and build the application that fits — web portals, internal operations tools, workflow systems, and customer-facing platforms. Delivered on a modern, maintainable stack with the documentation and handover that keep you free to change vendors later.",
+        long: "Off-the-shelf software asks your business to change shape. We do the opposite: we map the process you actually run, design the data model around it, and build the application that fits: web portals, internal operations tools, workflow systems, and customer-facing platforms. Delivered on a modern, maintainable stack with the documentation and handover that keep you free to change vendors later.",
         tags: ["Web applications", "Internal tools", "Workflow systems", "APIs"],
         deliverables: [
           "Requirements and process mapping",
@@ -647,7 +1075,7 @@ export const PILLARS: Pillar[] = [
         title: "Web & Mobile Applications",
         short:
           "Responsive web apps and native-quality mobile builds on a shared, maintainable codebase.",
-        long: "Customer-facing products where the interface is the business — responsive web applications, progressive web apps, and mobile builds for iOS and Android. Built once against a shared API layer so web and mobile stay consistent as the product evolves, rather than drifting into two separate systems.",
+        long: "Customer-facing products where the interface is the business: responsive web applications, progressive web apps, and mobile builds for iOS and Android. Built once against a shared API layer so web and mobile stay consistent as the product evolves, rather than drifting into two separate systems.",
         tags: ["Responsive web", "iOS & Android", "PWA", "API-first"],
         deliverables: [
           "UI and interaction design",
@@ -662,7 +1090,7 @@ export const PILLARS: Pillar[] = [
         title: "Application Maintenance & Support",
         short:
           "Ongoing support, enhancement, and modernization for applications already in production.",
-        long: "Software is not finished at go-live. We take on existing applications — ours or inherited — and keep them healthy: bug fixes and security patching, incremental enhancement as requirements move, performance work, and staged modernization of legacy code that has become expensive to change.",
+        long: "Software is not finished at go-live. We take on existing applications, ours or inherited, and keep them healthy: bug fixes and security patching, incremental enhancement as requirements move, performance work, and staged modernization of legacy code that has become expensive to change.",
         tags: ["Maintenance", "Enhancement", "Legacy modernization"],
         deliverables: [
           "Agreed response and resolution windows",
@@ -837,92 +1265,6 @@ export const PILLARS: Pillar[] = [
     ],
   },
   {
-    slug: "sap-ariba",
-    title: "SAP Ariba Solutions",
-    intro:
-      "IntaGrit offers comprehensive SAP Ariba solutions that empower your business to optimize procurement, sourcing, and supplier management. We enable seamless integration with SAP Ariba's cloud-based platform, ensuring streamlined operations and better collaboration across the supply chain.",
-    image: "/images/practice-sap-ariba.webp",
-    imageAlt: "A distribution warehouse aisle seen from a mezzanine, forklift mid-aisle",
-    why: "Partner with IntaGrit to make the most of SAP Ariba's platform and transform your procurement and supply chain operations with our tailored implementation and support services.",
-    services: [
-      {
-        slug: "procurement-sourcing",
-        icon: ShoppingCart,
-        title: "Procurement & Sourcing Optimization",
-        short:
-          "Automate procurement workflows, discover new suppliers, and manage spend effectively to drive efficiency and cost savings.",
-        long: "We automate the procurement cycle end to end on SAP Ariba, from requisition through approval and purchase order, while opening sourcing events to a wider supplier pool and making spend visible enough to act on.",
-        tags: ["Procure-to-pay", "Sourcing events", "Spend visibility"],
-        deliverables: [
-          "Automated procurement workflows",
-          "Sourcing event configuration",
-          "Supplier discovery process",
-          "Spend analysis reporting",
-        ],
-      },
-      {
-        slug: "supplier-management",
-        icon: ShieldCheck,
-        title: "Supplier Management & Risk Mitigation",
-        short:
-          "Strengthen supplier relationships, track performance, and reduce risk with robust supplier management tools.",
-        long: "Supplier lifecycle management on SAP Ariba, covering qualification, onboarding, segmentation, and performance tracking, with risk controls that surface concentration and compliance exposure before it interrupts supply.",
-        tags: ["Supplier lifecycle", "Performance tracking", "Risk controls"],
-        deliverables: [
-          "Supplier qualification and onboarding",
-          "Performance scorecards",
-          "Risk and compliance monitoring",
-          "Supplier segmentation model",
-        ],
-      },
-      {
-        slug: "supply-chain-collaboration",
-        icon: Truck,
-        title: "Supply Chain Collaboration",
-        short:
-          "Improve coordination between buyers and suppliers, streamline order processing, and keep inventory available through real-time communication.",
-        long: "We connect buyers and suppliers on a shared view, streamlining order processing, confirming inventory availability, and replacing the email-and-spreadsheet loop with real-time communication both sides can act on.",
-        tags: ["Order collaboration", "Inventory visibility", "Real-time updates"],
-        deliverables: [
-          "Buyer-supplier collaboration setup",
-          "Order processing automation",
-          "Inventory availability visibility",
-          "Exception alerting",
-        ],
-      },
-      {
-        slug: "financial-supply-chain",
-        icon: BarChart3,
-        title: "Financial Supply Chain Management",
-        short:
-          "Manage cash flow and automate payment processing, billing, and financial reporting with SAP Ariba's financial tools.",
-        long: "SAP Ariba's financial tools applied to working capital: automated invoicing and payment processing, accurate billing, and reporting that makes your cash position clear at any time rather than a monthly reconstruction.",
-        tags: ["Invoice automation", "Payments", "Cash flow"],
-        deliverables: [
-          "Invoice and payment automation",
-          "Billing process configuration",
-          "Financial reporting setup",
-          "Cash flow visibility",
-        ],
-      },
-      {
-        slug: "ariba-network",
-        icon: Network,
-        title: "Ariba Network Integration",
-        short:
-          "Connect with a global network of buyers and suppliers to expand your market reach and enable seamless transactions.",
-        long: "We connect your systems to the Ariba Network so transactions run through one channel, expanding market reach on both sides while keeping documents, catalogues, and confirmations synchronized with your core ERP.",
-        tags: ["Ariba Network", "Catalogues", "ERP sync"],
-        deliverables: [
-          "Ariba Network enablement",
-          "Supplier onboarding to the network",
-          "Catalogue management",
-          "ERP transaction sync",
-        ],
-      },
-    ],
-  },
-  {
     slug: "it-workforce",
     title: "IT Workforce Solutions",
     intro:
@@ -958,6 +1300,7 @@ export const PILLARS: Pillar[] = [
       ],
     },
     why: "At IntaGrit Technology, we bring deep expertise across SAP, cybersecurity, and IT workforce solutions, helping businesses grow securely and efficiently. Our solutions are crafted to meet your needs with reliability and precision.",
+    whyCta: "Contact us",
     services: [
       {
         slug: "it-staffing",
@@ -977,10 +1320,10 @@ export const PILLARS: Pillar[] = [
       {
         slug: "managed-teams",
         icon: Globe,
-        title: "Onshore, Nearshore & Offshore Teams",
+        title: "Onshore & Offshore Teams",
         short:
           "Scale workforce levels up or down without long-term commitment, in the delivery model you need.",
-        long: "Flexible delivery across remote, on-site, and hybrid models, so you have cover during peak demand without carrying it all year — teams that scale with the roadmap and work within your own processes.",
+        long: "Flexible delivery across remote, on-site, and hybrid models, so you have cover during peak demand without carrying it all year. Teams scale with the roadmap and work within your own processes.",
         tags: ["Remote", "On-site", "Hybrid"],
         deliverables: [
           "Delivery model recommendation",

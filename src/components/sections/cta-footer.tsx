@@ -114,12 +114,12 @@ export function CtaBand() {
 const SERVICE_LINKS = [
   { label: "SAP BTP", href: "/services/sap-btp" },
   { label: "SAP Analytics Cloud", href: "/services/sap-analytics-cloud" },
+  { label: "SAP Ariba", href: "/services/sap-ariba" },
   { label: "Cyber Security", href: "/services/cyber-security" },
   { label: "Integration", href: "/services/integration" },
   { label: "Software Development", href: "/services/software-development" },
   { label: "AI Automations", href: "/services/ai-automations" },
   { label: "DevOps", href: "/services/devops" },
-  { label: "SAP Ariba", href: "/services/sap-ariba" },
   { label: "IT Workforce", href: "/services/it-workforce" },
   { label: "All services", href: "/services" },
 ];
@@ -131,6 +131,7 @@ const COMPANY_LINKS = [
   { label: "Process", href: "/#process" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
 const footLinkClass = "text-sm text-white/75 transition-colors duration-300 hover:text-orange";

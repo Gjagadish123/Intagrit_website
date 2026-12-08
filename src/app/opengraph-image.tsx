@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "IntaGrit Technology — SAP, Security, Integration & Software";
+export const alt = "IntaGrit Technology | SAP, Security, Integration & Software";
 
 export default function Image() {
   return new ImageResponse(

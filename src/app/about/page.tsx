@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "About",
   description: DESCRIPTION,
   alternates: { canonical: "/about" },
-  openGraph: og("About — IntaGrit Technology", DESCRIPTION, "/about"),
+  openGraph: og("About | IntaGrit Technology", DESCRIPTION, "/about"),
 };
 
 const VALUES = [
@@ -110,7 +110,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        file="About — IntaGrit"
+        file="About · IntaGrit"
         eyebrow="About us"
         title={
           <>
@@ -296,7 +296,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
             <Reveal>
               <p className="max-w-[1000px] text-[clamp(1.6rem,3.2vw,2.6rem)] leading-[1.25] font-medium tracking-[-0.02em] text-balance">
-                At IntaGrit Technology, we don&apos;t just deliver solutions — we build lasting
+                At IntaGrit Technology, we don&apos;t just deliver solutions. We build lasting
                 partnerships, empowering our clients to thrive in an ever-evolving technological
                 landscape.
               </p>

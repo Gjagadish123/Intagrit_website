@@ -6,7 +6,6 @@ import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
 import { AiAutomations } from "@/components/sections/ai-automations";
 import { Process } from "@/components/sections/process";
-import { Testimonials } from "@/components/sections/testimonials";
 import { CtaBand, Footer } from "@/components/sections/cta-footer";
 
 export const metadata: Metadata = {
@@ -23,7 +22,6 @@ export default function Home() {
         <Services />
         <AiAutomations />
         <Process />
-        <Testimonials />
         <CtaBand />
       </main>
       <Footer />

@@ -5,13 +5,11 @@ import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
 /**
- * The "ledger" header every section opens with: hairline rule + mono file
- * annotations, numbered orb + badge pill, then the section headline.
+ * The "ledger" header every home-page section opens with: hairline rule + mono
+ * company annotation, numbered orb + badge pill, then the section headline.
  */
 export function SectionIntro({
   index,
-  total = "05",
-  label,
   badge,
   title,
   lede,
@@ -19,8 +17,6 @@ export function SectionIntro({
   className,
 }: {
   index: string;
-  total?: string;
-  label: string;
   badge: string;
   title?: ReactNode;
   lede?: ReactNode;
@@ -37,9 +33,6 @@ export function SectionIntro({
         )}
       >
         <span>IntaGrit&reg; Technology</span>
-        <span>
-          {index} / {total} — {label}
-        </span>
       </div>
 
       <Reveal>

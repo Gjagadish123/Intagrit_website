@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
 import { CtaLink } from "@/components/cta-link";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Contact IntaGrit Technology about SAP, analytics, security, integration, software, AI, and DevOps projects. Send a message, email, or call our team.",
   alternates: { canonical: "/contact" },
   openGraph: og(
-    "Contact — IntaGrit Technology",
+    "Contact | IntaGrit Technology",
     "Let's talk about your next project. Send a message, email, or call our team.",
     "/contact"
   ),
@@ -26,16 +26,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        file="Contact — Start a project"
+        file="Contact · Start a project"
         eyebrow="Contact us"
-        title={
-          <>
-            Let&apos;s talk about
-            <br className="hidden sm:inline" />
-            <span className="sm:hidden"> </span>
-            your next project.
-          </>
-        }
       />
 
       <main>
@@ -60,7 +52,7 @@ export default function ContactPage() {
                   {PHONES.map((phone) => (
                     <li
                       key={phone.e164}
-                      className="flex items-center gap-3.5 border-t border-gray-200 py-4 text-sm text-gray-700"
+                      className="flex items-center gap-3.5 border-t border-gray-200 py-4 text-sm text-gray-700 last:border-b"
                     >
                       <Phone className="size-4 shrink-0 text-gray-400" strokeWidth={2} />
                       <a href={`tel:${phone.e164}`} className="transition-colors hover:text-orange">
@@ -69,14 +61,6 @@ export default function ContactPage() {
                       <span className="text-gray-400">{phone.label}</span>
                     </li>
                   ))}
-                  <li className="flex items-center gap-3.5 border-t border-gray-200 py-4 text-sm text-gray-700">
-                    <Mail className="size-4 shrink-0 text-gray-400" strokeWidth={2} />
-                    Briefs, decks, and half-formed ideas all welcome — send what you have.
-                  </li>
-                  <li className="flex items-center gap-3.5 border-t border-b border-gray-200 py-4 text-sm text-gray-700">
-                    <Clock className="size-4 shrink-0 text-gray-400" strokeWidth={2} />
-                    IST (UTC+5:30) — we overlap with EU mornings and US evenings.
-                  </li>
                 </ul>
               </Reveal>
               <Reveal delay={0.12}>
@@ -102,11 +86,6 @@ export default function ContactPage() {
                     ))}
                   </ul>
                 </div>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <p className="mt-8 max-w-[440px] text-sm leading-relaxed text-gray-500">
-                  If your timeline is urgent, say so in your message and we will prioritise it.
-                </p>
               </Reveal>
             </div>
 

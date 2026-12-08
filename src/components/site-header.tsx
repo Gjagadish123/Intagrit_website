@@ -13,9 +13,9 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
@@ -114,7 +114,7 @@ function ServicesMenu({ isActive }: { isActive: boolean }) {
                 role="menuitem"
                 className="hover:text-ink mt-1 block border-t border-gray-200 px-3 pt-3 pb-1.5 font-mono text-[10px] tracking-[0.14em] text-gray-600 uppercase transition-colors duration-200"
               >
-                All services &amp; engagement models →
+                All services →
               </Link>
             </div>
           </motion.div>

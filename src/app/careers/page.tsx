@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: "Careers",
   description: DESCRIPTION,
   alternates: { canonical: "/careers" },
-  openGraph: og("Careers — IntaGrit Technology", DESCRIPTION, "/careers"),
+  openGraph: og("Careers | IntaGrit Technology", DESCRIPTION, "/careers"),
 };
 
 const REASONS = [
@@ -65,7 +65,7 @@ export default function CareersPage() {
   return (
     <>
       <PageHero
-        file="Careers — Join the team"
+        file="Careers · Join the team"
         eyebrow="Careers at IntaGrit"
         title={
           <>

@@ -6,7 +6,7 @@ import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
 import { PROJECTS } from "@/lib/projects";
 
-/** The delivered work, leading the Software Development practice page. */
+/** The delivered work, following the capabilities on the Software Development practice page. */
 export function ProjectsShowcase() {
   const [lead, ...rest] = PROJECTS;
 
@@ -75,8 +75,10 @@ export function ProjectsShowcase() {
         </Reveal>
 
         <div className="mt-[clamp(40px,5vw,72px)] grid grid-cols-1 gap-x-[clamp(20px,2vw,28px)] gap-y-[clamp(36px,4vw,56px)] md:grid-cols-2">
-          {rest.map((project) => (
-            <Reveal key={project.slug}>
+          {/* Each card rises in as it scrolls into view; the right-hand column
+              follows a beat behind the left, so each pair cascades in. */}
+          {rest.map((project, i) => (
+            <Reveal key={project.slug} delay={i % 2 ? 0.12 : 0}>
               <ProjectCard project={project} />
             </Reveal>
           ))}

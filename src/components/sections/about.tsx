@@ -24,7 +24,6 @@ export function About() {
       <div className="mx-auto max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
         <SectionIntro
           index="01"
-          label="About"
           badge="About us"
           title="Introduction to IntaGrit"
         />

@@ -17,7 +17,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <>
       <PageHero
-        file={`Legal — Last updated ${doc.updated}`}
+        file={`Legal · Last updated ${doc.updated}`}
         eyebrow="Legal"
         title={doc.title}
         lede={doc.description}

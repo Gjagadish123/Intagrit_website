@@ -7,6 +7,17 @@
 export const EMAIL = "info@intagrit.com";
 
 /**
+ * Google Apps Script web app that receives the /contact form: it saves each
+ * enquiry to a Google Sheet and emails it to maneesh@intagrit.com. Setup steps
+ * and the script itself: google-apps-script/contact-form.gs.
+ *
+ * Paste the deployment's URL (it ends in /exec) here. While this is empty the
+ * contact form falls back to public/api/contact.php, which only works on
+ * Hostinger. The careers form always uses contact.php (it uploads a resume).
+ */
+export const CONTACT_FORM_URL = "";
+
+/**
  * Single source of truth for the company's age.
  *
  * These numbers used to be typed in six places and had drifted into three

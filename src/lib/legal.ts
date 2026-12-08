@@ -27,7 +27,7 @@ export const PRIVACY_POLICY: LegalDoc = {
   title: "Privacy Policy",
   shortTitle: "Privacy Policy",
   description:
-    "How IntaGrit Technology collects, uses, shares, and protects your information — including cookies and location data in the Inkrita app.",
+    "How IntaGrit Technology collects, uses, shares, and protects your information, including cookies and location data in the Inkrita app.",
   updated: "27 June 2025",
   sections: [
     {
@@ -83,7 +83,7 @@ export const TERMS_AND_CONDITIONS: LegalDoc = {
   title: "Terms and Conditions",
   shortTitle: "Terms & Conditions",
   description:
-    "The terms governing use of the IntaGrit Technology website — licence, disclaimer, limitations, and governing law.",
+    "The terms governing use of the IntaGrit Technology website: licence, disclaimer, limitations, and governing law.",
   updated: "27 June 2025",
   sections: [
     {

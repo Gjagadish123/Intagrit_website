@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: TERMS_AND_CONDITIONS.description,
   alternates: { canonical: `/${TERMS_AND_CONDITIONS.slug}` },
   openGraph: og(
-    `${TERMS_AND_CONDITIONS.title} — IntaGrit Technology`,
+    `${TERMS_AND_CONDITIONS.title} | IntaGrit Technology`,
     TERMS_AND_CONDITIONS.description,
     `/${TERMS_AND_CONDITIONS.slug}`
   ),
