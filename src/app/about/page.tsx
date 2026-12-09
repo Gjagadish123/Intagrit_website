@@ -153,11 +153,12 @@ export default function AboutPage() {
                 </Reveal>
                 <Reveal delay={0.16}>
                   <p className="text-[clamp(16px,1.3vw,19px)] leading-[1.7] text-gray-800">
-                    Beyond SAP, our engineering team builds custom software and AI solutions. We deliver
-                    web and mobile applications, internal tools, and customer platforms on modern,
-                    maintainable technology, and we continue to support them as requirements change. Our
-                    AI work covers document intelligence, knowledge assistants, and workflow automation
-                    that reduce manual effort and help teams make faster, better-informed decisions.
+                    Beyond SAP, our engineering team delivers custom software and AI-powered solutions
+                    that drive business innovation. We develop scalable web and mobile applications,
+                    enterprise platforms, and intelligent business tools using modern technologies. From
+                    workflow automation and document intelligence to AI-driven knowledge solutions, we
+                    help organizations streamline operations, enhance productivity, and adapt to evolving
+                    business needs.
                   </p>
                 </Reveal>
               </div>
