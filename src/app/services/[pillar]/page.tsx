@@ -18,6 +18,9 @@ import { cn } from "@/lib/utils";
 
 type Params = { pillar: string };
 
+/** Practices whose page has no banner photo under the hero. */
+const NO_BANNER = new Set(["software-development", "sap-btp"]);
+
 export function generateStaticParams(): Params[] {
   return PILLARS.map((p) => ({ pillar: p.slug }));
 }
@@ -47,9 +50,10 @@ export default async function PracticePage({ params }: { params: Promise<Params>
 
   const { prev, next } = pillarNeighbours(pillar.slug);
   const isSoftware = pillar.slug === "software-development";
-  // Software Development opens straight on its capabilities; its project
-  // showcase carries the imagery instead of a banner photo.
-  const showBanner = !isSoftware;
+  // These practices open straight on their capabilities, with no banner photo
+  // (Software Development's project showcase carries its imagery instead).
+  // The image still serves as the link-preview picture.
+  const showBanner = !NO_BANNER.has(pillar.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",

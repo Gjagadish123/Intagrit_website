@@ -27,16 +27,8 @@ export default function BlogPage() {
     <>
       <PageHero
         file="Blog · Project stories"
-        eyebrow="From the build floor"
-        title={
-          <>
-            The thinking behind
-            <br className="hidden sm:inline" />
-            <span className="sm:hidden"> </span>
-            the software we ship.
-          </>
-        }
-        lede="What each product had to solve, the decisions that shaped it, and how it was built."
+        eyebrow="Insights & project stories"
+        title="Ideas & lessons."
       />
 
       <main>

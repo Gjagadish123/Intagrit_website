@@ -27,9 +27,9 @@ const PANELS = 5;
  */
 const PRACTICES = [
   "SAP BTP",
-  "Cyber Security",
-  "Integration",
   "SAP Ariba",
+  "SAP Integration",
+  "Cyber Security",
   "IT Workforce",
 ];
 

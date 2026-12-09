@@ -135,28 +135,29 @@ export default function AboutPage() {
               <div className="flex max-w-[780px] flex-col gap-5">
                 <Reveal>
                   <p className="text-[clamp(16px,1.3vw,19px)] leading-[1.7] text-gray-800">
-                    At IntaGrit Technology, we are passionate about driving innovation and delivering
-                    tailored solutions that empower businesses to excel in the digital age. As a trusted
-                    technology partner, we specialize in SAP solutions, cybersecurity services, IT
-                    workforce solutions, and integration services, helping organizations achieve
-                    scalability, resilience, and operational excellence.
+                    IntaGrit Technology is an enterprise technology partner with deep expertise in SAP.
+                    We help organizations design, build, integrate, and secure the systems their
+                    business depends on. Our work spans SAP Business Technology Platform, SAP Analytics
+                    Cloud, SAP Ariba, and SAP Integration, together with cyber security, custom software
+                    development, AI automation, DevOps, and IT workforce services.
                   </p>
                 </Reveal>
                 <Reveal delay={0.08}>
                   <p className="text-[clamp(16px,1.3vw,19px)] leading-[1.7] text-gray-800">
-                    Our mission is to simplify complex challenges by leveraging advanced technologies
-                    and proven methodologies. With expertise across diverse industries and a commitment
-                    to excellence, we ensure that our clients remain secure, efficient, and competitive
-                    in their markets.
+                    Every engagement begins with a clear understanding of the business problem. We apply
+                    proven delivery methods and the right technology to solve it, and we stay accountable
+                    until the solution runs reliably in production. The result is systems that help our
+                    clients scale with confidence, operate securely, and stay competitive in their
+                    markets.
                   </p>
                 </Reveal>
                 <Reveal delay={0.16}>
                   <p className="text-[clamp(16px,1.3vw,19px)] leading-[1.7] text-gray-800">
-                    Our team brings hands-on experience in implementing SAP modules, conducting
-                    penetration testing, and building IT talent for high-performance environments. We
-                    combine advanced cybersecurity methods, such as VAPT, endpoint security, and network
-                    assessments, with scalable SAP solutions aligned to our clients&apos; operational
-                    goals, ensuring security, efficiency, and value-driven results.
+                    Beyond SAP, our engineering team builds custom software and AI solutions. We deliver
+                    web and mobile applications, internal tools, and customer platforms on modern,
+                    maintainable technology, and we continue to support them as requirements change. Our
+                    AI work covers document intelligence, knowledge assistants, and workflow automation
+                    that reduce manual effort and help teams make faster, better-informed decisions.
                   </p>
                 </Reveal>
               </div>

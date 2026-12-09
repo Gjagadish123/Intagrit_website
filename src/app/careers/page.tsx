@@ -24,22 +24,10 @@ export const metadata: Metadata = {
 };
 
 const REASONS = [
-  {
-    title: "Real work from the start",
-    body: "You work on systems clients run their business on, from SAP landscapes to custom platforms, not internal demos.",
-  },
-  {
-    title: "Room to grow across practices",
-    body: "SAP, analytics, security, integration, software, AI, and DevOps sit under one roof, so there is always more to learn beyond your first role.",
-  },
-  {
-    title: "Senior people around you",
-    body: "Engagements are led by people who have shipped and operated production systems, and they review, pair, and explain.",
-  },
-  {
-    title: "Work that gets seen",
-    body: "Regular demos put your work in front of the people it is for, so good work is noticed and feedback arrives early.",
-  },
+  "Real work from the start",
+  "Room to grow across practices",
+  "Senior people around you",
+  "Work that gets seen",
 ];
 
 const STEPS = [
@@ -64,24 +52,14 @@ const STEPS = [
 export default function CareersPage() {
   return (
     <>
-      <PageHero
-        file="Careers · Join the team"
-        eyebrow="Careers at IntaGrit"
-        title={
-          <>
-            Build the systems
-            <br className="hidden sm:inline" />
-            <span className="sm:hidden"> </span>
-            businesses run on.
-          </>
-        }
-        lede="We hire consultants, engineers, and specialists who like solving real problems for real clients. If that sounds like you, we would like to hear from you."
-      />
+      <PageHero file="Careers · Join the team" />
 
       <main>
         <section className="bg-white py-[clamp(56px,6.5vw,96px)]">
           <div className="mx-auto max-w-[1440px] px-[clamp(20px,3.4vw,48px)]">
-            <div className="grid grid-cols-1 items-end gap-x-[clamp(40px,5vw,96px)] gap-y-8 lg:grid-cols-[1fr_1fr]">
+            {/* Heading, the four reasons and the CTA stack in the left column so
+                it runs the height of the photo instead of leaving a gap above. */}
+            <div className="grid grid-cols-1 items-center gap-x-[clamp(40px,5vw,96px)] gap-y-10 lg:grid-cols-[1fr_1fr]">
               <div>
                 <Reveal>
                   <p className="mb-5 font-mono text-[11px] tracking-[0.14em] text-gray-600 uppercase">
@@ -93,8 +71,22 @@ export default function CareersPage() {
                     A place to do the most useful work of your career.
                   </h2>
                 </Reveal>
+                <ul className="mt-[clamp(28px,3vw,40px)] grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+                  {REASONS.map((reason, i) => (
+                    <li key={reason}>
+                      <Reveal delay={0.08 + i * 0.05}>
+                        <div className="flex items-start gap-3 border-t border-gray-300 pt-4">
+                          <span className="text-orange mt-[3px] font-mono text-[11px] tracking-[0.12em]">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <h3 className="text-[17px] leading-snug font-semibold tracking-[-0.01em]">{reason}</h3>
+                        </div>
+                      </Reveal>
+                    </li>
+                  ))}
+                </ul>
                 <Reveal delay={0.1}>
-                  <div className="mt-8 flex">
+                  <div className="mt-[clamp(28px,3vw,40px)] flex">
                     <CtaLink href="#apply" variant="dark">
                       Apply now
                     </CtaLink>
@@ -112,17 +104,6 @@ export default function CareersPage() {
                   />
                 </div>
               </Reveal>
-            </div>
-
-            <div className="mt-[clamp(48px,6vw,88px)] grid grid-cols-1 gap-x-[clamp(24px,3vw,48px)] gap-y-10 md:grid-cols-2 lg:grid-cols-4">
-              {REASONS.map((reason, i) => (
-                <Reveal key={reason.title} delay={i * 0.06}>
-                  <div className="border-t border-gray-300 pt-6">
-                    <h3 className="text-[18px] font-semibold tracking-[-0.01em]">{reason.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-600">{reason.body}</p>
-                  </div>
-                </Reveal>
-              ))}
             </div>
           </div>
         </section>
