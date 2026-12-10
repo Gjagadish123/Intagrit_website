@@ -23,7 +23,7 @@
  *   {"ok":true}  or  {"ok":false,"errors":{field:message}}  or  {"ok":false}
  */
 
-const NOTIFY_EMAIL = "maneesh@intagrit.com";
+const NOTIFY_EMAIL = "intagrit.info@gmail.com";
 const SHEET_NAME = "Website enquiries";
 const HEADERS = ["Received", "Name", "Email", "Phone", "Service", "Message", "Website"];
 

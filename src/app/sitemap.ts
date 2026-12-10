@@ -1,17 +1,18 @@
 import type { MetadataRoute } from "next";
 
 import { BLOG_POSTS } from "@/lib/blog";
+import { getDocPosts } from "@/lib/docs-blog";
 import { LEGAL_DOCS } from "@/lib/legal";
 import { PILLARS } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
-// Required by `output: "export"`, and a no-op for the Node build: both outputs
-// are generated once at build time from static data.
+// Required by `output: "export"`. On the Node build the sitemap is generated at
+// build time and refreshed with the Google Docs blog feed (see lib/docs-blog.ts).
 export const dynamic = "force-static";
 
 const BASE = SITE_URL;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = ["", "/services", "/blog", "/about", "/careers", "/contact"].map(
@@ -44,5 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...practiceRoutes, ...blogRoutes, ...legalRoutes];
+  const docRoutes: MetadataRoute.Sitemap = (await getDocPosts()).map((post) => ({
+    url: `${BASE}/blog/${post.slug}`,
+    lastModified: post.updated ? new Date(post.updated) : now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...practiceRoutes, ...docRoutes, ...blogRoutes, ...legalRoutes];
 }

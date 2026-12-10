@@ -8,7 +8,7 @@ export const EMAIL = "info@intagrit.com";
 
 /**
  * Google Apps Script web app that receives the /contact form: it saves each
- * enquiry to a Google Sheet and emails it to maneesh@intagrit.com. Setup steps
+ * enquiry to a Google Sheet and emails it to intagrit.info@gmail.com. Setup steps
  * and the script itself: google-apps-script/contact-form.gs.
  *
  * Paste the deployment's URL (it ends in /exec) here. While this is empty the

@@ -21,7 +21,7 @@ Then open http://localhost:3000.
 ## Contact form → Google Sheet
 
 Enquiries from `/contact` are saved to a Google Sheet and emailed to
-maneesh@intagrit.com by a Google Apps Script, so the contact form works on any
+intagrit.info@gmail.com by a Google Apps Script, so the contact form works on any
 host, GitHub Pages included.
 
 1. Follow the setup steps at the top of `google-apps-script/contact-form.gs`.
@@ -31,3 +31,11 @@ host, GitHub Pages included.
 Until `CONTACT_FORM_URL` is set, the contact form falls back to
 `public/api/contact.php` (Hostinger only). To change who gets the email, edit
 `NOTIFY_EMAIL` in the script and publish a new version of the deployment.
+
+## Blog articles from Google Docs
+
+Docs placed in one Google Drive folder appear on `/blog` as articles, and on a
+live Next.js server they update within a minute with no rebuild. Set
+`BLOG_FEED_URL` (and `BLOG_FEED_TOKEN`) on the hosting; see
+`google-apps-script/BLOG-SETUP.md`. Without them the Blog shows only the
+project stories.

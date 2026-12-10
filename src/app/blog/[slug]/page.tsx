@@ -5,17 +5,24 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CtaLink } from "@/components/cta-link";
+import { DocArticle } from "@/components/doc-article";
 import { Reveal } from "@/components/reveal";
 import { CtaBand, Footer } from "@/components/sections/cta-footer";
 import { SiteHeader } from "@/components/site-header";
 import { BLOG_POSTS, getPost } from "@/lib/blog";
+import { docImagePath, getDocPost, getDocPosts } from "@/lib/docs-blog";
+import { EXAMPLE_DOC_POST, EXAMPLE_SLUG } from "@/lib/docs-blog-example";
 import { og } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { slug: string };
 
-export function generateStaticParams(): Params[] {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+// Project stories, plus the Google Docs articles known at build time. On a
+// Node deployment a Doc published later is rendered on its first visit and
+// refreshed with the feed (dynamicParams stays at its default, true).
+export async function generateStaticParams(): Promise<Params[]> {
+  const docPosts = await getDocPosts();
+  return [...BLOG_POSTS, ...docPosts, EXAMPLE_DOC_POST].map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
@@ -25,7 +32,25 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return {};
+  if (!post) {
+    const doc = slug === EXAMPLE_SLUG ? EXAMPLE_DOC_POST : await getDocPost(slug);
+    if (!doc) return {};
+    const url = `/blog/${doc.slug}`;
+    const description = doc.summary.slice(0, 200);
+    return {
+      title: doc.title,
+      description,
+      alternates: { canonical: url },
+      // The example article is a reference page: keep it out of search results.
+      ...(doc.example ? { robots: { index: false, follow: true } } : {}),
+      openGraph: og(
+        doc.title,
+        description,
+        url,
+        doc.cover ? docImagePath(doc, doc.cover) : doc.project?.image
+      ),
+    };
+  }
   const url = `/blog/${post.slug}`;
   return {
     title: post.title,
@@ -44,7 +69,23 @@ function MonoLabel({ children }: { children: React.ReactNode }) {
 export default async function BlogPostPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) notFound();
+  if (!post) {
+    const docPosts = await getDocPosts();
+    if (slug === EXAMPLE_SLUG) {
+      const first = docPosts[0];
+      const next = first
+        ? { href: `/blog/${first.slug}`, label: first.title }
+        : { href: `/blog/${BLOG_POSTS[0].slug}`, label: BLOG_POSTS[0].project.name };
+      return <DocArticle post={EXAMPLE_DOC_POST} next={next} />;
+    }
+    const index = docPosts.findIndex((p) => p.slug === slug);
+    if (index === -1) notFound();
+    const after = docPosts[index + 1];
+    const next = after
+      ? { href: `/blog/${after.slug}`, label: after.title }
+      : { href: `/blog/${BLOG_POSTS[0].slug}`, label: BLOG_POSTS[0].project.name };
+    return <DocArticle post={docPosts[index]} next={next} />;
+  }
 
   const { project } = post;
   const index = BLOG_POSTS.findIndex((p) => p.slug === post.slug);
